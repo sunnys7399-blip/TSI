@@ -32,7 +32,8 @@ function Controls({ settings }: { settings: BlueprintCamera }) {
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    camera.position.set(...(settings.view === "plan" ? [0, 17, 0.01] as const : [8, 8, 9] as const));
+    if (settings.view === "plan") camera.position.set(0, 17, 0.01);
+    else camera.position.set(8, 8, 9);
     controls.update(); invalidate();
   }, [settings.view, settings.reset, camera, invalidate]);
   useEffect(() => {
