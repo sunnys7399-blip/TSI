@@ -1,30 +1,57 @@
-# Welcome to your Lovable project
+# The Studio Infinito — website source
 
-This project was built with [Lovable](https://lovable.dev).
+Source for **The Studio Infinito by Sunny Sobhani**, an interior design, space planning and execution practice based in Ulhasnagar. The production domain is `thestudioinfinito.com`.
 
-## Build with Lovable
+This repository holds the site exported from Lovable. It is the starting point for:
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+1. an interim, **unindexed** static preview on GitHub Pages; and
+2. the final WordPress build (Elementor Free compatible theme plus the `TSI Studio Core` plugin).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+Nothing here is deployed to the production domain. The live WordPress site changes only after the owner approves it.
 
-## Development
+## Stack
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- TanStack Start (SSR) with TanStack Router, React 19 and TypeScript
+- Vite 8, Tailwind CSS 4
+- React Three Fiber / three.js for the Living Blueprint
+- Vitest and Testing Library
+
+## Getting started
+
+Requires [Bun](https://bun.sh) 1.4 and Node 20+.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev        # local dev server
+bun run lint       # ESLint + Prettier
+bun run typecheck  # tsc --noEmit
+bun run test       # Vitest
+bun run build      # production build (Cloudflare Worker target via Nitro)
 ```
 
-## Built with
+Copy `.env.example` to `.env` only if you need the optional Lovable Cloud features. **Never commit `.env`.** The pages and the 3D Living Blueprint build without it.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
-  "# TSI"
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `src/routes/` | Pages: home, studio, services (index + detail), projects (index + detail), process, journal (index + articles), contact, guide, privacy, terms, and `api/service-guide` |
+| `src/content/` | Editorial content: site details, 7 core services, 35 specialist briefs, 6 conceptual projects, 3 journal articles, process |
+| `src/components/site/` | Site components: header, footer, Living Blueprint, contact form, service guide |
+| `src/lib/` | Pure logic: enquiry validation (WhatsApp hand-off), blueprint options, service guide schema |
+| `src/test/` | Unit and routing tests |
+| `docs/` | Technical audit and project documentation |
+
+## Content rules
+
+- Business details live in `src/content/site.ts`. Add only details the owner has confirmed.
+- All imagery and projects are **conceptual**. Never present them as completed client work.
+- No invented statistics, testimonials, awards, team sizes or prices.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs lint, typecheck, tests and the production build on every pull request and on pushes to `main`.
+
+## Documentation
+
+- [Technical audit](docs/TECHNICAL_AUDIT.md): current state, blockers and plan.
