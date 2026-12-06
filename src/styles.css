@@ -1,0 +1,285 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  /* Brand palette */
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-deep: var(--charcoal-deep);
+  --color-copper: var(--copper);
+  --color-copper-deep: var(--copper-deep);
+  --color-copper-soft: var(--copper-soft);
+  --color-taupe: var(--taupe);
+  --color-plum: var(--plum);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-beige: var(--beige);
+  --color-coral: var(--coral);
+  --color-terracotta: var(--terracotta);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Brand palette (hex equivalents in comments) */
+  --ivory: oklch(0.959 0.01 81.8); /* #F5F1EA */
+  --cream: oklch(0.992 0.006 75.4); /* #FFFCF8 */
+  --charcoal: oklch(0.313 0.019 39.3); /* #3A2E2A */
+  --charcoal-deep: oklch(0.24 0.015 39.3); /* #261D1A */
+  --copper: oklch(0.646 0.098 44.5); /* #C07A5B */
+  --copper-deep: oklch(0.518 0.096 41.9); /* #96543A, copper for text on light */
+  --copper-soft: oklch(0.772 0.074 47.7); /* #DDA78C, copper for text on dark */
+  --taupe: oklch(0.687 0.039 78); /* #A89880 */
+  --plum: oklch(0.357 0.085 328.9); /* #542A52 */
+  --forest: oklch(0.334 0.025 147.2); /* #2E3A2F */
+  --sage: oklch(0.57 0.058 131.7); /* #6B7F5B */
+  --beige: oklch(0.843 0.036 77); /* #D9C9B2 */
+  --coral: oklch(0.784 0.118 30.7); /* #FB9B8A */
+  --terracotta: oklch(0.637 0.123 40.1); /* #C96F4F */
+  --line: oklch(0.889 0.021 79.1);
+  --line-dark: oklch(0.959 0.01 81.8 / 16%);
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: var(--cream);
+  --card-foreground: var(--charcoal);
+  --popover: var(--cream);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--copper);
+  --primary-foreground: oklch(0.2 0.015 39.3);
+  --secondary: var(--beige);
+  --secondary-foreground: var(--charcoal);
+  --muted: oklch(0.93 0.016 80);
+  --muted-foreground: oklch(0.47 0.028 60);
+  --accent: var(--beige);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-foreground: var(--cream);
+  --border: var(--line);
+  --input: oklch(0.82 0.028 78);
+  --ring: var(--copper);
+
+  --gradient-hero: linear-gradient(
+    90deg,
+    oklch(0.2 0.015 39.3 / 88%) 0%,
+    oklch(0.2 0.015 39.3 / 62%) 38%,
+    oklch(0.2 0.015 39.3 / 12%) 72%,
+    oklch(0.2 0.015 39.3 / 0%) 100%
+  );
+  --gradient-veil: linear-gradient(
+    180deg,
+    oklch(0.2 0.015 39.3 / 72%),
+    oklch(0.2 0.015 39.3 / 86%)
+  );
+  --gradient-card: linear-gradient(
+    180deg,
+    oklch(0.2 0.015 39.3 / 0%) 35%,
+    oklch(0.2 0.015 39.3 / 86%) 100%
+  );
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Page gutter and max width (about 1600px) */
+@utility container-site {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 4rem;
+  }
+  @media (min-width: 1536px) {
+    padding-inline: 6rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (min-width: 768px) {
+    padding-block: 6.5rem;
+  }
+  @media (min-width: 1280px) {
+    padding-block: 8.5rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Scroll-linked reveals and parallax: pure CSS, skipped where unsupported or when motion is reduced. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes parallax-drift {
+  from {
+    transform: translateY(0) scale(1.08);
+  }
+  to {
+    transform: translateY(9%) scale(1.08);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility hero-rise {
+  animation: hero-rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .parallax {
+      animation: parallax-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
