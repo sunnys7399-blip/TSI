@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project architecture
+
 - Keep the native TanStack Start route files; root owns the shared navigation/footer and nested content routes use Outlet so detail pages render correctly.
 - Store editorial content in src/content and present it through shared site components, so a future authorised WordPress REST integration can replace content modules without changing page templates.
 - Resolve every service directory entry through the canonical slug mapping and authored specialist briefs; preserve core service URLs so existing links and the AI guide continue to work.

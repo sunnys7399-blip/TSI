@@ -10,13 +10,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        copper: "rounded-full bg-copper text-primary-foreground border border-copper hover:bg-copper-soft hover:border-copper-soft",
-        ivory: "rounded-full bg-ivory text-charcoal border border-ivory hover:bg-beige hover:border-beige",
-        architectural: "rounded-full border border-charcoal/35 bg-transparent text-charcoal hover:bg-charcoal hover:text-ivory",
+        copper:
+          "rounded-full bg-copper text-primary-foreground border border-copper hover:bg-copper-soft hover:border-copper-soft",
+        ivory:
+          "rounded-full bg-ivory text-charcoal border border-ivory hover:bg-beige hover:border-beige",
+        architectural:
+          "rounded-full border border-charcoal/35 bg-transparent text-charcoal hover:bg-charcoal hover:text-ivory",
         hero: "rounded-full border border-ivory/50 bg-transparent text-ivory hover:bg-ivory hover:text-charcoal",
         text: "p-0 h-auto rounded-none bg-transparent text-copper-deep hover:text-charcoal justify-start",
         tab: "rounded-full border border-line bg-transparent text-muted-foreground hover:border-copper hover:text-charcoal aria-pressed:bg-charcoal aria-pressed:border-charcoal aria-pressed:text-ivory",
-        scene: "rounded-full border border-line-dark bg-transparent text-ivory/75 hover:bg-ivory/10 aria-pressed:bg-ivory aria-pressed:border-ivory aria-pressed:text-charcoal",
+        scene:
+          "rounded-full border border-line-dark bg-transparent text-ivory/75 hover:bg-ivory/10 aria-pressed:bg-ivory aria-pressed:border-ivory aria-pressed:text-charcoal",
         nav: "bg-transparent text-current hover:bg-current/5",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

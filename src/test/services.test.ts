@@ -9,10 +9,19 @@ describe("42-service library", () => {
   it("resolves every listed offering to a dedicated page", () => {
     const names = serviceDirectory.flatMap((category) => category.items);
     expect(names).toHaveLength(42);
-    for (const name of names) expect(getService(directoryServiceSlug(name))?.slug).toBe(directoryServiceSlug(name));
+    for (const name of names)
+      expect(getService(directoryServiceSlug(name))?.slug).toBe(directoryServiceSlug(name));
   });
   it("preserves the seven existing service URLs", () => {
-    for (const slug of ["residential-interior-design", "office-interior-design", "commercial-interior-design", "hospitality-interior-design", "space-planning", "furniture-selection", "turnkey-interior-execution"]) {
+    for (const slug of [
+      "residential-interior-design",
+      "office-interior-design",
+      "commercial-interior-design",
+      "hospitality-interior-design",
+      "space-planning",
+      "furniture-selection",
+      "turnkey-interior-execution",
+    ]) {
       expect(getService(slug)?.slug).toBe(slug);
     }
   });

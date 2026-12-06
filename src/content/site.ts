@@ -15,7 +15,8 @@ export const site = {
     "Opposite Mahesh Sukhramani Office,",
     "Ulhasnagar, Maharashtra 421002, India.",
   ],
-  serviceArea: "Mumbai, Ulhasnagar, Thane, Navi Mumbai and other locations subject to project requirements",
+  serviceArea:
+    "Mumbai, Ulhasnagar, Thane, Navi Mumbai and other locations subject to project requirements",
 } as const;
 
 export const navItems = [

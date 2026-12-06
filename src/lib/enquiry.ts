@@ -14,7 +14,11 @@ export const projectTypes = [
 
 export const enquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name.").max(100, "Name is too long."),
-  email: z.string().trim().max(255, "Email is too long.").email("Please enter a valid email address."),
+  email: z
+    .string()
+    .trim()
+    .max(255, "Email is too long.")
+    .email("Please enter a valid email address."),
   phone: z
     .string()
     .trim()

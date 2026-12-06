@@ -46,10 +46,22 @@ export const coreServices: Service[] = [
       "Home renovation",
     ],
     considerations: [
-      { title: "Daily routines", text: "Layouts are planned around how each room is used from morning to night." },
-      { title: "Storage that disappears", text: "Wardrobes, kitchens and utility storage are sized to what you own and built into the architecture." },
-      { title: "Light and comfort", text: "Natural light, ventilation and layered lighting are considered together." },
-      { title: "Materials for living", text: "Finishes are chosen for how they age and how easily they are maintained." },
+      {
+        title: "Daily routines",
+        text: "Layouts are planned around how each room is used from morning to night.",
+      },
+      {
+        title: "Storage that disappears",
+        text: "Wardrobes, kitchens and utility storage are sized to what you own and built into the architecture.",
+      },
+      {
+        title: "Light and comfort",
+        text: "Natural light, ventilation and layered lighting are considered together.",
+      },
+      {
+        title: "Materials for living",
+        text: "Finishes are chosen for how they age and how easily they are maintained.",
+      },
     ],
     featured: true,
   },
@@ -58,7 +70,8 @@ export const coreServices: Service[] = [
     number: "02",
     name: "Corporate & Office Interiors",
     title: "Office Interior Design",
-    seoTitle: "Office Interior Designer in Mumbai | Corporate Interior Design | The Studio Infinito",
+    seoTitle:
+      "Office Interior Designer in Mumbai | Corporate Interior Design | The Studio Infinito",
     seoDescription:
       "Corporate and office interior design in Mumbai: efficient workspace planning, reception and meeting areas, and detailing that reflects your brand.",
     tagline: "Workspaces shaped around people and performance.",
@@ -78,10 +91,22 @@ export const coreServices: Service[] = [
       "Brand expression through materials and detail",
     ],
     considerations: [
-      { title: "Efficient layouts", text: "Seating, circulation and shared areas are balanced to use the floor plate well." },
-      { title: "Focus and collaboration", text: "Quiet zones and meeting spaces are separated so each works properly." },
-      { title: "Comfort", text: "Lighting, acoustics and ergonomics are treated as part of the design." },
-      { title: "Identity", text: "Materials and detailing carry the organisation's character without relying on signage." },
+      {
+        title: "Efficient layouts",
+        text: "Seating, circulation and shared areas are balanced to use the floor plate well.",
+      },
+      {
+        title: "Focus and collaboration",
+        text: "Quiet zones and meeting spaces are separated so each works properly.",
+      },
+      {
+        title: "Comfort",
+        text: "Lighting, acoustics and ergonomics are treated as part of the design.",
+      },
+      {
+        title: "Identity",
+        text: "Materials and detailing carry the organisation's character without relying on signage.",
+      },
     ],
     featured: true,
   },
@@ -110,10 +135,22 @@ export const coreServices: Service[] = [
       "Clinic, spa and salon interiors",
     ],
     considerations: [
-      { title: "Customer movement", text: "Entry, browsing paths and pause points are planned deliberately." },
-      { title: "Display", text: "Fixtures and lighting are designed around the products they present." },
-      { title: "Operations", text: "Storage, billing and staff movement are resolved within the layout." },
-      { title: "Visual identity", text: "Colour, material and form are used to make the brand recognisable in the space." },
+      {
+        title: "Customer movement",
+        text: "Entry, browsing paths and pause points are planned deliberately.",
+      },
+      {
+        title: "Display",
+        text: "Fixtures and lighting are designed around the products they present.",
+      },
+      {
+        title: "Operations",
+        text: "Storage, billing and staff movement are resolved within the layout.",
+      },
+      {
+        title: "Visual identity",
+        text: "Colour, material and form are used to make the brand recognisable in the space.",
+      },
     ],
     featured: true,
   },
@@ -122,7 +159,8 @@ export const coreServices: Service[] = [
     number: "04",
     name: "Hospitality Interiors",
     title: "Hospitality Interior Design",
-    seoTitle: "Hospitality Interior Design in Mumbai | Restaurants, Cafés & Hotels | The Studio Infinito",
+    seoTitle:
+      "Hospitality Interior Design in Mumbai | Restaurants, Cafés & Hotels | The Studio Infinito",
     seoDescription:
       "Hospitality interior design for cafés, restaurants and boutique hotels, with careful attention to ambience, circulation, materials and guest comfort.",
     tagline: "Spaces that create memorable experiences.",
@@ -142,10 +180,22 @@ export const coreServices: Service[] = [
       "Lighting and ambience design",
     ],
     considerations: [
-      { title: "Ambience", text: "Lighting, texture and colour are layered to set the mood at different times of day." },
-      { title: "Circulation", text: "Guest and service routes are planned so they do not compete." },
-      { title: "Durability", text: "Materials are selected to cope with heavy daily use and cleaning." },
-      { title: "Comfort", text: "Seating, acoustics and spacing are considered from the guest's point of view." },
+      {
+        title: "Ambience",
+        text: "Lighting, texture and colour are layered to set the mood at different times of day.",
+      },
+      {
+        title: "Circulation",
+        text: "Guest and service routes are planned so they do not compete.",
+      },
+      {
+        title: "Durability",
+        text: "Materials are selected to cope with heavy daily use and cleaning.",
+      },
+      {
+        title: "Comfort",
+        text: "Seating, acoustics and spacing are considered from the guest's point of view.",
+      },
     ],
     featured: true,
   },
@@ -174,8 +224,14 @@ export const coreServices: Service[] = [
       "3D interior visualisation",
     ],
     considerations: [
-      { title: "Proportion", text: "Room sizes and furniture are checked against real dimensions." },
-      { title: "Movement", text: "Clear routes are kept between entrances, seating and work areas." },
+      {
+        title: "Proportion",
+        text: "Room sizes and furniture are checked against real dimensions.",
+      },
+      {
+        title: "Movement",
+        text: "Clear routes are kept between entrances, seating and work areas.",
+      },
       { title: "Function", text: "Each zone is given the space its activity actually needs." },
       { title: "Flexibility", text: "Layouts allow for how needs may change over time." },
     ],
@@ -206,7 +262,10 @@ export const coreServices: Service[] = [
       "Colour consultation, interior styling and décor",
     ],
     considerations: [
-      { title: "Scale", text: "Every piece is checked against the room and the furniture around it." },
+      {
+        title: "Scale",
+        text: "Every piece is checked against the room and the furniture around it.",
+      },
       { title: "Comfort", text: "Seat heights, depths and upholstery are chosen for real use." },
       { title: "Material", text: "Timber, stone, metal and fabric are combined with restraint." },
       { title: "Cohesion", text: "Furniture, lighting and décor are selected as one palette." },
@@ -238,10 +297,22 @@ export const coreServices: Service[] = [
       "Review and handover",
     ],
     considerations: [
-      { title: "Clear scope", text: "What is included is defined and agreed before execution starts." },
-      { title: "Coordinated information", text: "Drawings and specifications guide the work on site." },
-      { title: "On-ground capability", text: "Site engineering and execution are supported by our team and associates." },
-      { title: "Attention to detail", text: "Junctions, finishes and fittings are checked as the work progresses." },
+      {
+        title: "Clear scope",
+        text: "What is included is defined and agreed before execution starts.",
+      },
+      {
+        title: "Coordinated information",
+        text: "Drawings and specifications guide the work on site.",
+      },
+      {
+        title: "On-ground capability",
+        text: "Site engineering and execution are supported by our team and associates.",
+      },
+      {
+        title: "Attention to detail",
+        text: "Junctions, finishes and fittings are checked as the work progresses.",
+      },
     ],
     featured: true,
   },
@@ -343,29 +414,53 @@ export function directoryServiceSlug(name: string): string {
     "Furniture Selection & Curation": "furniture-selection",
     "Turnkey Interior Execution": "turnkey-interior-execution",
   };
-  return aliases[name] ?? name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return (
+    aliases[name] ??
+    name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+  );
 }
 
-export const services: Service[] = serviceDirectory.flatMap((category) => category.items).map((name, index) => {
-  const slug = directoryServiceSlug(name);
-  const core = coreServices.find((service) => service.slug === slug);
-  if (core) return { ...core, number: String(index + 1).padStart(2, "0") };
-  const brief = specialistBriefs.find((entry) => entry.name === name);
-  const parent = coreServices.find((entry) => entry.slug === brief?.parent);
-  if (!brief || !parent) throw new Error(`Missing authored service: ${name}`);
-  return {
-    slug, number: String(index + 1).padStart(2, "0"), name, title: name,
-    seoTitle: `${name} | The Studio Infinito`, seoDescription: brief.summary,
-    tagline: brief.tagline, summary: brief.summary, image: parent.image,
-    intro: [brief.approach], scope: brief.scope,
-    considerations: [...brief.focus, ...parent.considerations.slice(2, 4)], featured: false,
-  };
-});
+export const services: Service[] = serviceDirectory
+  .flatMap((category) => category.items)
+  .map((name, index) => {
+    const slug = directoryServiceSlug(name);
+    const core = coreServices.find((service) => service.slug === slug);
+    if (core) return { ...core, number: String(index + 1).padStart(2, "0") };
+    const brief = specialistBriefs.find((entry) => entry.name === name);
+    const parent = coreServices.find((entry) => entry.slug === brief?.parent);
+    if (!brief || !parent) throw new Error(`Missing authored service: ${name}`);
+    return {
+      slug,
+      number: String(index + 1).padStart(2, "0"),
+      name,
+      title: name,
+      seoTitle: `${name} | The Studio Infinito`,
+      seoDescription: brief.summary,
+      tagline: brief.tagline,
+      summary: brief.summary,
+      image: parent.image,
+      intro: [brief.approach],
+      scope: brief.scope,
+      considerations: [...brief.focus, ...parent.considerations.slice(2, 4)],
+      featured: false,
+    };
+  });
 
 export const featuredServices = services.filter((service) => service.featured);
 
 export function relatedServices(slug: string): Service[] {
-  const category = serviceDirectory.find((entry) => entry.items.some((name) => directoryServiceSlug(name) === slug));
+  const category = serviceDirectory.find((entry) =>
+    entry.items.some((name) => directoryServiceSlug(name) === slug),
+  );
   if (!category) return [];
-  return category.items.map((name) => getService(directoryServiceSlug(name))).filter((service): service is Service => Boolean(service) && service?.slug !== slug).slice(0, 4);
+  return category.items
+    .map((name) => getService(directoryServiceSlug(name)))
+    .filter((service): service is Service => Boolean(service) && service?.slug !== slug)
+    .slice(0, 4);
 }

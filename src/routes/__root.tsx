@@ -84,14 +84,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "The Studio Infinito" },
-      { name: "description", content: "Interior design, space planning and turnkey execution by Sunny Sobhani." },
+      {
+        name: "description",
+        content: "Interior design, space planning and turnkey execution by Sunny Sobhani.",
+      },
       { name: "author", content: "The Studio Infinito" },
       { name: "robots", content: "noindex, nofollow, noarchive" },
       { property: "og:title", content: "The Studio Infinito" },
-      { property: "og:description", content: "Interior design, space planning and turnkey execution by Sunny Sobhani." },
+      {
+        property: "og:description",
+        content: "Interior design, space planning and turnkey execution by Sunny Sobhani.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
       {
@@ -101,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -131,7 +139,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Header />
-      <main id="main"><Outlet /></main>
+      <main id="main">
+        <Outlet />
+      </main>
       <Footer />
     </QueryClientProvider>
   );
