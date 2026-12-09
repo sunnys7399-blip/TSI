@@ -1,0 +1,120 @@
+<?php
+/**
+ * TSI Studio child theme: brand tokens, fonts, header, footer and mobile consultation bar.
+ * Content types, widgets, SEO and structured data live in the TSI Studio Core plugin, so
+ * switching theme never loses content.
+ *
+ * @package TSI_Hello_Child
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const TSI_THEME_VERSION = '0.1.0';
+
+add_action(
+	'after_setup_theme',
+	static function () {
+		load_child_theme_textdomain( 'tsi-hello-child', get_stylesheet_directory() . '/languages' );
+		// Block editor palette = brand palette, so editors cannot drift off-brand by accident.
+		add_theme_support(
+			'editor-color-palette',
+			array(
+				array( 'name' => __( 'Warm Ivory', 'tsi-hello-child' ), 'slug' => 'ivory', 'color' => '#F5F1EA' ),
+				array( 'name' => __( 'Deep Plum Charcoal', 'tsi-hello-child' ), 'slug' => 'charcoal', 'color' => '#3A2E2A' ),
+				array( 'name' => __( 'Terracotta Copper', 'tsi-hello-child' ), 'slug' => 'copper', 'color' => '#C07A5B' ),
+				array( 'name' => __( 'Copper (text on light)', 'tsi-hello-child' ), 'slug' => 'copper-deep', 'color' => '#96543A' ),
+				array( 'name' => __( 'Soft Taupe', 'tsi-hello-child' ), 'slug' => 'taupe', 'color' => '#A89880' ),
+				array( 'name' => __( 'Forest Green', 'tsi-hello-child' ), 'slug' => 'forest', 'color' => '#2E3A2F' ),
+			)
+		);
+	},
+	20
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		// shortcut: fonts load from Google Fonts like the React site; self-host before launch for privacy and speed.
+		wp_enqueue_style( 'tsi-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google versions the URL.
+		wp_enqueue_style( 'tsi-site', get_stylesheet_directory_uri() . '/assets/css/site.css', array(), TSI_THEME_VERSION ); // No dependency: Hello's own CSS can be switched off in its settings.
+		wp_enqueue_script( 'tsi-site', get_stylesheet_directory_uri() . '/assets/js/site.js', array(), TSI_THEME_VERSION, array( 'strategy' => 'defer' ) );
+	},
+	20
+);
+
+add_filter(
+	'wp_resource_hints',
+	static function ( array $urls, string $relation ): array {
+		if ( 'preconnect' === $relation ) {
+			$urls[] = 'https://fonts.googleapis.com';
+			$urls[] = array(
+				'href'        => 'https://fonts.gstatic.com',
+				'crossorigin' => 'anonymous',
+			);
+		}
+		return $urls;
+	},
+	10,
+	2
+);
+
+/** Site facts from the plugin, with safe defaults if the plugin is inactive. */
+function tsi_theme_site(): array {
+	$site = function_exists( 'tsi_core_site' ) ? tsi_core_site() : array();
+	return $site + array(
+		'name'         => get_bloginfo( 'name' ),
+		'wordmark'     => strtoupper( get_bloginfo( 'name' ) ),
+		'attribution'  => 'By Sunny Sobhani',
+		'tagline'      => get_bloginfo( 'description' ),
+		'phoneDisplay' => '+91 93200 03358',
+		'phoneHref'    => 'tel:+919320003358',
+		'addressLines' => array(),
+	);
+}
+
+/** WhatsApp link with the studio's standard opening message. */
+function tsi_theme_whatsapp_url(): string {
+	$number = function_exists( 'tsi_core_whatsapp_number' ) ? tsi_core_whatsapp_number() : '919320003358';
+	return 'https://wa.me/' . $number . '?text=' . rawurlencode( "Hello The Studio Infinito, I'd like to discuss a project." );
+}
+
+/**
+ * Fallback menu, used until the owner assigns a menu: the React site's navigation, listing
+ * only destinations that exist on this site so the menu never links to a 404.
+ */
+function tsi_theme_fallback_menu( array $args ): void {
+	$items = array( array( __( 'Home', 'tsi-hello-child' ), home_url( '/' ) ) );
+	foreach ( array( 'studio' => __( 'Studio', 'tsi-hello-child' ) ) as $slug => $label ) {
+		$page = get_page_by_path( $slug );
+		if ( $page ) {
+			$items[] = array( $label, get_permalink( $page ) );
+		}
+	}
+	foreach ( array( 'tsi_service' => __( 'Services', 'tsi-hello-child' ), 'tsi_project' => __( 'Projects', 'tsi-hello-child' ) ) as $type => $label ) {
+		if ( post_type_exists( $type ) ) {
+			$items[] = array( $label, get_post_type_archive_link( $type ) );
+		}
+	}
+	$process = get_page_by_path( 'process' );
+	if ( $process ) {
+		$items[] = array( __( 'Process', 'tsi-hello-child' ), get_permalink( $process ) );
+	}
+	if ( post_type_exists( 'tsi_journal' ) ) {
+		$items[] = array( __( 'Journal', 'tsi-hello-child' ), get_post_type_archive_link( 'tsi_journal' ) );
+	}
+	$contact = get_page_by_path( 'contact' );
+	if ( $contact ) {
+		$items[] = array( __( 'Contact', 'tsi-hello-child' ), get_permalink( $contact ) );
+	}
+	echo '<ul class="' . esc_attr( $args['menu_class'] ?? 'menu' ) . '">';
+	foreach ( $items as [ $label, $url ] ) {
+		echo '<li><a href="' . esc_url( (string) $url ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+	echo '</ul>';
+}
+
+/** URL of the Contact page, or the WhatsApp chat when it does not exist yet. */
+function tsi_theme_contact_url(): string {
+	$contact = get_page_by_path( 'contact' );
+	return $contact ? (string) get_permalink( $contact ) : tsi_theme_whatsapp_url();
+}

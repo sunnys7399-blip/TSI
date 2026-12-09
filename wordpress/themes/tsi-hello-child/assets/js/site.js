@@ -1,0 +1,55 @@
+/**
+ * Header (scroll state, mobile menu) and the mobile consultation bar.
+ * Same behaviour as Header.tsx and MobileConsultation.tsx in the React site.
+ */
+(function () {
+  "use strict";
+  var header = document.querySelector("[data-tsi-header]");
+  var toggle = document.querySelector("[data-tsi-menu-toggle]");
+  var label = document.querySelector("[data-tsi-menu-label]");
+  var mobileNav = document.getElementById("tsi-mobile-nav");
+  var cta = document.querySelector("[data-tsi-mobile-cta]");
+
+  function isOpen() {
+    return !!toggle && toggle.getAttribute("aria-expanded") === "true";
+  }
+
+  function setOpen(open) {
+    if (!header || !toggle || !mobileNav) return;
+    header.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    mobileNav.hidden = !open;
+    if (label) label.textContent = open ? "Close menu" : "Open menu";
+    update();
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setOpen(!isOpen());
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  function enquiryVisible() {
+    var forms = document.querySelectorAll("[data-tsi-enquiry]");
+    for (var i = 0; i < forms.length; i++) {
+      var box = forms[i].getBoundingClientRect();
+      if (box.top < window.innerHeight && box.bottom > 0) return true;
+    }
+    return false;
+  }
+
+  function update() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
+    if (cta) cta.hidden = window.scrollY <= 420 || isOpen() || enquiryVisible();
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+})();
