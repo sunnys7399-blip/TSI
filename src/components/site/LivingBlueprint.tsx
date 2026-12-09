@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ConceptImage, SectionHeading } from "./Elements";
+import { SectionHeading } from "./Elements";
 import { RotateCcw, RotateCw, ZoomIn, ZoomOut, View, Grid2X2, Undo2 } from "lucide-react";
 import {
   blueprintFinishes,
@@ -64,7 +64,6 @@ export function LivingBlueprint() {
               <Button
                 key={option}
                 variant="scene"
-                disabled={stage === 3}
                 aria-pressed={layout === option}
                 onClick={() => setLayout(option)}
                 className="text-xs"
@@ -77,7 +76,6 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3}
               aria-label="Perspective view"
               title="Perspective view"
               aria-pressed={settings.view === "perspective"}
@@ -88,7 +86,6 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3}
               aria-label="Top view"
               title="Top view"
               aria-pressed={settings.view === "plan"}
@@ -99,7 +96,6 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3}
               aria-label="Rotate left"
               title="Rotate left"
               onClick={() => setSettings((s) => ({ ...s, rotation: s.rotation - 1 }))}
@@ -109,7 +105,6 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3}
               aria-label="Rotate right"
               title="Rotate right"
               onClick={() => setSettings((s) => ({ ...s, rotation: s.rotation + 1 }))}
@@ -119,7 +114,7 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3 || settings.zoom <= -2}
+              disabled={settings.zoom <= -2}
               aria-label="Zoom out"
               title="Zoom out"
               onClick={() => setSettings((s) => ({ ...s, zoom: blueprintZoom(s.zoom, -1) }))}
@@ -129,7 +124,7 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3 || settings.zoom >= 3}
+              disabled={settings.zoom >= 3}
               aria-label="Zoom in"
               title="Zoom in"
               onClick={() => setSettings((s) => ({ ...s, zoom: blueprintZoom(s.zoom, 1) }))}
@@ -139,7 +134,6 @@ export function LivingBlueprint() {
             <Button
               variant="scene"
               size="icon"
-              disabled={stage === 3}
               aria-label="Reset view"
               title="Reset view"
               onClick={() =>
@@ -159,9 +153,7 @@ export function LivingBlueprint() {
           className="relative h-[360px] sm:h-[460px] lg:h-[520px] overflow-hidden"
           aria-label="The Living Blueprint architectural study"
         >
-          {stage === 3 ? (
-            <ConceptImage image="hero" className="h-full w-full" />
-          ) : visible ? (
+          {visible ? (
             <Suspense
               fallback={
                 <div className="h-full flex items-center justify-center text-ivory/60 text-sm">
@@ -179,7 +171,7 @@ export function LivingBlueprint() {
             <p className="font-display text-2xl mt-2">{stages[stage]}</p>
           </div>
         </div>
-        {stage === 2 && (
+        {stage >= 2 && (
           <div
             className="flex flex-wrap gap-4 items-center pb-5"
             role="group"

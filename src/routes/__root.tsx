@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
+import { MobileConsultation } from "@/components/site/MobileConsultation";
 import { Footer } from "@/components/site/Footer";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -143,6 +144,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <MobileConsultation />
     </QueryClientProvider>
   );
 }

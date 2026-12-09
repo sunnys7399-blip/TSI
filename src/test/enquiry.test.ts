@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateEnquiry } from "@/lib/enquiry";
+import { enquiryWhatsAppUrl, validateEnquiry } from "@/lib/enquiry";
 
 const valid = {
   fullName: "Asha Mehta",
@@ -13,6 +13,31 @@ const valid = {
 };
 
 describe("enquiry validation", () => {
+  it("keeps timeline and investment optional", () => {
+    const result = validateEnquiry(valid);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.timeline).toBe("");
+      expect(result.data.investment).toBe("");
+      expect(decodeURIComponent(enquiryWhatsAppUrl(result.data))).not.toContain(
+        "Project timeline:",
+      );
+    }
+  });
+  it("passes optional preferences to +91 93200 03358 on WhatsApp", () => {
+    const result = validateEnquiry({
+      ...valid,
+      timeline: "Start in 3 months",
+      investment: "₹15–20 lakh",
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      const url = new URL(enquiryWhatsAppUrl(result.data));
+      expect(url.origin + url.pathname).toBe("https://wa.me/919320003358");
+      expect(url.searchParams.get("text")).toContain("Project timeline: Start in 3 months");
+      expect(url.searchParams.get("text")).toContain("Approximate investment range: ₹15–20 lakh");
+    }
+  });
   it("accepts a complete enquiry", () => {
     expect(validateEnquiry(valid).ok).toBe(true);
   });
