@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  enquiryWhatsAppUrl,
   projectTypes,
   validateEnquiry,
   type EnquiryErrors,
@@ -28,22 +29,7 @@ export function ContactForm() {
       return;
     }
     setErrors({});
-    const d = result.data;
-    const message = [
-      "Hello The Studio Infinito, I'd like to discuss a project.",
-      "",
-      `Name: ${d.fullName}`,
-      `Email: ${d.email}`,
-      `Contact: ${d.phone}`,
-      `Project type: ${d.projectType}`,
-      d.location ? `Location: ${d.location}` : "",
-      d.area ? `Approximate area: ${d.area}` : "",
-      "",
-      d.description,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    const nextUrl = `https://wa.me/919320003358?text=${encodeURIComponent(message)}`;
+    const nextUrl = enquiryWhatsAppUrl(result.data);
     setUrl(nextUrl);
     setPrepared(true);
     window.open(nextUrl, "_blank", "noopener,noreferrer");
@@ -154,6 +140,34 @@ export function ContactForm() {
             {...attributes("area")}
           />
           {error("area")}
+        </div>
+        <div>
+          <label htmlFor="timeline" className="text-xs text-ivory/75">
+            Project Timeline · optional
+          </label>
+          <input
+            id="timeline"
+            name="timeline"
+            maxLength={120}
+            placeholder="e.g. Start in 3 months"
+            className={fieldClass}
+            {...attributes("timeline")}
+          />
+          {error("timeline")}
+        </div>
+        <div>
+          <label htmlFor="investment" className="text-xs text-ivory/75">
+            Approximate Investment Range · optional
+          </label>
+          <input
+            id="investment"
+            name="investment"
+            maxLength={120}
+            placeholder="Your preferred range, if decided"
+            className={fieldClass}
+            {...attributes("investment")}
+          />
+          {error("investment")}
         </div>
       </div>
       <div>

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Color, CanvasTexture, SRGBColorSpace, type Group } from "three";
+import { Color, CanvasTexture, SRGBColorSpace, type Group, type MeshStandardMaterial } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { ConceptImage } from "./Elements";
 import type { BlueprintCamera, BlueprintFinish, BlueprintLayout } from "@/lib/blueprint";
 
 type Palette = {
@@ -31,7 +32,7 @@ function tokenColour(name: string) {
   );
 }
 function Controls({ settings }: { settings: BlueprintCamera }) {
-  const { camera, gl, invalidate } = useThree();
+  const { camera, gl, invalidate, size } = useThree();
   const controlsRef = useRef<OrbitControls | null>(null);
   const previousZoom = useRef(settings.zoom);
   const previousRotation = useRef(settings.rotation);
@@ -55,11 +56,14 @@ function Controls({ settings }: { settings: BlueprintCamera }) {
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    if (settings.view === "plan") camera.position.set(0, 17, 0.01);
-    else camera.position.set(8, 8, 9);
+    const framing = size.width < size.height * 1.2 ? 1.3 : 1;
+    if (settings.view === "plan") camera.position.set(0, 17 * framing, 0.01);
+    else camera.position.set(8 * framing, 8 * framing, 9 * framing);
+    previousZoom.current = settings.zoom;
+    previousRotation.current = settings.rotation;
     controls.update();
     invalidate();
-  }, [settings.view, settings.reset, camera, invalidate]);
+  }, [settings.view, settings.reset, camera, invalidate, size.width, size.height]);
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
@@ -101,6 +105,9 @@ function Room({
 }) {
   const group = useRef<Group>(null);
   const announced = useRef(false);
+  const floorMaterial = useRef<MeshStandardMaterial>(null);
+  const wallMaterials = useRef<(MeshStandardMaterial | null)[]>([]);
+  const detail = useRef<Group>(null);
   const { invalidate } = useThree();
   const reducedMotion = useRef(false);
   useEffect(() => {
@@ -110,33 +117,48 @@ function Room({
     finish === "natural" ? palette.taupe : finish === "botanical" ? palette.beige : palette.ivory;
   const accent =
     finish === "natural" ? palette.copper : finish === "botanical" ? palette.sage : palette.plum;
-  const texture = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 256;
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      ctx.fillStyle = `#${floor.getHexString()}`;
-      ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = `#${palette.taupe.getHexString()}`;
-      ctx.globalAlpha = 0.35;
-      for (let i = 0; i < 256; i += 32) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i, 256);
-        ctx.stroke();
+  const textures = useMemo(() => {
+    function makeTexture(kind: "wood" | "stone" | "plaster") {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = `#${(kind === "plaster" ? palette.ivory : kind === "stone" ? palette.beige : palette.taupe).getHexString()}`;
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = `#${palette.charcoal.getHexString()}`;
+        for (let i = 0; i < 2200; i++) {
+          ctx.globalAlpha = kind === "plaster" ? 0.035 : 0.07;
+          ctx.fillRect(
+            (i * 73) % 256,
+            (i * 137) % 256,
+            kind === "wood" ? 1 : 2,
+            kind === "wood" ? 12 + (i % 26) : 1,
+          );
+        }
+        ctx.strokeStyle = `#${palette.charcoal.getHexString()}`;
+        ctx.globalAlpha = 0.13;
+        if (kind === "wood")
+          for (let x = 0; x < 256; x += 64) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, 256);
+            ctx.stroke();
+          }
       }
-      for (let i = 0; i < 1200; i++) {
-        const x = (i * 73) % 256;
-        const y = (i * 137) % 256;
-        ctx.fillStyle = `#${palette.taupe.getHexString()}`;
-        ctx.fillRect(x, y, 1, 1);
-      }
+      const t = new CanvasTexture(canvas);
+      t.colorSpace = SRGBColorSpace;
+      return t;
     }
-    const t = new CanvasTexture(canvas);
-    t.colorSpace = SRGBColorSpace;
-    return t;
-  }, [palette, floor]);
-  useEffect(() => () => texture.dispose(), [texture]);
+    return {
+      wood: makeTexture("wood"),
+      stone: makeTexture("stone"),
+      plaster: makeTexture("plaster"),
+    };
+  }, [palette]);
+  useEffect(
+    () => () => Object.values(textures).forEach((texture) => texture.dispose()),
+    [textures],
+  );
   useFrame((_, delta) => {
     if (!announced.current) {
       announced.current = true;
@@ -149,12 +171,38 @@ function Room({
       : group.current.scale.y +
         (target - group.current.scale.y) * (1 - Math.exp(-8 * Math.min(delta, 0.05)));
     group.current.scale.y = Math.abs(next - target) < 0.005 ? target : next;
-    if (group.current.scale.y !== target) invalidate();
+    let moving = group.current.scale.y !== target;
+    const blend = reducedMotion.current ? 1 : 1 - Math.exp(-8 * Math.min(delta, 0.05));
+    const floorTarget = stage >= 2 ? floor : palette.charcoal;
+    if (floorMaterial.current) {
+      floorMaterial.current.color.lerp(floorTarget, blend);
+      if (!floorMaterial.current.color.equals(floorTarget)) {
+        if (
+          Math.abs(floorMaterial.current.color.r - floorTarget.r) +
+            Math.abs(floorMaterial.current.color.g - floorTarget.g) +
+            Math.abs(floorMaterial.current.color.b - floorTarget.b) <
+          0.002
+        )
+          floorMaterial.current.color.copy(floorTarget);
+        else moving = true;
+      }
+    }
+    for (const wall of wallMaterials.current)
+      if (wall) wall.color.lerp(stage === 0 ? palette.copper : palette.ivory, blend);
+    if (detail.current) {
+      const detailTarget = stage === 3 ? 1 : 0.001;
+      detail.current.scale.y += (detailTarget - detail.current.scale.y) * blend;
+      if (Math.abs(detail.current.scale.y - detailTarget) < 0.005)
+        detail.current.scale.y = detailTarget;
+      else moving = true;
+    }
+    if (moving) invalidate();
   });
   useEffect(() => {
     invalidate();
   }, [stage, layout, finish, invalidate]);
-  const material = stage === 0 ? palette.copper : palette.ivory;
+  const textured = stage >= 2;
+  const floorMap = finish === "natural" ? textures.wood : textures.stone;
   return (
     <>
       <ambientLight intensity={1.4} />
@@ -163,8 +211,8 @@ function Room({
       <mesh position={[0, -0.07, 0]}>
         <boxGeometry args={[7.6, 0.12, 5.6]} />
         <meshStandardMaterial
-          color={stage === 2 ? floor : palette.charcoal}
-          map={stage === 2 ? texture : null}
+          ref={floorMaterial}
+          map={textured ? floorMap : null}
           roughness={0.8}
         />
       </mesh>
@@ -187,40 +235,61 @@ function Room({
             <mesh key={i} position={wall.pos}>
               <boxGeometry args={wall.size} />
               <meshStandardMaterial
-                color={material}
+                ref={(mat) => {
+                  wallMaterials.current[i] = mat;
+                }}
                 wireframe={stage === 0}
                 roughness={0.92}
-                map={stage === 2 ? texture : null}
+                map={textured ? textures.plaster : null}
               />
             </mesh>
           ))}
         {/* Abstract layout volumes, not photorealistic model substitutes. */}
         <mesh position={layout === "open" ? [-0.5, 0.32, -1.25] : [-1.3, 0.32, -1.25]}>
           <boxGeometry args={[2.7, 0.64, 0.9]} />
-          <meshStandardMaterial color={palette.ivory} wireframe={stage < 2} />
+          <meshStandardMaterial
+            color={palette.ivory}
+            map={textured ? textures.plaster : null}
+            roughness={0.95}
+            wireframe={stage < 2}
+          />
         </mesh>
         <mesh position={layout === "open" ? [-0.5, 0.2, 0.1] : [-1.3, 0.2, 0.1]}>
           <cylinderGeometry args={[0.7, 0.7, 0.4, 40]} />
           <meshStandardMaterial
-            color={stage === 2 ? floor : palette.beige}
+            color={palette.beige}
+            map={textured ? textures.stone : null}
             wireframe={stage < 2}
             roughness={0.65}
           />
         </mesh>
         <mesh position={[-2.4, 0.4, 1.25]}>
           <boxGeometry args={[0.9, 0.8, 0.9]} />
-          <meshStandardMaterial
-            color={stage === 2 ? accent : palette.forest}
-            wireframe={stage < 2}
-          />
+          <meshStandardMaterial color={textured ? accent : palette.forest} wireframe={stage < 2} />
         </mesh>
         <mesh position={layout === "open" ? [2.35, 0.28, 0.4] : [2.35, 0.28, -1.3]}>
           <boxGeometry args={[1.5, 0.56, 1.9]} />
-          <meshStandardMaterial
-            color={stage === 2 ? accent : palette.ivory}
-            wireframe={stage < 2}
-          />
+          <meshStandardMaterial color={textured ? accent : palette.ivory} wireframe={stage < 2} />
         </mesh>
+        <group ref={detail} scale={[1, 0.001, 1]}>
+          {/* Layered abstract finish volumes remain in the same architectural study. */}
+          <mesh position={layout === "open" ? [-0.5, 0.04, 0.1] : [-1.3, 0.04, 0.1]}>
+            <boxGeometry args={[3.5, 0.05, 2.5]} />
+            <meshStandardMaterial color={palette.beige} map={textures.plaster} roughness={1} />
+          </mesh>
+          <mesh position={layout === "open" ? [-0.5, 0.82, -1.55] : [-1.3, 0.82, -1.55]}>
+            <boxGeometry args={[2.7, 0.5, 0.22]} />
+            <meshStandardMaterial color={accent} map={textures.plaster} roughness={1} />
+          </mesh>
+          <mesh position={[-1.3, 1.55, -2.39]}>
+            <boxGeometry args={[1.7, 0.9, 0.05]} />
+            <meshStandardMaterial color={palette.taupe} map={textures.wood} roughness={0.6} />
+          </mesh>
+          <mesh position={[-1.3, 1.55, -2.35]}>
+            <boxGeometry args={[1.5, 0.7, 0.05]} />
+            <meshStandardMaterial color={accent} map={textures.plaster} roughness={0.9} />
+          </mesh>
+        </group>
       </group>
       <Controls settings={settings} />
     </>
@@ -239,6 +308,13 @@ export default function BlueprintScene({
 }) {
   const [palette, setPalette] = useState<Palette | null>(null);
   const [isReady, setReady] = useState(false);
+  const [supported, setSupported] = useState<boolean | null>(null);
+  useEffect(() => {
+    const probe = document.createElement("canvas");
+    const context = probe.getContext("webgl2") ?? probe.getContext("webgl");
+    setSupported(Boolean(context));
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+  }, []);
   useEffect(() => {
     setPalette({
       ivory: tokenColour("ivory"),
@@ -251,7 +327,8 @@ export default function BlueprintScene({
       sage: tokenColour("sage"),
     });
   }, []);
-  if (!palette) return <div className="h-full" />;
+  if (supported === false) return <ConceptImage image="hero" className="h-full w-full" />;
+  if (!palette || supported === null) return <div className="h-full" />;
   return (
     <div
       className="h-full w-full"
@@ -265,12 +342,7 @@ export default function BlueprintScene({
         dpr={[1, 1.5]}
         camera={{ position: [8, 8, 9], fov: 36 }}
         gl={{ antialias: true, alpha: true }}
-        fallback={
-          <div className="text-ivory/65 text-center p-12">
-            The architectural study is unavailable on this device. Select Finished Space to view the
-            concept.
-          </div>
-        }
+        fallback={<ConceptImage image="hero" className="h-full w-full" />}
       >
         <Room
           stage={stage}
