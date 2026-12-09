@@ -1,21 +1,14 @@
-import { useState, useRef, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Sparkles,
-  LoaderCircle,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, Sparkles, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { ConceptImage } from "./Elements";
 import {
   guideInputSchema,
-  guideEventSchema,
   guideWhatsAppUrl,
+  recommendServices,
   type GuideResult,
   type GuideInput,
 } from "@/lib/service-guide";
@@ -25,16 +18,12 @@ export function ServiceGuide() {
   const [need, setNeed] = useState<GuideInput["need"]>("Not sure");
   const [result, setResult] = useState<GuideResult | null>(null);
   const [submitted, setSubmitted] = useState<GuideInput | null>(null);
-  const [busy, setBusy] = useState(false);
-  const running = useRef(false);
-  const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [handoff, setHandoff] = useState("");
   const field =
     "w-full border-b border-input bg-transparent py-3 text-foreground placeholder:text-muted-foreground rounded-none focus:outline-none focus:border-copper";
-  async function suggest(e: FormEvent<HTMLFormElement>) {
+  function suggest(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (running.current) return;
     const raw = Object.fromEntries(new FormData(e.currentTarget));
     const parsed = guideInputSchema.safeParse({
       space,
@@ -47,59 +36,10 @@ export function ServiceGuide() {
       setError(parsed.error.issues[0]?.message ?? "Please check your project details.");
       return;
     }
-    if (raw["aiConsent"] !== "on") {
-      setError("Please agree to share your project details with the AI guide.");
-      return;
-    }
-    running.current = true;
-    setBusy(true);
     setError("");
-    setResult(null);
     setSubmitted(parsed.data);
     setHandoff("");
-    setStatus("Considering your project…");
-    try {
-      const response = await fetch("/api/service-guide", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      if (!response.ok || !response.body)
-        throw new Error("The guide is unavailable. Please try again or call the studio.");
-      const reader = response.body.getReader(),
-        decoder = new TextDecoder();
-      let buffer = "",
-        completed = false;
-      const consume = (line: string) => {
-        if (!line.trim()) return;
-        const event = guideEventSchema.parse(JSON.parse(line));
-        if (event.type === "progress") setStatus(event.message);
-        if (event.type === "error") throw new Error(event.message);
-        if (event.type === "result") {
-          completed = true;
-          setResult(event.result);
-        }
-      };
-      while (true) {
-        const chunk = await reader.read();
-        buffer += decoder.decode(chunk.value, { stream: !chunk.done });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() ?? "";
-        for (const line of lines) consume(line);
-        if (chunk.done) break;
-      }
-      consume(buffer);
-      if (!completed)
-        throw new Error(
-          "The suggestion was interrupted. Your details are still here; try again or call the studio.",
-        );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "The guide is unavailable right now.");
-    } finally {
-      running.current = false;
-      setBusy(false);
-      setStatus("");
-    }
+    setResult(recommendServices(parsed.data));
   }
   function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -129,7 +69,7 @@ export function ServiceGuide() {
       <section className="container-site pb-24 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-20 items-start">
         <div>
           <form onSubmit={suggest} className="space-y-8" aria-label="Service guide project brief">
-            <fieldset disabled={busy} className="space-y-8 disabled:opacity-65">
+            <fieldset className="space-y-8">
               <div>
                 <legend className="text-sm font-medium mb-3">What kind of space?</legend>
                 <div className="flex flex-wrap gap-2">
@@ -203,31 +143,12 @@ export function ServiceGuide() {
                   placeholder="What needs to change? Tell us about your priorities, your space and any plans you already have."
                 />
               </div>
-              <label className="flex items-start gap-3 text-xs text-muted-foreground">
-                <input
-                  type="checkbox"
-                  name="aiConsent"
-                  className="mt-1 size-4 accent-copper shrink-0"
-                />
-                <span>
-                  I agree to share this project brief with the AI service guide. Please leave out
-                  sensitive or personal details.{" "}
-                  <Link to="/privacy" className="underline">
-                    Privacy Policy
-                  </Link>
-                </span>
-              </label>
             </fieldset>
-            <Button type="submit" variant="copper" size="lg" disabled={busy}>
-              {busy ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
-              {busy ? "Considering Your Space" : result ? "Refresh Suggestions" : "Find My Service"}
+            <Button type="submit" variant="copper" size="lg">
+              <Sparkles />
+              {result ? "Refresh Suggestions" : "Find My Service"}
               <ArrowRight />
             </Button>
-            {busy && (
-              <p role="status" className="text-sm text-muted-foreground">
-                {status}
-              </p>
-            )}
             {error && (
               <p role="alert" className="text-sm text-copper-deep">
                 {error}
@@ -275,8 +196,9 @@ export function ServiceGuide() {
                 </div>
               )}
               <p className="mt-6 text-xs text-muted-foreground">
-                AI-generated guidance based on the studio’s service information. Scope, feasibility,
-                fees and timing need confirmation with the studio.
+                Suggestions are matched in your browser from the studio’s service information; your
+                brief is not sent anywhere until you choose to continue in WhatsApp. Scope,
+                feasibility, fees and timing need confirmation with the studio.
               </p>
               <form onSubmit={send} className="mt-10 space-y-5" aria-label="Send guide enquiry">
                 <h3 className="text-3xl">Take the conversation further.</h3>

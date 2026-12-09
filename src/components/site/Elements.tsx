@@ -53,16 +53,25 @@ export function ConceptImage({
   const asset = images[image];
   return (
     <figure className={cn("relative overflow-hidden", className)}>
-      <img
-        src={asset.src}
-        alt={asset.alt}
-        width={asset.width}
-        height={asset.height}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
+      {asset.src ? (
+        <img
+          src={asset.src}
+          alt={asset.alt}
+          width={asset.width}
+          height={asset.height}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        // Image file not supplied yet: a palette placeholder keeps the layout intact.
+        <div
+          role="img"
+          aria-label={asset.alt}
+          className="absolute inset-0 bg-linear-to-br from-beige via-taupe/60 to-copper/40"
+        />
+      )}
       {caption && (
         <figcaption className="absolute bottom-3 right-3 bg-charcoal-deep/75 text-ivory px-2 py-1 text-[10px] uppercase tracking-[0.1em]">
           Conceptual Design Study

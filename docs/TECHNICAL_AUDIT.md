@@ -14,15 +14,16 @@ Scope: the Lovable export (`089a3808-177c-4967-b0b3-f256c997e6fa (1).zip`, 142 f
 
 ## 2. Build health
 
-| Check | Before | After this branch |
-|---|---|---|
-| `bun install --frozen-lockfile` | passes | passes |
-| Lint (ESLint + Prettier) | 4,457 errors (formatting only), 6 warnings | **0 errors**, 6 warnings (fast-refresh hints) |
-| Typecheck (`tsc --noEmit`) | 1 error: `BlueprintScene.tsx` TS2556 | **clean** |
-| Tests (Vitest) | 13/13 in 5 files | 13/13 |
-| Production build | passes (Cloudflare Worker via Nitro) | passes |
+| Check                           | Before                                     | After this branch                             |
+| ------------------------------- | ------------------------------------------ | --------------------------------------------- |
+| `bun install --frozen-lockfile` | passes                                     | passes                                        |
+| Lint (ESLint + Prettier)        | 4,457 errors (formatting only), 6 warnings | **0 errors**, 6 warnings (fast-refresh hints) |
+| Typecheck (`tsc --noEmit`)      | 1 error: `BlueprintScene.tsx` TS2556       | **clean**                                     |
+| Tests (Vitest)                  | 13/13 in 5 files                           | 13/13                                         |
+| Production build                | passes (Cloudflare Worker via Nitro)       | passes                                        |
 
 Fixes on this branch:
+
 - formatting only, no behaviour change;
 - line endings pinned to LF through `.gitattributes`;
 - the camera-reset type error;
@@ -45,23 +46,23 @@ Fixes on this branch:
 
 ## 4. Findings and blockers
 
-| # | Severity | Finding | Plan |
-|---|---|---|---|
-| 1 | **Blocker** | The 8 images (hero, residential, office, retail, hospitality, planning, turnkey, studio) exist only as `.webp.asset.json` manifests pointing to Lovable storage (`/__l5e/assets-v1/…`). The image files are not in the export, and their source/licence isn't recorded beyond "conceptual". | The owner supplies the files (Lovable project → download) with confirmation they may be used. Until then the preview needs owned placeholders. |
-| 2 | **Blocker for static hosting** | The AI service guide (`/api/service-guide`) is a server route calling `@lovable.dev/ai-gateway` with `LOVABLE_API_KEY`. GitHub Pages can't run it. | Replace it in the static build with a deterministic recommendation from the existing service content. Keep the WhatsApp hand-off. |
-| 3 | High | The AI guide's instructions state "approximately 26-person team". The live WordPress site removed this figure as unverified. | Remove it from the guide's facts until the owner verifies it. |
-| 4 | High | The build is SSR-only for a Cloudflare Worker. GitHub Pages needs prerendered static HTML under the `/TSI/` base path. | Static prerender (TanStack Start prerender/SPA mode), base path `/TSI/`, 404 fallback. Verify every service, project and article URL. |
-| 5 | Medium | Supabase client and auth middleware are bundled (about 640 KB of server libraries), but no page reads data from Supabase. | Confirm, then remove from the static/WordPress deliverables. |
-| 6 | Medium | Lovable-specific code: `lovable-error-reporting.ts`, `@lovable.dev/vite-tanstack-config`, `.lovable/`, generated AI-gateway types. | Keep while the source must still build; replace in the independent deliverables. |
-| 7 | Medium (SEO) | No canonical URLs. Every page is `noindex, nofollow, noarchive`, and `robots.txt` disallows all. That is right for the preview; production needs approved settings. | Keep the preview unindexed. Add canonicals, sitemap and structured data with the production domain at launch. |
-| 8 | Medium | Google Fonts loaded from Google's servers. | Self-host Cormorant Garamond and Inter (OFL) for privacy and performance. |
-| 9 | Low | Six fast-refresh lint warnings (route files export non-components). | Harmless; can be split later. |
-| 10 | Info | `@react-three/fiber` is the largest bundle (~2.2 MB server, ~450 KB gzip). | It already lazy-loads near the viewport; keep checking size. |
+| #   | Severity                       | Finding                                                                                                                                                                                                                                                                                     | Plan                                                                                                                                                                                                                  |
+| --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Blocker**                    | The 8 images (hero, residential, office, retail, hospitality, planning, turnkey, studio) exist only as `.webp.asset.json` manifests pointing to Lovable storage (`/__l5e/assets-v1/…`). The image files are not in the export, and their source/licence isn't recorded beyond "conceptual". | The owner supplies the files (Lovable project → download) with confirmation they may be used. **Interim:** images load from `src/assets/images/` when present; until then a palette placeholder keeps layouts intact. |
+| 2   | **Blocker for static hosting** | The AI service guide (`/api/service-guide`) is a server route calling `@lovable.dev/ai-gateway` with `LOVABLE_API_KEY`. GitHub Pages can't run it.                                                                                                                                          | **Done:** the guide UI now uses a deterministic in-browser recommender (`recommendServices`); WhatsApp hand-off kept. The server route remains for the Lovable build.                                                 |
+| 3   | High                           | The AI guide's instructions state "approximately 26-person team". The live WordPress site removed this figure as unverified.                                                                                                                                                                | Remove it from the guide's facts until the owner verifies it.                                                                                                                                                         |
+| 4   | High                           | The build is SSR-only for a Cloudflare Worker. GitHub Pages needs prerendered static HTML under the `/TSI/` base path.                                                                                                                                                                      | **Done:** `bun run build:pages` prerenders all 61 routes under `/TSI/` with a `404.html` shell. See `docs/GITHUB_PAGES_PREVIEW.md`.                                                                                   |
+| 5   | Medium                         | Supabase client and auth middleware are bundled (about 640 KB of server libraries), but no page reads data from Supabase.                                                                                                                                                                   | Confirm, then remove from the static/WordPress deliverables.                                                                                                                                                          |
+| 6   | Medium                         | Lovable-specific code: `lovable-error-reporting.ts`, `@lovable.dev/vite-tanstack-config`, `.lovable/`, generated AI-gateway types.                                                                                                                                                          | Keep while the source must still build; replace in the independent deliverables.                                                                                                                                      |
+| 7   | Medium (SEO)                   | No canonical URLs. Every page is `noindex, nofollow, noarchive`, and `robots.txt` disallows all. That is right for the preview; production needs approved settings.                                                                                                                         | Keep the preview unindexed. Add canonicals, sitemap and structured data with the production domain at launch.                                                                                                         |
+| 8   | Medium                         | Google Fonts loaded from Google's servers.                                                                                                                                                                                                                                                  | Self-host Cormorant Garamond and Inter (OFL) for privacy and performance.                                                                                                                                             |
+| 9   | Low                            | Six fast-refresh lint warnings (route files export non-components).                                                                                                                                                                                                                         | Harmless; can be split later.                                                                                                                                                                                         |
+| 10  | Info                           | `@react-three/fiber` is the largest bundle (~2.2 MB server, ~450 KB gzip).                                                                                                                                                                                                                  | It already lazy-loads near the viewport; keep checking size.                                                                                                                                                          |
 
 ## 5. Plan (order of work)
 
 1. ✅ Clean repository, build passing, CI.
-2. **GitHub Pages preview** at `https://sunnys7399-blip.github.io/TSI/`:
+2. ✅ (pending owner enablement) **GitHub Pages preview** at `https://sunnys7399-blip.github.io/TSI/`:
    - static prerender with the `/TSI/` base path;
    - a deterministic service guide;
    - kept unindexed;
