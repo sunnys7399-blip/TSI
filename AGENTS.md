@@ -37,7 +37,9 @@ use the editor.
 - Store editorial content in src/content and present it through shared site components, so a future authorised WordPress REST integration can replace content modules without changing page templates.
 - Resolve every service directory entry through the canonical slug mapping and authored specialist briefs; preserve core service URLs so existing links and the AI guide continue to work.
 - Keep contact validation in the pure src/lib/enquiry module; the form opens a manually sent WhatsApp message and never reports a delivered or saved enquiry.
-- Load the R3F blueprint only after its section nears the viewport, behind a dynamic client-mounted boundary; frameloop demand avoids idle rendering and the finished stage uses the concept image.
+- Load the R3F blueprint only after its section nears the viewport, behind a dynamic client-mounted boundary; frameloop demand avoids idle rendering and all four stages share the same mounted scene; the concept image is only a WebGL-unavailable fallback.
 - Keep scene colours derived from the global CSS design tokens, so changes to the palette remain consistent in WebGL and HTML.
 - Keep blueprint viewer options in a browser-safe pure module and camera interaction in the lazy scene; demand rendering and bounded zoom preserve lightweight, accessible viewing.
 - The service guide uses a fixed-model AI Gateway Responses stream under /api/service-guide, grounded in existing content modules; validate inputs and service slugs, drain generation fully, and pass only the visitor’s original brief plus provisional service names to a manually sent WhatsApp link.
+
+- Keep the mobile consultation action outside content routes and hide it when navigation or the enquiry form is visible, so it never competes with the active task.

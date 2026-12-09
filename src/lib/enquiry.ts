@@ -26,6 +26,8 @@ export const enquirySchema = z.object({
   projectType: z.enum(projectTypes, { message: "Please choose a project type." }),
   location: z.string().trim().max(120, "Location is too long."),
   area: z.string().trim().max(60, "Area is too long."),
+  timeline: z.string().trim().max(120, "Timeline is too long.").default(""),
+  investment: z.string().trim().max(120, "Investment range is too long.").default(""),
   description: z
     .string()
     .trim()
@@ -37,6 +39,28 @@ export const enquirySchema = z.object({
 export type Enquiry = z.infer<typeof enquirySchema>;
 export type EnquiryField = keyof Enquiry;
 export type EnquiryErrors = Partial<Record<EnquiryField, string>>;
+
+export const studioWhatsApp = "https://wa.me/919320003358";
+
+export function enquiryWhatsAppUrl(d: Enquiry): string {
+  const message = [
+    "Hello The Studio Infinito, I'd like to discuss a project.",
+    "",
+    `Name: ${d.fullName}`,
+    `Email: ${d.email}`,
+    `Contact: ${d.phone}`,
+    `Project type: ${d.projectType}`,
+    d.location ? `Location: ${d.location}` : "",
+    d.area ? `Approximate area: ${d.area}` : "",
+    d.timeline ? `Project timeline: ${d.timeline}` : "",
+    d.investment ? `Approximate investment range: ${d.investment}` : "",
+    "",
+    d.description,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return `${studioWhatsApp}?text=${encodeURIComponent(message)}`;
+}
 
 /** Returns the cleaned enquiry, or one message per invalid field. */
 export function validateEnquiry(
