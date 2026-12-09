@@ -6,7 +6,7 @@ export const Route = createFileRoute("/guide")({
     meta: seo({
       title: "Find the Right Interior Service | The Studio Infinito Guide",
       description:
-        "Describe your space to get AI-assisted guidance based on The Studio Infinito’s services, then discuss your project with the studio on WhatsApp.",
+        "Describe your space to see which of The Studio Infinito’s services fit your project, then discuss it with the studio on WhatsApp.",
     }),
   }),
   component: ServiceGuide,

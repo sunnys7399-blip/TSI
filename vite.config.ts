@@ -8,11 +8,44 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { services } from "./src/content/services";
+import { projects } from "./src/content/projects";
+import { articles } from "./src/content/journal";
+
+// GITHUB_PAGES=true builds the static preview served from https://<owner>.github.io/TSI/.
+// Every route is prerendered to HTML, so no server is needed.
+const githubPages = process.env["GITHUB_PAGES"] === "true";
+const base = "/TSI/";
+
+const staticPages = [
+  "/",
+  "/studio",
+  "/services",
+  "/projects",
+  "/process",
+  "/journal",
+  "/contact",
+  "/guide",
+  "/privacy",
+  "/terms",
+  ...services.map((s) => `/services/${s.slug}`),
+  ...projects.map((p) => `/projects/${p.slug}`),
+  ...articles.map((a) => `/journal/${a.slug}`),
+].map((path) => ({ path }));
 
 export default defineConfig({
+  ...(githubPages ? { nitro: false as const, vite: { base } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(githubPages
+      ? {
+          prerender: { enabled: true, crawlLinks: true, failOnError: true },
+          pages: staticPages,
+          // Client-rendered shell used as 404.html for any path that was not prerendered.
+          spa: { enabled: true, prerender: { outputPath: "/_shell.html" } },
+        }
+      : {}),
   },
 });

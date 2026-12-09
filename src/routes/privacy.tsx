@@ -6,7 +6,7 @@ export const Route = createFileRoute("/privacy")({
     meta: seo({
       title: "Privacy Policy | The Studio Infinito",
       description:
-        "How information shared with the AI service guide and WhatsApp enquiry form is handled.",
+        "How information shared with the service guide and WhatsApp enquiry form is handled.",
     }),
   }),
   component: Privacy,
@@ -30,14 +30,12 @@ function Privacy() {
           </p>
         </section>
         <section>
-          <h2 className="text-3xl mb-4">The AI service guide</h2>
+          <h2 className="text-3xl mb-4">The service guide</h2>
           <p className="text-muted-foreground">
-            When you request a suggestion, your space type, project brief and optional location and
-            area are sent through Lovable AI Gateway to an AI model. Do not include sensitive
-            information. The website does not save guide briefs or recommendations to its database,
-            though the AI service may process and retain requests under its own policies. Your name
-            and contact information are entered separately for the WhatsApp handoff, not sent with
-            the AI request. Suggestions are provisional and need confirmation by the studio.
+            The service guide matches your space type, needs and project brief against the studio’s
+            service information inside your browser. Nothing you type into the guide is sent to a
+            server or saved. Your details leave the page only if you choose to continue in WhatsApp.
+            Suggestions are provisional and need confirmation by the studio.
           </p>
         </section>
         <section>

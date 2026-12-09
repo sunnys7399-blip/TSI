@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { guideInputSchema, guideResultSchema, guideWhatsAppUrl } from "@/lib/service-guide";
+import {
+  guideInputSchema,
+  guideResultSchema,
+  guideWhatsAppUrl,
+  recommendServices,
+} from "@/lib/service-guide";
 const brief = {
   space: "Home" as const,
   need: "Layout only" as const,
@@ -36,5 +41,30 @@ describe("studio guide", () => {
   });
   it("requires the enquiry result to include at least one real service", () => {
     expect(guideResultSchema.safeParse({ ...result, recommendations: [] }).success).toBe(false);
+  });
+  it("recommends real services deterministically from the brief, space and need", () => {
+    const kitchen = recommendServices({
+      ...brief,
+      need: "Design through execution",
+      brief: "We want a new modular kitchen and more wardrobes in our flat.",
+    });
+    expect(guideResultSchema.safeParse(kitchen).success).toBe(true);
+    const slugs = kitchen.recommendations.map((r) => r.slug);
+    expect(slugs).toContain("modular-kitchen-design");
+    expect(slugs).toContain("wardrobe-and-storage-design");
+    expect(slugs).toHaveLength(3);
+    expect(
+      recommendServices({ ...brief, brief: "A café near the station." }).recommendations[0]?.slug,
+    ).toBe("cafe-interior-design");
+    expect(recommendServices(brief)).toEqual(recommendServices(brief));
+  });
+  it("falls back to the space's core service when the brief names no service", () => {
+    const result = recommendServices({
+      ...brief,
+      space: "Office",
+      brief: "Help with our new premises please.",
+    });
+    expect(guideResultSchema.safeParse(result).success).toBe(true);
+    expect(result.recommendations[0]?.slug).toBe("office-interior-design");
   });
 });
