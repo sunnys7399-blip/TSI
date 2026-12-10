@@ -27,6 +27,9 @@ while ( have_posts() ) :
 			<?php endif; ?>
 			<p class="tsi-lede"><?php echo esc_html( get_the_excerpt() ); ?></p>
 		</header>
+		<?php if ( has_post_thumbnail() ) : ?>
+			<figure class="tsi-container tsi-figure"><?php the_post_thumbnail( 'large' ); ?><figcaption><?php esc_html_e( 'Design concept', 'tsi-studio-core' ); ?></figcaption></figure>
+		<?php endif; ?>
 		<div class="tsi-container tsi-prose"><?php the_content(); ?></div>
 		<?php
 		if ( is_array( $tsi_terms ) && $tsi_terms ) {

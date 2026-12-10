@@ -58,7 +58,8 @@ function tsi_core_page_studio(): string {
 			'tsi-band',
 			tsi_core_block_columns(
 				array(
-					tsi_core_block_p( 'OUR POINT OF VIEW', 'tsi-eyebrow' )
+					tsi_core_block_image( 'studio', 'tsi-home-image' )
+					. tsi_core_block_p( 'OUR POINT OF VIEW', 'tsi-eyebrow' )
 					. tsi_core_block_h( 'A space should feel naturally yours.', 2, 'tsi-section__title' ),
 					tsi_core_block_p( 'A space becomes extraordinary when it responds naturally to the people who use it. We begin with their routines, their priorities and the way they want to feel in a room.' )
 					. tsi_core_block_p( 'At The Studio Infinito, we approach each project through the relationship between architecture, lifestyle, materials and everyday function. Creative thinking is grounded in practical understanding.' )

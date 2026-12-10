@@ -174,6 +174,11 @@ See [WORDPRESS_PHASE2_PLAN.md](WORDPRESS_PHASE2_PLAN.md) for the decisions behin
 - Fonts are self-hosted in the theme (`assets/fonts`, SIL OFL licences included). Elementor's
   Google Fonts are switched off. The site sets no visitor cookies and loads no third-party
   scripts, which is what the Privacy Policy states. Keep it that way, or update the policy.
+- The eight site images ship in the plugin (`assets/images`, copied from the published Lovable
+  site). The importer adds each to the Media Library once (IDs kept in the `tsi_core_image_ids`
+  option), with the alt text from `src/content/images.ts`, and sets featured images on services,
+  projects and journal posts unless the owner already chose one. Service directory cards stay
+  text-only; only the featured services show images, so the same photos do not repeat.
 - `--tsi-gutter` (theme `site.css`) is the single left/right edge for the header, page content
   and full-width bands.
 
@@ -181,7 +186,5 @@ See [WORDPRESS_PHASE2_PLAN.md](WORDPRESS_PHASE2_PLAN.md) for the decisions behin
 
 - **Legal review.** The Privacy Policy and Terms of Use are drafts. An Indian advocate should
   review them before launch.
-- **Images.** The eight site images exist only on Lovable's servers. Cards stay text-only until
-  they are added.
 - **Elementor editor preview.** The 3D Blueprint widget shows an empty dark panel in the
   editor. It renders on the published page.

@@ -93,6 +93,85 @@ function tsi_core_block_h( string $text, int $level = 2, string $class = '' ): s
 	$css   = trim( 'wp-block-heading ' . $class );
 	return "<!-- wp:heading{$attrs} -->\n<h{$level} class=\"" . esc_attr( $css ) . '">' . esc_html( $text ) . "</h{$level}>\n<!-- /wp:heading -->\n";
 }
+/**
+ * Media Library attachment for one of the bundled images (assets/images), imported once.
+ * Attachment IDs are remembered in an option, so re-running the import reuses them.
+ *
+ * @param string $key Image key from the content export (hero, residential, …).
+ */
+function tsi_core_image_id( string $key ): int {
+	$meta = tsi_core_content()['images'][ $key ] ?? null;
+	if ( ! is_array( $meta ) ) {
+		return 0;
+	}
+	$ids = (array) get_option( 'tsi_core_image_ids', array() );
+	if ( ! empty( $ids[ $key ] ) && 'attachment' === get_post_type( (int) $ids[ $key ] ) ) {
+		return (int) $ids[ $key ];
+	}
+	$source = TSI_CORE_DIR . 'assets/images/' . sanitize_file_name( (string) $meta['file'] );
+	if ( ! is_readable( $source ) ) {
+		return 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = wp_tempnam( (string) $meta['file'] );
+	if ( ! $tmp || ! copy( $source, $tmp ) ) {
+		return 0;
+	}
+	$id = media_handle_sideload(
+		array(
+			'name'     => (string) $meta['file'],
+			'tmp_name' => $tmp,
+		),
+		0,
+		(string) $meta['alt']
+	);
+	if ( is_wp_error( $id ) ) {
+		wp_delete_file( $tmp );
+		return 0;
+	}
+	update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( (string) $meta['alt'] ) );
+	$ids[ $key ] = $id;
+	update_option( 'tsi_core_image_ids', $ids, false );
+	return (int) $id;
+}
+
+/** Image block for a bundled image; empty when the image cannot be imported. */
+function tsi_core_block_image( string $key, string $class = '' ): string {
+	$id  = tsi_core_image_id( $key );
+	$url = $id ? wp_get_attachment_image_url( $id, 'large' ) : false;
+	if ( ! $url ) {
+		return '';
+	}
+	$alt   = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+	$attrs = array(
+		'id'       => $id,
+		'sizeSlug' => 'large',
+	);
+	if ( $class ) {
+		$attrs['className'] = $class;
+	}
+	$css = trim( 'wp-block-image size-large ' . $class );
+	return '<!-- wp:image ' . wp_json_encode( $attrs ) . " -->\n<figure class=\"" . esc_attr( $css ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . (int) $id . "\"/></figure>\n<!-- /wp:image -->\n";
+}
+
+/** Sets each imported post's featured image from the export, unless the owner already set one. */
+function tsi_core_assign_featured_images( array $content ): void {
+	foreach ( array( 'tsi_service' => 'services', 'tsi_project' => 'projects', 'tsi_journal' => 'articles' ) as $type => $list ) {
+		foreach ( (array) ( $content[ $list ] ?? array() ) as $item ) {
+			$post = get_page_by_path( (string) $item['slug'], OBJECT, $type );
+			if ( ! $post || has_post_thumbnail( $post ) || empty( $item['image'] ) ) {
+				continue;
+			}
+			$image = tsi_core_image_id( (string) $item['image'] );
+			if ( $image ) {
+				set_post_thumbnail( $post, $image );
+			}
+		}
+	}
+}
+
 /** Group block with a class, wrapping already-built inner blocks. */
 function tsi_core_block_group( string $class, string $inner ): string {
 	return '<!-- wp:group {"className":"' . esc_attr( $class ) . "\"} -->\n<div class=\"wp-block-group " . esc_attr( $class ) . "\">\n{$inner}</div>\n<!-- /wp:group -->\n";
@@ -148,7 +227,8 @@ function tsi_core_home_blocks(): string {
 
 	$studio = tsi_core_block_columns(
 		array(
-			tsi_core_block_p( 'Designed to be lived in.', 'tsi-home-quote' )
+			tsi_core_block_image( 'studio', 'tsi-home-image' )
+			. tsi_core_block_p( 'Designed to be lived in.', 'tsi-home-quote' )
 			. tsi_core_block_list( array( 'Thoughtful Design', 'Intelligent Planning', 'Practical Execution' ) ),
 			$section( 'THE STUDIO', 'Design with Intention. Spaces with Meaning.' )
 			. tsi_core_block_p( 'A space becomes extraordinary when it responds naturally to the people who use it.' )
@@ -370,6 +450,9 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 			$count
 		);
 	}
+
+	// Featured images first, so the page blocks below can include the same Media Library images.
+	tsi_core_assign_featured_images( $content );
 
 	$pages = array(
 		'home'    => array( __( 'Home', 'tsi-studio-core' ), tsi_core_home_blocks() ),

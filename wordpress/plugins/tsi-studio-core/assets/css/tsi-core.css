@@ -341,12 +341,15 @@
   flex-direction: column;
   justify-content: center;
   padding-top: calc(var(--tsi-header-height, 6.5rem) + 3rem);
+  /* Hero photograph under a dark overlay that keeps the headline readable (WCAG contrast). */
   background:
-    radial-gradient(
-      ellipse at 80% 20%,
-      color-mix(in srgb, var(--tsi-copper) 22%, transparent),
-      transparent 60%
+    linear-gradient(
+      90deg,
+      rgb(38 29 26 / 0.94) 0%,
+      rgb(38 29 26 / 0.78) 45%,
+      rgb(38 29 26 / 0.35) 100%
     ),
+    url("../images/studio-infinito-hero.webp") center / cover no-repeat,
     #261d1a;
 }
 .tsi-home-hero__title {
@@ -439,7 +442,7 @@
 .tsi-band .tsi-blueprint,
 .entry-content > .tsi-blueprint,
 .page-content > .tsi-blueprint {
-  margin-inline: calc(50% - 50vw);
+  margin-inline: calc(50% - 50vw + var(--tsi-scrollbar, 0px) / 2);
   border-radius: 0;
 }
 
@@ -522,4 +525,24 @@
     transform: translateY(-4px);
     box-shadow: 0 18px 40px -24px rgb(38 29 26 / 0.35);
   }
+}
+
+@media (max-width: 781px) {
+  .tsi-home-hero {
+    background:
+      linear-gradient(rgb(38 29 26 / 0.8), rgb(38 29 26 / 0.92)),
+      url("../images/studio-infinito-hero.webp") 70% center / cover no-repeat,
+      #261d1a;
+  }
+}
+
+/* Studio photograph in the home and Studio page splits. */
+.tsi-home-image img {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+.tsi-home-image {
+  margin: 0 0 2rem;
 }

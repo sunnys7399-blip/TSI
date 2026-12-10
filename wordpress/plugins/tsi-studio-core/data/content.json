@@ -1975,6 +1975,56 @@
       ]
     }
   ],
+  "images": {
+    "hero": {
+      "file": "studio-infinito-hero.webp",
+      "alt": "Conceptual living room with a curved cream sofa, travertine table and arched windows at golden hour",
+      "width": 1792,
+      "height": 1008
+    },
+    "residential": {
+      "file": "studio-infinito-residential.webp",
+      "alt": "Conceptual bedroom with a walnut bed, fluted wardrobe wall and a softly lit arched niche",
+      "width": 1152,
+      "height": 1440
+    },
+    "office": {
+      "file": "studio-infinito-office.webp",
+      "alt": "Conceptual office meeting space with walnut joinery, a long table and glass partitions",
+      "width": 1152,
+      "height": 1440
+    },
+    "retail": {
+      "file": "studio-infinito-retail.webp",
+      "alt": "Conceptual boutique interior with arched display niches and a travertine plinth",
+      "width": 1152,
+      "height": 1440
+    },
+    "hospitality": {
+      "file": "studio-infinito-hospitality.webp",
+      "alt": "Conceptual restaurant lounge with olive velvet seating and warmly lit arches",
+      "width": 1792,
+      "height": 1008
+    },
+    "planning": {
+      "file": "studio-infinito-planning.webp",
+      "alt": "Floor plan drawings beside travertine, timber, fabric and paint samples",
+      "width": 1152,
+      "height": 1440
+    },
+    "turnkey": {
+      "file": "studio-infinito-turnkey.webp",
+      "alt": "Detail of a fluted walnut cabinet meeting a travertine countertop with a brass handle",
+      "width": 1152,
+      "height": 1440
+    },
+    "studio": {
+      "file": "studio-infinito-studio.webp",
+      "alt": "Arched plaster doorway with a boucle armchair and travertine console in warm sunlight",
+      "width": 1152,
+      "height": 1440
+    }
+  },
   "enquiry": {
     "projectTypes": [
       "Residential",

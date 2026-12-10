@@ -50,13 +50,15 @@ function tsi_core_render_services( array $args = array() ): string {
 		$query->the_post();
 		$tagline = (string) get_post_meta( get_the_ID(), '_tsi_tagline', true );
 		printf(
-			'<a class="tsi-card" href="%1$s"><span class="tsi-card__number">%2$s</span><h3 class="tsi-card__title">%3$s</h3>%4$s<p class="tsi-card__text">%5$s</p><span class="tsi-card__more" aria-hidden="true">%6$s →</span></a>',
+			'<a class="tsi-card" href="%1$s">%7$s<span class="tsi-card__number">%2$s</span><h3 class="tsi-card__title">%3$s</h3>%4$s<p class="tsi-card__text">%5$s</p><span class="tsi-card__more" aria-hidden="true">%6$s →</span></a>',
 			esc_url( get_permalink() ),
 			esc_html( str_pad( (string) get_post_field( 'menu_order' ), 2, '0', STR_PAD_LEFT ) ),
 			esc_html( get_the_title() ),
 			$tagline ? '<p class="tsi-card__tagline">' . esc_html( $tagline ) . '</p>' : '',
 			esc_html( get_the_excerpt() ),
-			esc_html__( 'Explore', 'tsi-studio-core' )
+			esc_html__( 'Explore', 'tsi-studio-core' ),
+			// Images only for the short featured set; the full directory would repeat the same eight photos.
+			! empty( $args['featured'] ) && has_post_thumbnail() ? get_the_post_thumbnail( null, 'medium_large', array( 'class' => 'tsi-card__image' ) ) : ''
 		);
 	}
 	echo '</div>';
