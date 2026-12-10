@@ -5,7 +5,7 @@ Source for **The Studio Infinito by Sunny Sobhani**, an interior design, space p
 This repository holds the site exported from Lovable. It is the starting point for:
 
 1. an interim, **unindexed** static preview on GitHub Pages; and
-2. the final WordPress build (Elementor Free compatible theme plus the `TSI Studio Core` plugin).
+2. the final WordPress build (Elementor Free compatible theme plus the `TSI Studio Core` plugin), in `wordpress/`. See [docs/WORDPRESS_BUILD.md](docs/WORDPRESS_BUILD.md) and [docs/SEO_GEO_AEO_PLAN.md](docs/SEO_GEO_AEO_PLAN.md).
 
 Nothing here is deployed to the production domain. The live WordPress site changes only after the owner approves it.
 
@@ -28,6 +28,7 @@ bun run typecheck  # tsc --noEmit
 bun run test       # Vitest
 bun run build      # production build (Cloudflare Worker target via Nitro)
 bun run build:pages  # static, unindexed GitHub Pages preview under /TSI/ (dist/client)
+bun run wp:zip       # WordPress plugin + child theme ZIPs (dist/wordpress)
 ```
 
 Copy `.env.example` to `.env` only if you need the optional Lovable Cloud features. **Never commit `.env`.** The pages and the 3D Living Blueprint build without it.

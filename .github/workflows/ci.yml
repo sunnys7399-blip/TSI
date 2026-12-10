@@ -25,3 +25,22 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build
+
+  wordpress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.0
+      - run: bun install --frozen-lockfile
+      - name: PHP syntax check (runner's PHP)
+        run: find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Content export is up to date
+        run: bun run wp:content && git diff --exit-code wordpress/plugins/tsi-studio-core/data/content.json
+      - run: bun run wp:zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-zips
+          path: dist/wordpress/*.zip
+          retention-days: 14

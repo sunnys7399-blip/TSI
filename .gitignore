@@ -35,3 +35,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Built by `bun run wp:blueprint`; packaged into the plugin ZIP, not committed.
+wordpress/plugins/tsi-studio-core/assets/blueprint/

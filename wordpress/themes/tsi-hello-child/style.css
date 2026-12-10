@@ -1,0 +1,15 @@
+/*
+Theme Name:   TSI Studio (Hello Elementor child)
+Theme URI:    https://thestudioinfinito.com/
+Description:  Child theme of Hello Elementor for The Studio Infinito by Sunny Sobhani. Provides the brand header, footer, design tokens and typography; page content is built in Elementor (Free) or the block editor with the TSI Studio Core widgets.
+Author:       The Studio Infinito
+Template:     hello-elementor
+Version:      0.3.3
+Requires at least: 6.5
+Requires PHP: 8.1
+License:      GPL-2.0-or-later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  tsi-hello-child
+*/
+
+/* Styles live in assets/css/site.css so they can be versioned and cached separately. */
