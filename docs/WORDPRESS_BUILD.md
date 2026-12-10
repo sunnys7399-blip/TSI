@@ -41,8 +41,11 @@ the breadcrumb, title and related services around it.
 The service slugs match the React site, so existing links and the service guide keep working.
 
 Content comes from `src/content` through `bun run wp:content`, which writes
-`wordpress/plugins/tsi-studio-core/data/content.json`. **Tools → TSI content import** creates
-the posts:
+`wordpress/plugins/tsi-studio-core/data/content.json`. The first import runs automatically on
+the first request after activation, because hosting panels activate plugins without an admin
+visit. It is guarded by a lock option, so two simultaneous requests cannot import twice. It
+sets the Home page as the front page only when the site still shows its blog there.
+**Tools → TSI content import** runs it again on demand:
 
 - Existing posts are **skipped**, so the owner's edits are never overwritten unless "update"
   is ticked.
@@ -66,6 +69,13 @@ shortcode for the block editor. Both call the same PHP renderer, so they look id
 | TSI Process                 | `[tsi_process]`                                   | The five studio stages.                                 |
 | TSI Enquiry form            | `[tsi_enquiry_form]`                              | See below.                                              |
 | TSI WhatsApp call to action | `[tsi_cta label="…"]`                             | WhatsApp plus phone.                                    |
+| (shortcode only)            | `[tsi_projects limit="3"]`                        | Latest design studies, with the conceptual notice.      |
+| (shortcode only)            | `[tsi_journal limit="3"]`                         | Latest journal articles.                                |
+
+The imported Home page follows the React home page section by section: hero, studio, expertise,
+Living Blueprint, design studies, process, strength, commitment, journal, call to action and
+enquiry. It uses ordinary Group, Columns, Heading, Paragraph and Buttons blocks with `tsi-*`
+classes, so every line stays editable. The unverified team size is left out.
 
 A theme can override any plugin template by copying it to `tsi-studio-core/<file>` in the
 child theme.
@@ -86,6 +96,11 @@ child theme.
 - **One palette.** At mount, the theme's `--tsi-color-*` tokens override the section's
   defaults and are copied to the variables the 3D scene reads. Changing a colour in
   `site.css` therefore changes the HTML and the WebGL scene together.
+- **One copy of React.** WordPress loads the entry as `blueprint.js?ver=…`. The entry is a
+  one-line loader. The app lives in hashed chunks that every chunk imports by the same URL, so the
+  version query cannot load React twice. (When the app sat in the entry, the 3D chunk imported
+  it again without the query, and the scene never mounted.) `mount.tsx` exports `mountAll()`
+  because `package.json` declares `"sideEffects": false`, which removes bare top-level calls.
 - **Fallbacks.** Without JavaScript, or if the bundle has not been built, the section shows a
   one-sentence description.
 
@@ -147,8 +162,9 @@ theme's `style.css` / `TSI_THEME_VERSION` on every release, then purge the Hosti
 
 ## Known limits
 
-- **Untested on WordPress.** The PHP passes `php -l` on PHP 8.2 but has not yet run against a
-  live WordPress install. Staging verification is the next step.
+- **Hostinger's llms.txt.** The Hostinger AI plugin serves its own `/llms.txt` while its
+  option is on, which overrides this plugin's pre-launch 404. Turn that option off in the
+  Hostinger panel to keep the site private before launch.
 - **Fonts.** These load from Google Fonts, as on the React site. Self-host them before launch
   for privacy and speed.
 - **Elementor editor preview.** The 3D Blueprint widget shows an empty dark panel in the

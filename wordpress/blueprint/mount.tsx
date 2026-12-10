@@ -53,4 +53,8 @@ function mount(host: HTMLElement) {
   createRoot(container).render(<LivingBlueprint />);
 }
 
-document.querySelectorAll<HTMLElement>("[data-tsi-blueprint]").forEach(mount);
+// Exported and called by main.ts: package.json declares "sideEffects": false, so a bare
+// top-level call here would be tree-shaken away.
+export function mountAll() {
+  document.querySelectorAll<HTMLElement>("[data-tsi-blueprint]").forEach(mount);
+}

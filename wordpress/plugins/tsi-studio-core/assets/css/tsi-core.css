@@ -2,11 +2,7 @@
  * TSI Studio Core components. Colours and fonts come from the child theme's design tokens;
  * the fallbacks keep the components on-brand under any other theme.
  */
-.tsi-page,
-.tsi-cards,
-.tsi-process,
-.tsi-enquiry,
-.tsi-cta {
+:root {
   --tsi-ivory: var(--tsi-color-ivory, #f5f1ea);
   --tsi-cream: var(--tsi-color-cream, #fffcf8);
   --tsi-charcoal: var(--tsi-color-charcoal, #3a2e2a);
@@ -304,4 +300,145 @@
   .tsi-card:hover {
     transform: none;
   }
+}
+
+/*
+ * Home page bands (blocks created by the importer). Each band spans the full window width
+ * even inside the theme's centred content column, so its content stays aligned with the header.
+ */
+.tsi-band {
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(4rem, 9vw, 7rem) max(1.25rem, calc(50vw - 40rem));
+  color: var(--tsi-charcoal);
+}
+.tsi-band > * {
+  max-width: 80rem;
+}
+.tsi-band--muted {
+  background: color-mix(in srgb, var(--tsi-taupe) 14%, var(--tsi-ivory));
+}
+.tsi-band--dark {
+  background: #261d1a;
+  color: var(--tsi-ivory);
+}
+.tsi-band--dark .tsi-eyebrow {
+  color: var(--tsi-color-copper-soft, #dda78c);
+}
+.tsi-band--dark .tsi-lede,
+.tsi-band--dark p {
+  color: color-mix(in srgb, var(--tsi-ivory) 78%, transparent);
+}
+.tsi-band .tsi-section__title {
+  margin-top: 0;
+}
+.tsi-band .tsi-cards,
+.tsi-band .tsi-process {
+  margin-top: 2.5rem;
+}
+.tsi-home-hero {
+  min-height: min(100svh, 56rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--tsi-header-height, 6.5rem) + 3rem);
+  background:
+    radial-gradient(
+      ellipse at 80% 20%,
+      color-mix(in srgb, var(--tsi-copper) 22%, transparent),
+      transparent 60%
+    ),
+    #261d1a;
+}
+.tsi-home-hero__title {
+  font: 400 clamp(3.5rem, 11vw, 8rem) / 0.9 var(--tsi-display);
+  max-width: 10ch;
+  margin: 0;
+  color: var(--tsi-ivory);
+}
+.tsi-home-hero__line {
+  font: 400 clamp(1.15rem, 2.4vw, 1.6rem) / 1.35 var(--tsi-display);
+  margin: 1.5rem 0 0;
+}
+.tsi-home-hero__text {
+  max-width: 30rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.tsi-home-quote {
+  font: italic 400 clamp(1.75rem, 3.5vw, 2.6rem) / 1.2 var(--tsi-display);
+  color: var(--tsi-copper-deep);
+  border-left: 2px solid var(--tsi-copper);
+  padding-left: 1.5rem;
+}
+.tsi-home-split {
+  gap: clamp(2rem, 6vw, 6rem) !important;
+  align-items: center;
+}
+.tsi-home-commitments h3 {
+  font: 400 1.9rem var(--tsi-display);
+  border-top: 1px solid var(--tsi-line);
+  padding-top: 1.75rem;
+}
+.tsi-home-cta {
+  text-align: center;
+}
+.tsi-home-cta .tsi-section__title {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.tsi-home-cta .wp-block-buttons {
+  justify-content: center;
+}
+
+/* Block-editor buttons styled as the site's buttons. */
+.wp-block-button.tsi-btn .wp-block-button__link {
+  border-radius: 0;
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.6rem;
+  font: 500 0.8rem var(--tsi-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.tsi-btn--copper .wp-block-button__link {
+  background: var(--tsi-copper);
+  color: #261d1a;
+}
+.tsi-btn--copper .wp-block-button__link:hover {
+  background: var(--tsi-copper-deep);
+  color: var(--tsi-cream);
+}
+.tsi-btn--light .wp-block-button__link {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--tsi-ivory) 60%, transparent);
+  color: var(--tsi-ivory);
+}
+.tsi-btn--light .wp-block-button__link:hover {
+  background: var(--tsi-ivory);
+  color: #261d1a;
+}
+.tsi-btn--outline .wp-block-button__link {
+  background: transparent;
+  border-color: var(--tsi-charcoal);
+  color: var(--tsi-charcoal);
+}
+.tsi-btn--outline .wp-block-button__link:hover {
+  background: var(--tsi-charcoal);
+  color: var(--tsi-ivory);
+}
+.tsi-band .wp-block-buttons {
+  margin-top: 2rem;
+  gap: 0.75rem;
+}
+.tsi-band .tsi-blueprint,
+.entry-content > .tsi-blueprint,
+.page-content > .tsi-blueprint {
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
 }

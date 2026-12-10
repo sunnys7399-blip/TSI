@@ -115,9 +115,44 @@ function tsi_core_render_conceptual_notice(): string {
 	return '<p class="tsi-notice">' . esc_html__( 'Conceptual design study. This is not a photograph of completed client work.', 'tsi-studio-core' ) . '</p>';
 }
 
+/**
+ * Latest design studies or journal articles as cards. Design studies carry the conceptual notice.
+ *
+ * @param string $type  tsi_project or tsi_journal.
+ * @param int    $limit Maximum cards.
+ */
+function tsi_core_render_posts( string $type, int $limit ): string {
+	$posts = get_posts(
+		array(
+			'post_type'      => $type,
+			'posts_per_page' => max( 1, min( 12, $limit ) ),
+		)
+	);
+	if ( ! $posts ) {
+		return '';
+	}
+	$meta = 'tsi_project' === $type ? '_tsi_categories' : '_tsi_category';
+	$html = '<div class="tsi-cards">';
+	foreach ( $posts as $post ) {
+		$html .= sprintf(
+			'<a class="tsi-card" href="%1$s">%2$s<span class="tsi-card__number">%3$s</span><h3 class="tsi-card__title">%4$s</h3><p class="tsi-card__text">%5$s</p><span class="tsi-card__more" aria-hidden="true">%6$s →</span></a>',
+			esc_url( (string) get_permalink( $post ) ),
+			has_post_thumbnail( $post ) ? get_the_post_thumbnail( $post, 'medium_large', array( 'class' => 'tsi-card__image' ) ) : '',
+			esc_html( (string) get_post_meta( $post->ID, $meta, true ) ),
+			esc_html( get_the_title( $post ) ),
+			esc_html( get_the_excerpt( $post ) ),
+			esc_html__( 'Read', 'tsi-studio-core' )
+		);
+	}
+	$html .= '</div>';
+	return 'tsi_project' === $type ? $html . tsi_core_render_conceptual_notice() : $html;
+}
+
 add_action(
 	'init',
 	static function () {
+		add_shortcode( 'tsi_projects', static fn( $atts ) => tsi_core_render_posts( 'tsi_project', (int) shortcode_atts( array( 'limit' => 6 ), (array) $atts, 'tsi_projects' )['limit'] ) );
+		add_shortcode( 'tsi_journal', static fn( $atts ) => tsi_core_render_posts( 'tsi_journal', (int) shortcode_atts( array( 'limit' => 3 ), (array) $atts, 'tsi_journal' )['limit'] ) );
 		add_shortcode( 'tsi_services', static fn( $atts ) => tsi_core_render_services( shortcode_atts( array( 'group' => '', 'featured' => '', 'limit' => 60 ), (array) $atts, 'tsi_services' ) ) );
 		add_shortcode( 'tsi_process', static fn() => tsi_core_render_process() );
 		add_shortcode( 'tsi_cta', static fn( $atts ) => tsi_core_render_cta( shortcode_atts( array( 'label' => __( 'Discuss your project on WhatsApp', 'tsi-studio-core' ) ), (array) $atts, 'tsi_cta' ) ) );

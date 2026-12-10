@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TSI Studio Core
  * Description:       Services, projects and journal content types, content import, structured data, llms.txt, WhatsApp enquiries, the Living Blueprint and Elementor widgets for The Studio Infinito.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            The Studio Infinito
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSI_CORE_VERSION', '0.1.0' );
+define( 'TSI_CORE_VERSION', '0.2.0' );
 define( 'TSI_CORE_FILE', __FILE__ );
 define( 'TSI_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSI_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -31,6 +31,8 @@ register_activation_hook(
 		tsi_core_register_llms_rewrite();
 		// Keep new sites out of search results until the owner approves launch.
 		add_option( 'tsi_core_noindex', '1' );
+		// Hosting panels activate plugins without an admin visit, so the first import runs on the next request (see importer.php).
+		update_option( 'tsi_core_pending_import', '1', false );
 		flush_rewrite_rules();
 	}
 );

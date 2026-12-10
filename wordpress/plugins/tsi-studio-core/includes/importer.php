@@ -76,12 +76,149 @@ function tsi_core_import_page(): void {
 }
 
 /** Gutenberg block helpers: plain text is escaped before it enters post content. */
-function tsi_core_block_p( string $text ): string {
-	return "<!-- wp:paragraph -->\n<p>" . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n";
+function tsi_core_block_p( string $text, string $class = '' ): string {
+	$attrs = $class ? ' {"className":"' . esc_attr( $class ) . '"}' : '';
+	$html  = $class ? '<p class="' . esc_attr( $class ) . '">' : '<p>';
+	return "<!-- wp:paragraph{$attrs} -->\n{$html}" . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n";
 }
-function tsi_core_block_h( string $text, int $level = 2 ): string {
-	$attrs = 2 === $level ? '' : ' {"level":' . $level . '}';
-	return "<!-- wp:heading{$attrs} -->\n<h{$level} class=\"wp-block-heading\">" . esc_html( $text ) . "</h{$level}>\n<!-- /wp:heading -->\n";
+function tsi_core_block_h( string $text, int $level = 2, string $class = '' ): string {
+	$json = array();
+	if ( 2 !== $level ) {
+		$json['level'] = $level;
+	}
+	if ( $class ) {
+		$json['className'] = $class;
+	}
+	$attrs = $json ? ' ' . wp_json_encode( $json ) : '';
+	$css   = trim( 'wp-block-heading ' . $class );
+	return "<!-- wp:heading{$attrs} -->\n<h{$level} class=\"" . esc_attr( $css ) . '">' . esc_html( $text ) . "</h{$level}>\n<!-- /wp:heading -->\n";
+}
+/** Group block with a class, wrapping already-built inner blocks. */
+function tsi_core_block_group( string $class, string $inner ): string {
+	return '<!-- wp:group {"className":"' . esc_attr( $class ) . "\"} -->\n<div class=\"wp-block-group " . esc_attr( $class ) . "\">\n{$inner}</div>\n<!-- /wp:group -->\n";
+}
+/**
+ * Buttons block.
+ *
+ * @param list<array{0: string, 1: string, 2: string}> $buttons Label, URL and class for each button.
+ */
+function tsi_core_block_buttons( array $buttons ): string {
+	$inner = '';
+	foreach ( $buttons as [ $label, $url, $class ] ) {
+		$inner .= '<!-- wp:button {"className":"' . esc_attr( $class ) . "\"} -->\n<div class=\"wp-block-button " . esc_attr( $class ) . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . "</a></div>\n<!-- /wp:button -->\n";
+	}
+	return "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\">{$inner}</div>\n<!-- /wp:buttons -->\n";
+}
+/**
+ * Columns block.
+ *
+ * @param list<string> $columns Inner blocks of each column.
+ */
+function tsi_core_block_columns( array $columns, string $class = '' ): string {
+	$inner = '';
+	foreach ( $columns as $column ) {
+		$inner .= "<!-- wp:column -->\n<div class=\"wp-block-column\">{$column}</div>\n<!-- /wp:column -->\n";
+	}
+	$attrs = $class ? ' {"className":"' . esc_attr( $class ) . '"}' : '';
+	$css   = trim( 'wp-block-columns ' . $class );
+	return "<!-- wp:columns{$attrs} -->\n<div class=\"" . esc_attr( $css ) . "\">{$inner}</div>\n<!-- /wp:columns -->\n";
+}
+
+/**
+ * Home page, section by section as on the React home page (src/routes/index.tsx), built from
+ * ordinary blocks so every heading, paragraph and button stays editable. The unverified team
+ * size is left out until the owner confirms it.
+ */
+function tsi_core_home_blocks(): string {
+	$site     = tsi_core_site();
+	$services = (string) get_post_type_archive_link( 'tsi_service' );
+	$contact  = home_url( '/contact/' );
+	$section  = static fn( string $eyebrow, string $title, string $intro = '' ): string => tsi_core_block_p( $eyebrow, 'tsi-eyebrow' ) . tsi_core_block_h( $title, 2, 'tsi-section__title' ) . ( $intro ? tsi_core_block_p( $intro, 'tsi-lede' ) : '' );
+
+	$hero = tsi_core_block_p( 'THE STUDIO INFINITO', 'tsi-eyebrow' )
+		. tsi_core_block_h( 'Spaces Beyond Ordinary.', 1, 'tsi-home-hero__title' )
+		. tsi_core_block_p( 'Thoughtful design. Functional spaces. A more beautiful tomorrow.', 'tsi-home-hero__line' )
+		. tsi_core_block_p( 'Every remarkable space begins with an idea. We bring thoughtful design, intelligent planning and practical execution together to create interiors that feel personal, purposeful and enduring.', 'tsi-home-hero__text' )
+		. tsi_core_block_buttons(
+			array(
+				array( 'Explore Our Expertise', $services, 'tsi-btn tsi-btn--copper' ),
+				array( 'Start Your Project', $contact, 'tsi-btn tsi-btn--light' ),
+			)
+		);
+
+	$studio = tsi_core_block_columns(
+		array(
+			tsi_core_block_p( 'Designed to be lived in.', 'tsi-home-quote' )
+			. tsi_core_block_list( array( 'Thoughtful Design', 'Intelligent Planning', 'Practical Execution' ) ),
+			$section( 'THE STUDIO', 'Design with Intention. Spaces with Meaning.' )
+			. tsi_core_block_p( 'A space becomes extraordinary when it responds naturally to the people who use it.' )
+			. tsi_core_block_p( 'At The Studio Infinito, we approach every project through the relationship between architecture, lifestyle, materials and everyday function.' )
+			. tsi_core_block_p( 'Our work connects creative thinking with practical understanding, resulting in spaces designed not only to impress, but to be lived and worked in.' ),
+		),
+		'tsi-home-split'
+	);
+
+	$commitments = array();
+	foreach (
+		array(
+			'Personalised Approach' => 'Every project begins with listening. We seek to understand how you use your space, what you value and what you hope to achieve.',
+			'Thoughtful Decisions'  => 'We consider visual appeal alongside practical concerns such as maintenance, materials, circulation and daily comfort.',
+			'Coordinated Execution' => 'Design information and execution requirements are approached together to support clarity throughout the project.',
+		) as $title => $text
+	) {
+		$commitments[] = tsi_core_block_h( $title, 3 ) . tsi_core_block_p( $text );
+	}
+
+	return tsi_core_block_group( 'tsi-band tsi-band--dark tsi-home-hero', $hero )
+		. tsi_core_block_group( 'tsi-band', $studio )
+		. tsi_core_block_group(
+			'tsi-band tsi-band--muted',
+			$section( 'WHAT WE DO', 'Our Expertise', 'From personal residences to professional environments, we create interiors that balance aesthetic character with practical purpose.' )
+			. tsi_core_block_shortcode( '[tsi_services featured="1"]' )
+			. tsi_core_block_buttons( array( array( 'Explore All Services', $services, 'tsi-btn tsi-btn--outline' ) ) )
+		)
+		. tsi_core_block_shortcode( '[tsi_living_blueprint]' )
+		. tsi_core_block_group(
+			'tsi-band',
+			$section( 'OUR WORK', 'Spaces with a Story to Tell.', 'Every project begins with a different ambition. Our approach starts with understanding it, then shaping a design response around it.' )
+			. tsi_core_block_shortcode( '[tsi_projects limit="3"]' )
+		)
+		. tsi_core_block_group( 'tsi-band tsi-band--muted', $section( 'HOW WE WORK', 'From First Conversation to Finished Space.' ) . tsi_core_block_shortcode( '[tsi_process]' ) )
+		. tsi_core_block_group(
+			'tsi-band',
+			$section( 'OUR STRENGTH', 'Thoughtful Design. Practical Understanding.', 'A beautiful interior requires more than a compelling concept. It requires people who understand dimensions, materials, site conditions and the details that translate drawings into finished spaces.' )
+			. tsi_core_block_list( array( 'Space Planning', 'Material Understanding', 'Technical Coordination', 'Site Execution', 'Attention to Detail' ) )
+		)
+		. tsi_core_block_group( 'tsi-band tsi-band--muted', $section( 'OUR COMMITMENT', 'A More Considered Design Experience.' ) . tsi_core_block_columns( $commitments, 'tsi-home-commitments' ) )
+		. tsi_core_block_group(
+			'tsi-band',
+			$section( 'IDEAS & PERSPECTIVES', 'The Design Journal', 'Practical guidance for creating spaces that feel considered, personal and enduring.' )
+			. tsi_core_block_shortcode( '[tsi_journal limit="3"]' )
+		)
+		. tsi_core_block_group(
+			'tsi-band tsi-band--dark tsi-home-cta',
+			tsi_core_block_p( 'YOUR NEXT CHAPTER', 'tsi-eyebrow' )
+			. tsi_core_block_h( "Let's Create Something Extraordinary Together.", 2, 'tsi-section__title' )
+			. tsi_core_block_p( "Whether you're planning a new home, rethinking a workplace or developing a space for your business, we'd love to understand your vision." )
+			. tsi_core_block_buttons(
+				array(
+					array( 'Discuss Your Project', $contact, 'tsi-btn tsi-btn--copper' ),
+					array( 'Explore Our Services', $services, 'tsi-btn tsi-btn--light' ),
+				)
+			)
+		)
+		. tsi_core_block_group(
+			'tsi-band',
+			tsi_core_block_columns(
+				array(
+					$section( 'START A CONVERSATION', 'Tell Us About Your Space.' )
+					. tsi_core_block_p( implode( ' ', (array) ( $site['addressLines'] ?? array() ) ) )
+					. tsi_core_block_p( (string) ( $site['phoneDisplay'] ?? '' ) . ' · ' . (string) ( $site['serviceArea'] ?? '' ) ),
+					tsi_core_block_shortcode( '[tsi_enquiry_form]' ),
+				),
+				'tsi-home-split'
+			)
+		);
 }
 /**
  * List block.
@@ -234,21 +371,8 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 		);
 	}
 
-	$site  = tsi_core_site();
 	$pages = array(
-		'home'    => array(
-			__( 'Home', 'tsi-studio-core' ),
-			tsi_core_block_h( __( 'Spaces Beyond Ordinary.', 'tsi-studio-core' ), 1 )
-			. tsi_core_block_p( (string) ( $site['tagline'] ?? '' ) )
-			. tsi_core_block_shortcode( '[tsi_cta]' )
-			. tsi_core_block_h( __( 'Our expertise', 'tsi-studio-core' ) )
-			. tsi_core_block_shortcode( '[tsi_services featured="1"]' )
-			. tsi_core_block_shortcode( '[tsi_living_blueprint]' )
-			. tsi_core_block_h( __( 'How we work', 'tsi-studio-core' ) )
-			. tsi_core_block_shortcode( '[tsi_process]' )
-			. tsi_core_block_h( __( 'Start a conversation', 'tsi-studio-core' ) )
-			. tsi_core_block_shortcode( '[tsi_enquiry_form]' ),
-		),
+		'home'    => array( __( 'Home', 'tsi-studio-core' ), tsi_core_home_blocks() ),
 		'process' => array(
 			__( 'Process', 'tsi-studio-core' ),
 			tsi_core_block_p( __( 'From the first conversation to handover, each stage is defined before the next one begins.', 'tsi-studio-core' ) )
@@ -287,3 +411,21 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 	flush_rewrite_rules();
 	return $count;
 }
+
+/*
+ * First import after activation. Runs once, on the first request after the post types are
+ * registered; existing posts are skipped, and the Home page becomes the front page only when
+ * the site still shows its blog there (a fresh install), never over an owner's choice.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( '1' !== get_option( 'tsi_core_pending_import' ) || ! add_option( 'tsi_core_import_lock', time(), '', false ) ) {
+			return; // add_option fails when another request already holds the lock (option_name is unique).
+		}
+		delete_option( 'tsi_core_pending_import' );
+		tsi_core_run_import( false, 'posts' === get_option( 'show_on_front' ) );
+		delete_option( 'tsi_core_import_lock' );
+	},
+	99
+);

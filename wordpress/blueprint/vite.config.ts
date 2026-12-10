@@ -17,7 +17,7 @@ export default defineConfig({
     emptyOutDir: true,
     modulePreload: false,
     rollupOptions: {
-      input: here("main.tsx"),
+      input: here("main.ts"),
       output: {
         format: "es",
         entryFileNames: "blueprint.js",

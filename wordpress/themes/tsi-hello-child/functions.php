@@ -9,7 +9,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TSI_THEME_VERSION = '0.1.0';
+const TSI_THEME_VERSION = '0.2.0';
+
+// The home page hero carries its own H1, so Hello's automatic page title is hidden there.
+add_filter( 'hello_elementor_page_title', static fn( $show ) => is_front_page() ? false : $show );
 
 add_action(
 	'after_setup_theme',

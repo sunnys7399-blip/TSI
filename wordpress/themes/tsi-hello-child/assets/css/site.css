@@ -22,6 +22,7 @@
 }
 
 body {
+  overflow-x: clip; /* full-width home bands extend to the window edges */
   background: var(--tsi-color-ivory);
   color: var(--tsi-color-charcoal);
   font-family: var(--tsi-font-body);
