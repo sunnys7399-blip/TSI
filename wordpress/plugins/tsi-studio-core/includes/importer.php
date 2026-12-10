@@ -379,28 +379,33 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 			. tsi_core_block_shortcode( '[tsi_process]' )
 			. tsi_core_block_shortcode( '[tsi_cta]' ),
 		),
-		'contact' => array(
-			__( 'Contact', 'tsi-studio-core' ),
-			tsi_core_block_p( __( 'Tell us about your space. The form prepares your enquiry in WhatsApp; you choose when to send it.', 'tsi-studio-core' ) )
-			. tsi_core_block_shortcode( '[tsi_enquiry_form]' ),
-		),
+		'contact' => array( __( 'Contact', 'tsi-studio-core' ), tsi_core_page_contact(), 'Visit, call or WhatsApp The Studio Infinito in Ulhasnagar, or send your project details through the enquiry form.' ),
+		'studio'  => array( __( 'Studio', 'tsi-studio-core' ), tsi_core_page_studio(), 'The Studio Infinito by Sunny Sobhani: an independent interior design and execution practice in Ulhasnagar, serving Mumbai, Thane and Navi Mumbai.' ),
+		'faq'     => array( __( 'Frequently Asked Questions', 'tsi-studio-core' ), tsi_core_page_faq(), 'Service area, the spaces we design, how a project works, how fees are agreed and what happens when you send an enquiry.' ),
+		'privacy' => array( __( 'Privacy Policy', 'tsi-studio-core' ), tsi_core_page_privacy(), 'How The Studio Infinito handles personal data from enquiries and the website, and your rights under the DPDP Act, 2023.' ),
+		'terms'   => array( __( 'Terms of Use', 'tsi-studio-core' ), tsi_core_page_terms(), 'Terms governing the use of the website of The Studio Infinito.' ),
 	);
 	$home_id = 0;
-	foreach ( $pages as $slug => [ $title, $body ] ) {
+	foreach ( $pages as $slug => $page ) {
 		$id = tsi_core_upsert(
 			array(
 				'post_type'    => 'page',
 				'post_name'    => $slug,
-				'post_title'   => $title,
-				'post_content' => $body,
+				'post_title'   => $page[0],
+				'post_content' => $page[1],
 			),
-			array(),
+			isset( $page[2] ) ? array( '_tsi_seo_description' => $page[2] ) : array(),
 			$update,
 			$count
 		);
+		$existing = get_page_by_path( $slug, OBJECT, 'page' );
+		$page_id  = $id ? $id : ( $existing ? $existing->ID : 0 );
 		if ( 'home' === $slug ) {
-			$existing = get_page_by_path( 'home', OBJECT, 'page' );
-			$home_id  = $id ? $id : ( $existing ? $existing->ID : 0 );
+			$home_id = $page_id;
+		}
+		// The footer and the enquiry form's consent link use WordPress's privacy page setting.
+		if ( 'privacy' === $slug && $page_id ) {
+			update_option( 'wp_page_for_privacy_policy', $page_id );
 		}
 	}
 	if ( $front_page && $home_id ) {

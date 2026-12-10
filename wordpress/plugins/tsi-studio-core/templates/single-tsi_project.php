@@ -19,7 +19,7 @@ while ( have_posts() ) :
 			<?php echo tsi_core_render_conceptual_notice(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static escaped string. ?>
 		</header>
 		<?php if ( has_post_thumbnail() ) : ?>
-			<figure class="tsi-container tsi-figure"><?php the_post_thumbnail( 'large' ); ?><figcaption><?php esc_html_e( 'Conceptual design study', 'tsi-studio-core' ); ?></figcaption></figure>
+			<figure class="tsi-container tsi-figure"><?php the_post_thumbnail( 'large' ); ?><figcaption><?php esc_html_e( 'Design concept', 'tsi-studio-core' ); ?></figcaption></figure>
 		<?php endif; ?>
 		<div class="tsi-container tsi-prose"><?php the_content(); ?></div>
 		<section class="tsi-container tsi-section"><?php echo tsi_core_render_cta(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in renderer. ?></section>

@@ -19,6 +19,9 @@
   --tsi-font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --tsi-font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --tsi-header-height: 5.5rem;
+  /* Left/right edge shared by the header, page content and full-width bands. site.js sets
+     --tsi-scrollbar, because 100vw includes the scrollbar on desktop browsers. */
+  --tsi-gutter: max(1.25rem, calc((100vw - var(--tsi-scrollbar, 0px)) / 2 - 40rem));
 }
 
 body {
@@ -47,6 +50,18 @@ a {
 #content,
 .site-main {
   padding-top: var(--tsi-header-height);
+}
+/* Hello centres pages in an 800px column; align page content with the header instead. */
+body.page:not(.home) .site-main {
+  max-width: none;
+  padding-inline: var(--tsi-gutter);
+}
+body.page:not(.home) .page-header .entry-title {
+  max-width: none;
+  padding-inline: 0;
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 1.25rem;
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+  line-height: 0.98;
 }
 .home #content,
 .home .site-main {
@@ -397,4 +412,56 @@ a {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Branded 404 (template-parts/404.php). */
+.tsi-404 {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--tsi-header-height) + 4rem) max(1.25rem, calc(50vw - 40rem)) 6rem;
+}
+.tsi-404__eyebrow {
+  font: 500 0.75rem var(--tsi-font-body);
+  letter-spacing: 0.2em;
+  color: var(--tsi-color-copper-deep);
+}
+.tsi-404__title {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 0.95;
+  max-width: 14ch;
+  margin: 1rem 0 1.5rem;
+}
+.tsi-404__text {
+  max-width: 32rem;
+  color: var(--tsi-color-muted);
+}
+.tsi-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  font: 500 0.8rem var(--tsi-font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--tsi-color-copper);
+  outline-offset: 3px;
+}
+
+/* Scroll reveal (site.js adds .tsi-reveal only when motion is allowed). */
+.tsi-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tsi-reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }

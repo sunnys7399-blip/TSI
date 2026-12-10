@@ -23,6 +23,9 @@ add_filter(
 	}
 );
 
+// WordPress would otherwise redirect /llms.txt to /llms.txt/ (canonical trailing slash).
+add_filter( 'redirect_canonical', static fn( $url ) => get_query_var( 'tsi_llms' ) ? false : $url );
+
 /** Builds the llms.txt document. */
 function tsi_core_llms_text(): string {
 	$site  = tsi_core_site();
@@ -33,7 +36,7 @@ function tsi_core_llms_text(): string {
 		'',
 		sprintf( 'Interior design studio led by %s. Based in Ulhasnagar, Maharashtra, India. Serves %s.', $site['founder'] ?? '', $site['serviceArea'] ?? '' ),
 		sprintf( 'Contact: %s (phone and WhatsApp). Address: %s', $site['phoneDisplay'] ?? '', implode( ' ', (array) ( $site['addressLines'] ?? array() ) ) ),
-		'Projects shown on the site are conceptual design studies, not photographs of completed client work.',
+		'Projects shown on the site are design concepts, not photographs of completed client projects.',
 		'',
 		'## Services',
 		'',

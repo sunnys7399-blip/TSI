@@ -43,7 +43,7 @@ $tsi_site = tsi_theme_site();
 				<p><a href="<?php echo esc_url( tsi_theme_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'WhatsApp the studio', 'tsi-hello-child' ); ?> <span aria-hidden="true">↗</span></a></p>
 			</div>
 		</div>
-		<p class="tsi-footer__note"><?php esc_html_e( 'Project imagery on this site shows conceptual design studies, not photographs of completed client work.', 'tsi-hello-child' ); ?></p>
+		<p class="tsi-footer__note"><?php esc_html_e( 'Project imagery on this site shows design concepts, not photographs of completed client projects.', 'tsi-hello-child' ); ?></p>
 		<div class="tsi-footer__legal">
 			<p>
 				<?php
@@ -53,6 +53,10 @@ $tsi_site = tsi_theme_site();
 			</p>
 			<?php if ( get_privacy_policy_url() ) : ?>
 				<a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacy', 'tsi-hello-child' ); ?></a>
+			<?php endif; ?>
+			<?php $tsi_terms = get_page_by_path( 'terms' ); ?>
+			<?php if ( $tsi_terms ) : ?>
+				<a href="<?php echo esc_url( get_permalink( $tsi_terms ) ); ?>"><?php esc_html_e( 'Terms', 'tsi-hello-child' ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

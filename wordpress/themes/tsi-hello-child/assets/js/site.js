@@ -44,6 +44,16 @@
     return false;
   }
 
+  // Scrollbar width for the CSS gutter (100vw includes it on desktop browsers).
+  function measureScrollbar() {
+    document.documentElement.style.setProperty(
+      "--tsi-scrollbar",
+      window.innerWidth - document.documentElement.clientWidth + "px",
+    );
+  }
+  measureScrollbar();
+  window.addEventListener("resize", measureScrollbar, { passive: true });
+
   function update() {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
     if (cta) cta.hidden = window.scrollY <= 420 || isOpen() || enquiryVisible();
@@ -52,4 +62,30 @@
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update, { passive: true });
   update();
+
+  // Sections and cards fade up as they enter the view. Content stays visible without
+  // JavaScript, and nothing moves when the visitor prefers reduced motion.
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    var targets = document.querySelectorAll(
+      ".tsi-band:not(.tsi-home-hero) > *, .tsi-card, .tsi-process > *, .tsi-faq > *, .tsi-legal > *",
+    );
+    targets.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add("tsi-reveal");
+        observer.observe(el);
+      }
+    });
+  }
 })();

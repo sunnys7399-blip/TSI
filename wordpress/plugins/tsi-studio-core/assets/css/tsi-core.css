@@ -307,8 +307,8 @@
  * even inside the theme's centred content column, so its content stays aligned with the header.
  */
 .tsi-band {
-  margin-inline: calc(50% - 50vw);
-  padding: clamp(4rem, 9vw, 7rem) max(1.25rem, calc(50vw - 40rem));
+  margin-inline: calc(50% - 50vw + var(--tsi-scrollbar, 0px) / 2);
+  padding: clamp(4rem, 9vw, 7rem) var(--tsi-gutter, max(1.25rem, calc(50vw - 40rem)));
   color: var(--tsi-charcoal);
 }
 .tsi-band > * {
@@ -441,4 +441,85 @@
 .page-content > .tsi-blueprint {
   margin-inline: calc(50% - 50vw);
   border-radius: 0;
+}
+
+/* Legal pages (Privacy Policy, Terms of Use): a comfortable reading measure. */
+.tsi-legal {
+  max-width: 46rem;
+  padding-bottom: 4rem;
+  color: var(--tsi-charcoal);
+}
+.tsi-legal h2 {
+  font: 400 clamp(1.5rem, 2.6vw, 1.9rem) / 1.2 var(--tsi-display);
+  margin: 2.75rem 0 0.9rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tsi-line);
+}
+.tsi-legal p {
+  line-height: 1.8;
+  margin: 0 0 1rem;
+}
+.tsi-legal__meta {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tsi-copper-deep);
+}
+
+/* FAQ accordion (core Details blocks). */
+.tsi-faq {
+  max-width: 50rem;
+  padding-bottom: 3rem;
+}
+.tsi-faq .wp-block-details {
+  border-top: 1px solid var(--tsi-line);
+  padding: 1.4rem 0;
+}
+.tsi-faq .wp-block-details:last-of-type {
+  border-bottom: 1px solid var(--tsi-line);
+}
+.tsi-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font: 400 clamp(1.3rem, 2.4vw, 1.65rem) / 1.25 var(--tsi-display);
+}
+.tsi-faq summary::-webkit-details-marker {
+  display: none;
+}
+.tsi-faq summary::after {
+  content: "+";
+  font-family: var(--tsi-body);
+  color: var(--tsi-copper);
+  transition: transform 0.3s;
+}
+.tsi-faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.tsi-faq details p {
+  margin: 0.9rem 0 0;
+  max-width: 42rem;
+  line-height: 1.75;
+  color: var(--tsi-color-muted, #6b5d52);
+}
+
+/* Contact page details column. */
+.tsi-contact h3 {
+  font: 400 1.5rem var(--tsi-display);
+  margin: 2rem 0 0.5rem;
+}
+
+/* Cards lift slightly on hover; stays still for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .tsi-card {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s;
+  }
+  .tsi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgb(38 29 26 / 0.35);
+  }
 }

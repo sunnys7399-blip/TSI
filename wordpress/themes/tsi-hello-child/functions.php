@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TSI_THEME_VERSION = '0.2.0';
+const TSI_THEME_VERSION = '0.3.3';
 
 // The home page hero carries its own H1, so Hello's automatic page title is hidden there.
 add_filter( 'hello_elementor_page_title', static fn( $show ) => is_front_page() ? false : $show );
@@ -37,29 +37,27 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		// shortcut: fonts load from Google Fonts like the React site; self-host before launch for privacy and speed.
-		wp_enqueue_style( 'tsi-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google versions the URL.
+		// Self-hosted fonts: no visitor IP address is sent to a font provider (see the Privacy Policy).
+		wp_enqueue_style( 'tsi-fonts', get_stylesheet_directory_uri() . '/assets/css/fonts.css', array(), TSI_THEME_VERSION );
 		wp_enqueue_style( 'tsi-site', get_stylesheet_directory_uri() . '/assets/css/site.css', array(), TSI_THEME_VERSION ); // No dependency: Hello's own CSS can be switched off in its settings.
 		wp_enqueue_script( 'tsi-site', get_stylesheet_directory_uri() . '/assets/js/site.js', array(), TSI_THEME_VERSION, array( 'strategy' => 'defer' ) );
 	},
 	20
 );
 
-add_filter(
-	'wp_resource_hints',
-	static function ( array $urls, string $relation ): array {
-		if ( 'preconnect' === $relation ) {
-			$urls[] = 'https://fonts.googleapis.com';
-			$urls[] = array(
-				'href'        => 'https://fonts.gstatic.com',
-				'crossorigin' => 'anonymous',
-			);
+// Preload the two faces used above the fold, so text does not reflow when they arrive.
+add_action(
+	'wp_head',
+	static function () {
+		foreach ( array( 'cormorant-garamond-latin-400-normal', 'inter-latin-400-normal' ) as $font ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_stylesheet_directory_uri() . "/assets/fonts/{$font}.woff2" ) );
 		}
-		return $urls;
 	},
-	10,
-	2
+	1
 );
+
+// Elementor's default kit fonts (Roboto, Roboto Slab) are unused here; the theme fonts apply.
+add_filter( 'elementor/frontend/print_google_fonts', '__return_false' );
 
 /** Site facts from the plugin, with safe defaults if the plugin is inactive. */
 function tsi_theme_site(): array {
@@ -105,6 +103,10 @@ function tsi_theme_fallback_menu( array $args ): void {
 	if ( post_type_exists( 'tsi_journal' ) ) {
 		$items[] = array( __( 'Journal', 'tsi-hello-child' ), get_post_type_archive_link( 'tsi_journal' ) );
 	}
+	$faq = get_page_by_path( 'faq' );
+	if ( $faq ) {
+		$items[] = array( __( 'FAQ', 'tsi-hello-child' ), get_permalink( $faq ) );
+	}
 	$contact = get_page_by_path( 'contact' );
 	if ( $contact ) {
 		$items[] = array( __( 'Contact', 'tsi-hello-child' ), get_permalink( $contact ) );
@@ -118,6 +120,10 @@ function tsi_theme_fallback_menu( array $args ): void {
 
 /** URL of the Contact page, or the WhatsApp chat when it does not exist yet. */
 function tsi_theme_contact_url(): string {
+	$faq = get_page_by_path( 'faq' );
+	if ( $faq ) {
+		$items[] = array( __( 'FAQ', 'tsi-hello-child' ), get_permalink( $faq ) );
+	}
 	$contact = get_page_by_path( 'contact' );
 	return $contact ? (string) get_permalink( $contact ) : tsi_theme_whatsapp_url();
 }

@@ -120,6 +120,40 @@ function tsi_core_schema_graph(): array {
 		);
 	}
 
+	// FAQ page: questions come from its Details blocks, so editing the page updates the schema.
+	if ( is_page( 'faq' ) ) {
+		$questions = array();
+		$blocks    = parse_blocks( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+		while ( $blocks ) {
+			$block = array_shift( $blocks );
+			if ( 'core/details' !== $block['blockName'] ) {
+				array_push( $blocks, ...$block['innerBlocks'] ); // Questions may sit inside groups or columns.
+				continue;
+			}
+			if ( ! preg_match( '#<summary>(.*?)</summary>#s', $block['innerHTML'], $match ) ) {
+				continue;
+			}
+			$answer = '';
+			foreach ( $block['innerBlocks'] as $inner ) {
+				$answer .= ' ' . wp_strip_all_tags( render_block( $inner ) );
+			}
+			$questions[] = array(
+				'@type'          => 'Question',
+				'name'           => wp_strip_all_tags( $match[1] ),
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => trim( (string) preg_replace( '/\s+/', ' ', $answer ) ),
+				),
+			);
+		}
+		if ( $questions ) {
+			$graph[] = array(
+				'@type'      => 'FAQPage',
+				'mainEntity' => $questions,
+			);
+		}
+	}
+
 	if ( is_singular( 'tsi_journal' ) ) {
 		$id      = (int) get_queried_object_id();
 		$article = array(

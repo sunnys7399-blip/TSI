@@ -112,7 +112,7 @@ function tsi_core_render_cta( array $args = array() ): string {
 
 /** Notice shown on every design study: imagery and projects are conceptual. */
 function tsi_core_render_conceptual_notice(): string {
-	return '<p class="tsi-notice">' . esc_html__( 'Conceptual design study. This is not a photograph of completed client work.', 'tsi-studio-core' ) . '</p>';
+	return '<p class="tsi-notice">' . esc_html__( 'Design concept: an illustration of the studio’s approach, not a photograph of a completed client project.', 'tsi-studio-core' ) . '</p>';
 }
 
 /**

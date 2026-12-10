@@ -160,14 +160,28 @@ theme's `style.css` / `TSI_THEME_VERSION` on every release, then purge the Hosti
 - There are no public endpoints. The plugin stores no personal data.
 - No secrets live in the code. Only the business's public phone number and address appear.
 
+## Pages, legal and privacy (phase 2)
+
+See [WORDPRESS_PHASE2_PLAN.md](WORDPRESS_PHASE2_PLAN.md) for the decisions behind these.
+
+- The importer also creates **Studio**, **FAQ**, **Privacy Policy** and **Terms of Use**
+  (`includes/pages.php`). It sets the Privacy Policy as WordPress's privacy page, which the
+  footer and the enquiry form's consent link use.
+- The FAQ page uses core Details blocks. `FAQPage` JSON-LD is built from those blocks, so editing
+  a question updates the schema.
+- Design studies carry the label "Design concept": they are not presented as completed client
+  work. The site never says how images were made.
+- Fonts are self-hosted in the theme (`assets/fonts`, SIL OFL licences included). Elementor's
+  Google Fonts are switched off. The site sets no visitor cookies and loads no third-party
+  scripts, which is what the Privacy Policy states. Keep it that way, or update the policy.
+- `--tsi-gutter` (theme `site.css`) is the single left/right edge for the header, page content
+  and full-width bands.
+
 ## Known limits
 
-- **Hostinger's llms.txt.** The Hostinger AI plugin serves its own `/llms.txt` while its
-  option is on, which overrides this plugin's pre-launch 404. Turn that option off in the
-  Hostinger panel to keep the site private before launch.
-- **Fonts.** These load from Google Fonts, as on the React site. Self-host them before launch
-  for privacy and speed.
+- **Legal review.** The Privacy Policy and Terms of Use are drafts. An Indian advocate should
+  review them before launch.
+- **Images.** The eight site images exist only on Lovable's servers. Cards stay text-only until
+  they are added.
 - **Elementor editor preview.** The 3D Blueprint widget shows an empty dark panel in the
   editor. It renders on the published page.
-- **Missing pages.** Studio, Privacy and Terms are not imported yet; the React pages hold
-  their copy inline. Port them before launch.
