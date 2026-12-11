@@ -97,9 +97,10 @@ function tsi_core_block_h( string $text, int $level = 2, string $class = '' ): s
  * Media Library attachment for one of the bundled images (assets/images), imported once.
  * Attachment IDs are remembered in an option, so re-running the import reuses them.
  *
- * @param string $key Image key from the content export (hero, residential, …).
+ * @param string $key    Image key from the content export (hero, residential, …).
+ * @param bool   $import False on front-end and REST reads: look up only, never write.
  */
-function tsi_core_image_id( string $key ): int {
+function tsi_core_image_id( string $key, bool $import = true ): int {
 	$meta = tsi_core_content()['images'][ $key ] ?? null;
 	if ( ! is_array( $meta ) ) {
 		return 0;
@@ -107,6 +108,9 @@ function tsi_core_image_id( string $key ): int {
 	$ids = (array) get_option( 'tsi_core_image_ids', array() );
 	if ( ! empty( $ids[ $key ] ) && 'attachment' === get_post_type( (int) $ids[ $key ] ) ) {
 		return (int) $ids[ $key ];
+	}
+	if ( ! $import ) {
+		return 0;
 	}
 	$source = TSI_CORE_DIR . 'assets/images/' . sanitize_file_name( (string) $meta['file'] );
 	if ( ! is_readable( $source ) ) {
@@ -311,6 +315,52 @@ function tsi_core_block_shortcode( string $shortcode ): string {
 }
 
 /**
+ * List of links (related pages). Site-relative URLs resolve against home_url().
+ *
+ * @param list<array{label: string, url: string}> $links Links.
+ */
+function tsi_core_block_links( array $links ): string {
+	$lis = '';
+	foreach ( $links as $link ) {
+		$lis .= "<!-- wp:list-item -->\n<li><a href=\"" . esc_url( home_url( (string) $link['url'] ) ) . '">' . esc_html( (string) $link['label'] ) . "</a></li>\n<!-- /wp:list-item -->\n";
+	}
+	return "<!-- wp:list -->\n<ul class=\"wp-block-list\">{$lis}</ul>\n<!-- /wp:list -->\n";
+}
+
+/**
+ * Body of a V8 service page: problem, approach, scope, considerations, the 3D module,
+ * deliverables, safeguards, FAQs, related links and the enquiry call to action. The page
+ * headline and hero copy come from the title, tagline and excerpt in the template.
+ *
+ * @param array<string, mixed> $page One entry of content.json v8Services.
+ */
+function tsi_core_v8_service_blocks( array $page ): string {
+	$body = tsi_core_block_h( __( 'The challenge behind the brief', 'tsi-studio-core' ) );
+	foreach ( (array) $page['challenge'] as $paragraph ) {
+		$body .= tsi_core_block_p( (string) $paragraph );
+	}
+	$body .= tsi_core_block_h( __( 'Our approach', 'tsi-studio-core' ) );
+	foreach ( (array) $page['approach'] as $paragraph ) {
+		$body .= tsi_core_block_p( (string) $paragraph );
+	}
+	$body .= tsi_core_block_h( __( 'What the scope can include', 'tsi-studio-core' ) ) . tsi_core_block_list( (array) $page['scope'] );
+	$body .= tsi_core_block_h( __( 'The details that shape the outcome', 'tsi-studio-core' ) );
+	foreach ( (array) $page['considerations'] as $item ) {
+		$body .= tsi_core_block_h( (string) $item['title'], 3 ) . tsi_core_block_p( (string) $item['text'] );
+	}
+	$body .= tsi_core_block_shortcode( '[tsi_service_scene]' );
+	$body .= tsi_core_block_h( __( 'Typical handoff materials', 'tsi-studio-core' ) ) . tsi_core_block_list( (array) $page['deliverables'] );
+	$body .= tsi_core_block_h( __( 'Design and execution safeguards', 'tsi-studio-core' ) ) . tsi_core_block_list( (array) $page['safeguards'] );
+	$body .= tsi_core_block_h( __( 'Questions clients ask', 'tsi-studio-core' ) );
+	foreach ( (array) $page['faqs'] as $faq ) {
+		$body .= tsi_core_block_h( (string) $faq['question'], 3 ) . tsi_core_block_p( (string) $faq['answer'] );
+	}
+	$body .= tsi_core_block_h( __( 'Related services and next steps', 'tsi-studio-core' ) ) . tsi_core_block_links( (array) $page['related'] );
+	$body .= tsi_core_block_buttons( array( array( (string) $page['cta']['label'], home_url( (string) $page['cta']['url'] ), 'tsi-btn--brass' ) ) );
+	return $body . tsi_core_block_shortcode( '[tsi_cta]' );
+}
+
+/**
  * Inserts or updates one post by slug.
  *
  * @param array<string, mixed> $post  Post fields.
@@ -340,18 +390,12 @@ function tsi_core_upsert( array $post, array $meta, bool $update, array &$count 
 }
 
 /**
- * Runs the import.
+ * Imports the service groups and services (V8 page bodies where the pack has them).
  *
- * @return array{created: int, updated: int, skipped: int}
+ * @param array<string, mixed> $content content.json.
+ * @param array<string, int>   $count   Running report.
  */
-function tsi_core_run_import( bool $update, bool $front_page ): array {
-	$content = tsi_core_content();
-	$count   = array(
-		'created' => 0,
-		'updated' => 0,
-		'skipped' => 0,
-	);
-
+function tsi_core_import_services( array $content, bool $update, array &$count ): void {
 	$group_of = array();
 	foreach ( $content['serviceGroups'] ?? array() as $group ) {
 		$term = term_exists( (string) $group['id'], 'tsi_service_group' );
@@ -364,33 +408,44 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 		}
 	}
 
+	$v8 = array_column( (array) ( $content['v8Services'] ?? array() ), null, 'slug' );
 	foreach ( $content['services'] ?? array() as $service ) {
-		$body = '';
-		foreach ( (array) $service['intro'] as $paragraph ) {
-			$body .= tsi_core_block_p( (string) $paragraph );
+		$page = $v8[ $service['slug'] ] ?? null;
+		$body = $page ? tsi_core_v8_service_blocks( $page ) : '';
+		if ( ! $page ) {
+			foreach ( (array) $service['intro'] as $paragraph ) {
+				$body .= tsi_core_block_p( (string) $paragraph );
+			}
+			$body .= tsi_core_block_h( __( 'What the service covers', 'tsi-studio-core' ) ) . tsi_core_block_list( (array) $service['scope'] );
+			$body .= tsi_core_block_h( __( 'What we consider', 'tsi-studio-core' ) );
+			foreach ( (array) $service['considerations'] as $item ) {
+				$body .= tsi_core_block_h( (string) $item['title'], 3 ) . tsi_core_block_p( (string) $item['text'] );
+			}
+			$body .= tsi_core_block_shortcode( '[tsi_cta]' );
 		}
-		$body .= tsi_core_block_h( __( 'What the service covers', 'tsi-studio-core' ) ) . tsi_core_block_list( (array) $service['scope'] );
-		$body .= tsi_core_block_h( __( 'What we consider', 'tsi-studio-core' ) );
-		foreach ( (array) $service['considerations'] as $item ) {
-			$body .= tsi_core_block_h( (string) $item['title'], 3 ) . tsi_core_block_p( (string) $item['text'] );
-		}
-		$body .= tsi_core_block_shortcode( '[tsi_cta]' );
 
 		$id = tsi_core_upsert(
 			array(
 				'post_type'    => 'tsi_service',
 				'post_name'    => (string) $service['slug'],
 				'post_title'   => (string) $service['title'],
-				'post_excerpt' => (string) $service['summary'],
+				'post_excerpt' => (string) ( $page['heroText'] ?? $service['summary'] ),
 				'post_content' => $body,
 				'menu_order'   => (int) $service['number'],
 			),
 			array(
-				'_tsi_tagline'         => (string) $service['tagline'],
-				'_tsi_seo_title'       => (string) $service['seoTitle'],
-				'_tsi_seo_description' => (string) $service['seoDescription'],
-				'_tsi_source_slug'     => (string) $service['slug'],
-				'_tsi_featured'        => empty( $service['featured'] ) ? '0' : '1',
+				'_tsi_tagline'           => (string) ( $page['hero'] ?? $service['tagline'] ),
+				'_tsi_seo_title'         => (string) ( $page['seoTitle'] ?? $service['seoTitle'] ),
+				'_tsi_seo_description'   => (string) ( $page['seoDescription'] ?? $service['seoDescription'] ),
+				'_tsi_source_slug'       => (string) $service['slug'],
+				'_tsi_featured'          => empty( $service['featured'] ) ? '0' : '1',
+				// V8 pages stay out of search until the owner reviews each one (index_state in the pack).
+				'_tsi_index_state'       => (string) ( $page['indexState'] ?? 'noindex' ),
+				'_tsi_scene_family'      => (string) ( $page['scene']['family'] ?? '' ),
+				'_tsi_scene_title'       => (string) ( $page['scene']['title'] ?? '' ),
+				'_tsi_scene_interaction' => (string) ( $page['scene']['interaction'] ?? '' ),
+				'_tsi_scene_label'       => (string) ( $page['scene']['label'] ?? '' ),
+				'_tsi_scene_poster'      => (string) ( $page['scene']['poster'] ?? '' ),
 			),
 			$update,
 			$count
@@ -399,6 +454,22 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 			wp_set_object_terms( $id, array( $group_of[ $service['slug'] ] ), 'tsi_service_group' );
 		}
 	}
+}
+
+/**
+ * Runs the import.
+ *
+ * @return array{created: int, updated: int, skipped: int}
+ */
+function tsi_core_run_import( bool $update, bool $front_page ): array {
+	$content = tsi_core_content();
+	$count   = array(
+		'created' => 0,
+		'updated' => 0,
+		'skipped' => 0,
+	);
+
+	tsi_core_import_services( $content, $update, $count );
 
 	foreach ( $content['projects'] ?? array() as $project ) {
 		tsi_core_upsert(

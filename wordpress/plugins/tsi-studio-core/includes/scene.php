@@ -24,15 +24,16 @@ function tsi_core_enqueue_scene(): bool {
 }
 
 /**
- * Scene host.
+ * Scene host. A host that is not live keeps only its poster: the loader skips it.
  *
- * @param array{slug: string, family: string, label: string, poster: string} $atts Shortcode attributes.
+ * @param array{slug: string, family: string, label: string, poster: string|int, live?: bool} $atts Attributes; poster is an image key or attachment ID.
  */
 function tsi_core_render_scene( array $atts ): string {
 	$slug   = sanitize_title( $atts['slug'] );
 	$label  = $atts['label'] ? $atts['label'] : __( 'Interactive 3D design concept', 'tsi-studio-core' );
 	$poster = '';
-	$image  = $atts['poster'] ? tsi_core_image_id( sanitize_key( $atts['poster'] ) ) : 0;
+	$image  = is_int( $atts['poster'] ) ? $atts['poster'] : ( $atts['poster'] ? tsi_core_image_id( sanitize_key( $atts['poster'] ), false ) : 0 );
+	$live   = $atts['live'] ?? true;
 	if ( $image ) {
 		$poster = wp_get_attachment_image(
 			$image,
@@ -49,14 +50,51 @@ function tsi_core_render_scene( array $atts ): string {
 	}
 	$ready = tsi_core_enqueue_scene();
 	return sprintf(
-		'<div class="tsi-scene" data-tsi-scene="%1$s" data-service-slug="%1$s" data-scene-family="%2$s" data-label="%3$s" data-state="%4$s">%5$s<div class="tsi-scene__canvas"></div><div class="tsi-scene__marks" aria-hidden="true"></div><div class="tsi-scene__bar"><button type="button" class="tsi-scene__toggle" data-tsi-scene-toggle hidden>%6$s</button><p class="tsi-scene__status" data-tsi-scene-status role="status" aria-live="polite"></p></div></div>',
+		'<div class="tsi-scene"%7$s data-service-slug="%1$s" data-scene-family="%2$s" data-label="%3$s" data-state="%4$s">%5$s<div class="tsi-scene__canvas"></div><div class="tsi-scene__marks" aria-hidden="true"></div><div class="tsi-scene__bar"><button type="button" class="tsi-scene__toggle" data-tsi-scene-toggle hidden>%6$s</button><p class="tsi-scene__status" data-tsi-scene-status role="status" aria-live="polite"></p></div></div>',
 		esc_attr( $slug ),
 		esc_attr( sanitize_key( $atts['family'] ) ),
 		esc_attr( $label ),
-		$ready ? 'waiting' : 'unsupported',
+		$live ? ( $ready ? 'waiting' : 'unsupported' ) : 'poster',
 		$poster,
-		esc_html__( 'Show the 3D view', 'tsi-studio-core' )
+		esc_html__( 'Show the 3D view', 'tsi-studio-core' ),
+		$live ? ' data-tsi-scene="' . esc_attr( $slug ) . '"' : ''
 	);
+}
+
+/**
+ * Scene families whose interaction is built in the engine (wordpress/scene-engine/families.ts).
+ * Other service pages show the concept still without claiming an interaction.
+ *
+ * @return list<string>
+ */
+function tsi_core_live_scene_families(): array {
+	return (array) apply_filters( 'tsi_core_live_scene_families', array() );
+}
+
+/** The current service's 3D module, from its _tsi_scene_* fields. */
+function tsi_core_render_service_scene(): string {
+	$id     = (int) get_the_ID();
+	$family = (string) get_post_meta( $id, '_tsi_scene_family', true );
+	if ( ! $id || '' === $family ) {
+		return '';
+	}
+	$live = in_array( $family, tsi_core_live_scene_families(), true );
+	$host = tsi_core_render_scene(
+		array(
+			'slug'   => (string) get_post_field( 'post_name', $id ),
+			'family' => $family,
+			'label'  => (string) get_post_meta( $id, '_tsi_scene_label', true ),
+			'poster' => ( tsi_core_image_id( sanitize_key( (string) get_post_meta( $id, '_tsi_scene_poster', true ) ), false ) ?: (int) get_post_thumbnail_id( $id ) ),
+			'live'   => $live,
+		)
+	);
+	$note = $live ? '<p class="tsi-service-scene__how">' . esc_html( (string) get_post_meta( $id, '_tsi_scene_interaction', true ) ) . '</p>' : '';
+	return '<section class="tsi-service-scene" aria-labelledby="tsi-service-scene-title">'
+		/* translators: %s: name of the 3D concept, e.g. Seating composition */
+		. '<h2 id="tsi-service-scene-title" class="wp-block-heading">' . esc_html( sprintf( __( '3D concept — %s', 'tsi-studio-core' ), (string) get_post_meta( $id, '_tsi_scene_title', true ) ) ) . '</h2>'
+		. $note . $host
+		. '<p class="tsi-trust-label">' . esc_html__( 'Design concept · not a completed client project', 'tsi-studio-core' ) . '</p>'
+		. '</section>';
 }
 
 /**
@@ -125,5 +163,6 @@ add_action(
 			)
 		);
 		add_shortcode( 'tsi_material_suites', static fn() => tsi_core_render_material_suites() );
+		add_shortcode( 'tsi_service_scene', static fn() => tsi_core_render_service_scene() );
 	}
 );

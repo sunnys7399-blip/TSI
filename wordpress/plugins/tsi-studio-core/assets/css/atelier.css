@@ -448,3 +448,18 @@
     transition: none;
   }
 }
+
+/* Service page 3D module ------------------------------------------------------------------- */
+.tsi-service-scene {
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+.tsi-service-scene .tsi-scene {
+  margin-top: 1.25rem;
+  border-radius: var(--tsi-radius, 0.25rem);
+}
+.tsi-service-scene__how {
+  max-width: 60ch;
+}
+.tsi-scene[data-state="poster"] .tsi-scene__bar {
+  display: none;
+}

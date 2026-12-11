@@ -49,7 +49,7 @@ function tsi_core_llms_text(): string {
 			'order'          => 'ASC',
 		)
 	);
-	foreach ( $services as $service ) {
+	foreach ( array_filter( $services, static fn( $service ) => tsi_core_service_indexable( $service->ID ) ) as $service ) {
 		$lines[] = sprintf( '- [%s](%s): %s', get_the_title( $service ), get_permalink( $service ), wp_strip_all_tags( get_the_excerpt( $service ) ) );
 	}
 	$articles = get_posts(

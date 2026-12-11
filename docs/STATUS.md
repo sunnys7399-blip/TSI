@@ -10,7 +10,7 @@ pre-launch, `noindex` site-wide. Nothing is public until the owner approves.
 | M0 Audit | Done | Repo, Lovable source, live WordPress and V8 pack reviewed; this file, DECISIONS.md, ISSUES.md. |
 | M1 Design system + homepage | On staging, verified | Black/Plum/Wine/Mist/White tokens, Cormorant Garamond + Montserrat, new header, overlay menu, footer; five-chapter homepage from editable blocks. |
 | M2 Shared 3D engine | Homepage scene working | `wordpress/scene-engine/` (vanilla Three.js), lazy loader, scroll camera, two hotspots, three material suites, five room tones, poster fallback, opt-in under reduced motion / Save-Data. |
-| M3 Service CPT, importer, first pages | Not started | 42 V8 service files copied to `content/v8/services/`. |
+| M3 Service CPT, importer, first pages | On staging, verified | All 42 service pages rebuilt from `content/v8/services/*.md` (internal sections dropped), per-page `_tsi_index_state` (all `noindex`), hubs at `/services/{group}/`, REST `tsi/v1/scenes/{slug}`, `material-suites`, `health`. |
 | M4 42 service pages with distinct 3D | Not started | `families.ts` is a placeholder: service hosts keep their poster. |
 | M5 Projects, journal, forms | Not started | Enquiry still opens WhatsApp; nothing is stored. |
 | M6 SEO, security, a11y, performance | Partial (from 0.3/0.4) | Schema, llms.txt, noindex, skip link, focus styles. |
@@ -18,7 +18,10 @@ pre-launch, `noindex` site-wide. Nothing is public until the owner approves.
 
 ## Working
 
-- Staging runs theme `tsi-hello-child` 0.5.1 and plugin `tsi-studio-core` 0.5.0 (deployed 2026-12-11), still `noindex, nofollow`.
+- Staging runs theme `tsi-hello-child` 0.5.1 and plugin `tsi-studio-core` 0.6.0 (deployed 2026-12-11), still `noindex, nofollow`.
+- M3 live checks: 42/42 service URLs return 200 with one H1, `noindex`, the 3D concept section, the FAQ and a
+  `/contact/?service={slug}` CTA; hubs list 10 + 10 + 8 + 14 services; `/services/group/{slug}/` redirects (301);
+  REST health/scenes/material-suites return 200, unknown scene 404; no console errors on service pages.
 - Live checks at 676 px and 375 px: 3D scene `ready`, 42 service links in the expertise index, header stays
   transparent over dark chapters, no console errors, no horizontal overflow; Process page renders the Living Blueprint.
 - Fixed after staging tests: the sticky scene overlapped the Expertise section; the mobile wordmark ran into the enquiry button.
