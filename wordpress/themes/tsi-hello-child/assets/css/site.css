@@ -274,9 +274,17 @@ body.page:not(.home) .page-header .entry-title {
   .tsi-header__cta {
     padding: 0 0.9rem;
   }
+  /* Side columns size to their content so the wordmark never runs into the button. */
+  .tsi-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+  .tsi-wordmark {
+    justify-self: center;
+  }
   .tsi-wordmark__name {
-    letter-spacing: 0.1em;
-    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
   }
 }
 

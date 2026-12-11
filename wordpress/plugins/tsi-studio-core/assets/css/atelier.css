@@ -110,8 +110,11 @@
   top: 0;
   height: 100svh;
   aspect-ratio: auto;
-  margin-bottom: -100svh;
   z-index: 0;
+}
+/* The first chapter slides up under the scene, so the scene stops sticking where the gallery ends. */
+.tsi-gallery > .tsi-scene + .tsi-chapter {
+  margin-top: -100svh;
 }
 .tsi-gallery > .tsi-scene::after {
   /* Shade the reading side so text stays legible over any frame. */

@@ -8,7 +8,7 @@ pre-launch, `noindex` site-wide. Nothing is public until the owner approves.
 | Milestone | State | Notes |
 |---|---|---|
 | M0 Audit | Done | Repo, Lovable source, live WordPress and V8 pack reviewed; this file, DECISIONS.md, ISSUES.md. |
-| M1 Design system + homepage | Built, staging check pending | Black/Plum/Wine/Mist/White tokens, Cormorant Garamond + Montserrat, new header, overlay menu, footer; five-chapter homepage from editable blocks. |
+| M1 Design system + homepage | On staging, verified | Black/Plum/Wine/Mist/White tokens, Cormorant Garamond + Montserrat, new header, overlay menu, footer; five-chapter homepage from editable blocks. |
 | M2 Shared 3D engine | Homepage scene working | `wordpress/scene-engine/` (vanilla Three.js), lazy loader, scroll camera, two hotspots, three material suites, five room tones, poster fallback, opt-in under reduced motion / Save-Data. |
 | M3 Service CPT, importer, first pages | Not started | 42 V8 service files copied to `content/v8/services/`. |
 | M4 42 service pages with distinct 3D | Not started | `families.ts` is a placeholder: service hosts keep their poster. |
@@ -18,7 +18,10 @@ pre-launch, `noindex` site-wide. Nothing is public until the owner approves.
 
 ## Working
 
-- Theme `tsi-hello-child` 0.5.0 and plugin `tsi-studio-core` 0.5.0 (local build).
+- Staging runs theme `tsi-hello-child` 0.5.1 and plugin `tsi-studio-core` 0.5.0 (deployed 2026-12-11), still `noindex, nofollow`.
+- Live checks at 676 px and 375 px: 3D scene `ready`, 42 service links in the expertise index, header stays
+  transparent over dark chapters, no console errors, no horizontal overflow; Process page renders the Living Blueprint.
+- Fixed after staging tests: the sticky scene overlapped the Expertise section; the mobile wordmark ran into the enquiry button.
 - Scene engine: loader 1.5 KB gzip; Three.js + home scene 145 KB gzip, loaded only near the viewport.
 - Verified in a local harness (`wordpress/scene-engine/preview.html`) at 1024 px and 375 px:
   scroll path, hotspot framing, suite switching (textures, roughness, metal, light colour), tones,
@@ -28,7 +31,6 @@ pre-launch, `noindex` site-wide. Nothing is public until the owner approves.
 
 - WebGL-unavailable and reduced-motion paths in a real browser (code paths exist; see ISSUES.md).
 - Real-GPU visual check: headless/software WebGL under-renders metal and emissive light.
-- Staging deploy of 0.5.0.
 
 ## Capability matrix
 
