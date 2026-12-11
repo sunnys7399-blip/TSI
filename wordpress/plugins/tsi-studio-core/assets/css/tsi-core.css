@@ -183,7 +183,7 @@
 }
 .tsi-button--copper {
   background: var(--tsi-copper);
-  color: #261d1a;
+  color: var(--tsi-black);
 }
 .tsi-button--copper:hover {
   background: var(--tsi-copper-deep);
@@ -207,7 +207,7 @@
   display: inline-block;
   margin: 1.5rem 0 0;
   padding: 0.4rem 0.75rem;
-  background: #261d1a;
+  background: var(--tsi-black);
   color: var(--tsi-ivory);
   font: 500 0.7rem var(--tsi-body);
   letter-spacing: 0.1em;
@@ -257,13 +257,13 @@
   outline-offset: 2px;
 }
 .tsi-field [aria-invalid="true"] {
-  border-bottom-color: #b3261e;
+  border-bottom-color: var(--tsi-invalid, #b3261e);
 }
 .tsi-field__error {
   min-height: 1rem;
   margin: 0.25rem 0 0;
   font-size: 0.8rem;
-  color: #b3261e;
+  color: var(--tsi-invalid, #b3261e);
 }
 .tsi-consent {
   display: flex !important;
@@ -283,7 +283,7 @@
 
 .tsi-blueprint {
   min-height: 32rem;
-  background: #261d1a;
+  background: var(--tsi-black);
   color: var(--tsi-ivory);
   border-radius: 0.75rem;
   overflow: hidden;
@@ -318,7 +318,7 @@
   background: color-mix(in srgb, var(--tsi-taupe) 14%, var(--tsi-ivory));
 }
 .tsi-band--dark {
-  background: #261d1a;
+  background: var(--tsi-black);
   color: var(--tsi-ivory);
 }
 .tsi-band--dark .tsi-eyebrow {
@@ -350,7 +350,7 @@
       rgb(38 29 26 / 0.35) 100%
     ),
     url("../images/studio-infinito-hero.webp") center / cover no-repeat,
-    #261d1a;
+    var(--tsi-black);
 }
 .tsi-home-hero__title {
   font: 400 clamp(3.5rem, 11vw, 8rem) / 0.9 var(--tsi-display);
@@ -411,7 +411,7 @@
 }
 .tsi-btn--copper .wp-block-button__link {
   background: var(--tsi-copper);
-  color: #261d1a;
+  color: var(--tsi-black);
 }
 .tsi-btn--copper .wp-block-button__link:hover {
   background: var(--tsi-copper-deep);
@@ -424,7 +424,7 @@
 }
 .tsi-btn--light .wp-block-button__link:hover {
   background: var(--tsi-ivory);
-  color: #261d1a;
+  color: var(--tsi-black);
 }
 .tsi-btn--outline .wp-block-button__link {
   background: transparent;
@@ -532,7 +532,7 @@
     background:
       linear-gradient(rgb(38 29 26 / 0.8), rgb(38 29 26 / 0.92)),
       url("../images/studio-infinito-hero.webp") 70% center / cover no-repeat,
-      #261d1a;
+      var(--tsi-black);
   }
 }
 

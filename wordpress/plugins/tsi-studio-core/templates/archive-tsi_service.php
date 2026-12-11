@@ -21,7 +21,8 @@ $tsi_groups  = $tsi_current instanceof WP_Term ? array( $tsi_current ) : get_ter
 		<?php echo tsi_core_render_breadcrumbs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in renderer. ?>
 		<p class="tsi-eyebrow"><?php esc_html_e( 'Our expertise', 'tsi-studio-core' ); ?></p>
 		<h1 class="tsi-title"><?php echo esc_html( $tsi_current instanceof WP_Term ? $tsi_current->name : __( 'Services', 'tsi-studio-core' ) ); ?></h1>
-		<p class="tsi-lede"><?php esc_html_e( 'Interior design, space planning and execution for homes, workplaces, retail and hospitality, each planned around how the space will be used.', 'tsi-studio-core' ); ?></p>
+		<?php $tsi_intro = $tsi_current instanceof WP_Term ? wp_strip_all_tags( term_description( $tsi_current ) ) : ''; ?>
+		<p class="tsi-lede"><?php echo esc_html( $tsi_intro ? $tsi_intro : __( 'Interior design, space planning and execution for homes, workplaces, retail and hospitality, each planned around how the space will be used.', 'tsi-studio-core' ) ); ?></p>
 	</header>
 	<?php foreach ( is_array( $tsi_groups ) ? $tsi_groups : array() as $tsi_group ) : ?>
 		<section class="tsi-container tsi-section">

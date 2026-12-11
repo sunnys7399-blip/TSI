@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TSI_THEME_VERSION = '0.3.3';
+const TSI_THEME_VERSION = '0.5.1';
 
 // The home page hero carries its own H1, so Hello's automatic page title is hidden there.
 add_filter( 'hello_elementor_page_title', static fn( $show ) => is_front_page() ? false : $show );
@@ -18,16 +18,19 @@ add_action(
 	'after_setup_theme',
 	static function () {
 		load_child_theme_textdomain( 'tsi-hello-child', get_stylesheet_directory() . '/languages' );
+		// The owner's logo, once supplied, replaces the typographic wordmark (Customizer > Site Identity).
+		add_theme_support( 'custom-logo', array( 'height' => 120, 'width' => 360, 'flex-width' => true, 'flex-height' => true ) );
 		// Block editor palette = brand palette, so editors cannot drift off-brand by accident.
 		add_theme_support(
 			'editor-color-palette',
 			array(
-				array( 'name' => __( 'Warm Ivory', 'tsi-hello-child' ), 'slug' => 'ivory', 'color' => '#F5F1EA' ),
-				array( 'name' => __( 'Deep Plum Charcoal', 'tsi-hello-child' ), 'slug' => 'charcoal', 'color' => '#3A2E2A' ),
-				array( 'name' => __( 'Terracotta Copper', 'tsi-hello-child' ), 'slug' => 'copper', 'color' => '#C07A5B' ),
-				array( 'name' => __( 'Copper (text on light)', 'tsi-hello-child' ), 'slug' => 'copper-deep', 'color' => '#96543A' ),
-				array( 'name' => __( 'Soft Taupe', 'tsi-hello-child' ), 'slug' => 'taupe', 'color' => '#A89880' ),
-				array( 'name' => __( 'Forest Green', 'tsi-hello-child' ), 'slug' => 'forest', 'color' => '#2E3A2F' ),
+				array( 'name' => __( 'Black', 'tsi-hello-child' ), 'slug' => 'black', 'color' => '#101018' ),
+				array( 'name' => __( 'Plum', 'tsi-hello-child' ), 'slug' => 'plum', 'color' => '#46172E' ),
+				array( 'name' => __( 'Wine', 'tsi-hello-child' ), 'slug' => 'wine', 'color' => '#752A4F' ),
+				array( 'name' => __( 'Mist', 'tsi-hello-child' ), 'slug' => 'mist', 'color' => '#E5E6ED' ),
+				array( 'name' => __( 'White', 'tsi-hello-child' ), 'slug' => 'white', 'color' => '#FEFEFC' ),
+				array( 'name' => __( 'Canvas', 'tsi-hello-child' ), 'slug' => 'canvas', 'color' => '#F9F4F8' ),
+				array( 'name' => __( 'Brass (sparing accents)', 'tsi-hello-child' ), 'slug' => 'brass', 'color' => '#B88B6C' ),
 			)
 		);
 	},
@@ -49,7 +52,7 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		foreach ( array( 'cormorant-garamond-latin-400-normal', 'inter-latin-400-normal' ) as $font ) {
+		foreach ( array( 'cormorant-garamond-latin-300-normal', 'montserrat-latin-400-normal' ) as $font ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_stylesheet_directory_uri() . "/assets/fonts/{$font}.woff2" ) );
 		}
 	},
@@ -120,10 +123,6 @@ function tsi_theme_fallback_menu( array $args ): void {
 
 /** URL of the Contact page, or the WhatsApp chat when it does not exist yet. */
 function tsi_theme_contact_url(): string {
-	$faq = get_page_by_path( 'faq' );
-	if ( $faq ) {
-		$items[] = array( __( 'FAQ', 'tsi-hello-child' ), get_permalink( $faq ) );
-	}
 	$contact = get_page_by_path( 'contact' );
 	return $contact ? (string) get_permalink( $contact ) : tsi_theme_whatsapp_url();
 }

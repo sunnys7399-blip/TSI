@@ -1,45 +1,78 @@
 /**
- * Header (scroll state, mobile menu) and the mobile consultation bar.
- * Same behaviour as Header.tsx and MobileConsultation.tsx in the React site.
+ * Site chrome: full-screen menu (focus kept inside, Escape closes, focus returns to the
+ * trigger), header colour over dark chapters, and the mobile consultation bar.
  */
 (function () {
   "use strict";
   var header = document.querySelector("[data-tsi-header]");
-  var toggle = document.querySelector("[data-tsi-menu-toggle]");
-  var label = document.querySelector("[data-tsi-menu-label]");
-  var mobileNav = document.getElementById("tsi-mobile-nav");
+  var overlay = document.querySelector("[data-tsi-overlay]");
+  var opener = document.querySelector("[data-tsi-menu-open]");
+  var closer = document.querySelector("[data-tsi-menu-close]");
   var cta = document.querySelector("[data-tsi-mobile-cta]");
 
-  function isOpen() {
-    return !!toggle && toggle.getAttribute("aria-expanded") === "true";
+  function focusables() {
+    return overlay
+      ? Array.prototype.slice.call(overlay.querySelectorAll("a[href], button:not([disabled])"))
+      : [];
   }
 
   function setOpen(open) {
-    if (!header || !toggle || !mobileNav) return;
-    header.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    mobileNav.hidden = !open;
-    if (label) label.textContent = open ? "Close menu" : "Open menu";
+    if (!overlay || !opener) return;
+    overlay.hidden = !open;
+    opener.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("tsi-menu-open", open);
+    if (open) {
+      (closer || focusables()[0]).focus();
+    } else {
+      opener.focus();
+    }
     update();
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      setOpen(!isOpen());
+  if (opener && overlay) {
+    opener.addEventListener("click", function () {
+      setOpen(true);
     });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && isOpen()) {
+    if (closer) {
+      closer.addEventListener("click", function () {
         setOpen(false);
-        toggle.focus();
+      });
+    }
+    overlay.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var items = focusables();
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
   }
 
-  function enquiryVisible() {
-    var forms = document.querySelectorAll("[data-tsi-enquiry]");
-    for (var i = 0; i < forms.length; i++) {
-      var box = forms[i].getBoundingClientRect();
+  function onScreen(selector) {
+    var nodes = document.querySelectorAll(selector);
+    for (var i = 0; i < nodes.length; i++) {
+      var box = nodes[i].getBoundingClientRect();
       if (box.top < window.innerHeight && box.bottom > 0) return true;
+    }
+    return false;
+  }
+
+  // Is the header currently over a dark chapter? Then it stays transparent with light type.
+  function overDark() {
+    var line = header ? header.getBoundingClientRect().bottom : 0;
+    var nodes = document.querySelectorAll("[data-tsi-dark], .tsi-is-dark");
+    for (var i = 0; i < nodes.length; i++) {
+      var box = nodes[i].getBoundingClientRect();
+      if (box.top <= line && box.bottom > line) return true;
     }
     return false;
   }
@@ -51,41 +84,31 @@
       window.innerWidth - document.documentElement.clientWidth + "px",
     );
   }
+
+  var queued = false;
+  function update() {
+    queued = false;
+    if (header) {
+      var dark = header.classList.contains("tsi-header--over-dark") && overDark();
+      header.classList.toggle("is-scrolled", window.scrollY > 40 && !dark);
+    }
+    if (cta) {
+      cta.hidden =
+        window.scrollY <= 420 ||
+        (overlay && !overlay.hidden) ||
+        onScreen("[data-tsi-enquiry], form.tsi-inquiry");
+    }
+  }
+  function schedule() {
+    if (!queued) {
+      queued = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
   measureScrollbar();
   window.addEventListener("resize", measureScrollbar, { passive: true });
-
-  function update() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
-    if (cta) cta.hidden = window.scrollY <= 420 || isOpen() || enquiryVisible();
-  }
-
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
   update();
-
-  // Sections and cards fade up as they enter the view. Content stays visible without
-  // JavaScript, and nothing moves when the visitor prefers reduced motion.
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && "IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    var targets = document.querySelectorAll(
-      ".tsi-band:not(.tsi-home-hero) > *, .tsi-card, .tsi-process > *, .tsi-faq > *, .tsi-legal > *",
-    );
-    targets.forEach(function (el) {
-      if (el.getBoundingClientRect().top > window.innerHeight) {
-        el.classList.add("tsi-reveal");
-        observer.observe(el);
-      }
-    });
-  }
 })();

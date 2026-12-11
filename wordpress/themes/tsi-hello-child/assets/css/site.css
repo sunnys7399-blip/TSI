@@ -1,34 +1,87 @@
 /*
- * TSI Studio design tokens and site chrome (header, footer, mobile consultation bar).
- * Values mirror src/styles.css in the React site. The plugin's components read the
- * --tsi-color-* and --tsi-font-* tokens, so changing a colour here changes it everywhere.
+ * Infinity Atelier design system (V8): tokens and site chrome (header, overlay menu, footer).
+ *
+ * Palette: Black, Plum, Wine, Mist, White. The HEX values are approximations sampled from the
+ * owner's low-resolution palette reference, so every colour is a variable: change it here and
+ * the theme, the plugin components and the 3D scenes follow.
+ *
+ * The older token names (--tsi-color-ivory, --tsi-color-copper, …) are kept as semantic aliases,
+ * so plugin components written for the first design inherit the new palette unchanged.
  */
 :root {
-  --tsi-color-ivory: #f5f1ea;
-  --tsi-color-cream: #fffcf8;
-  --tsi-color-charcoal: #3a2e2a;
-  --tsi-color-charcoal-deep: #261d1a;
-  --tsi-color-copper: #c07a5b;
-  --tsi-color-copper-deep: #96543a;
-  --tsi-color-copper-soft: #dda78c;
-  --tsi-color-taupe: #a89880;
-  --tsi-color-forest: #2e3a2f;
-  --tsi-color-beige: #d9c9b2;
-  --tsi-color-line: #e2d9cc;
-  --tsi-color-muted: #6b5d52;
-  --tsi-font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --tsi-font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --tsi-header-height: 5.5rem;
+  /* Palette (approximate, see docs/DECISIONS.md) */
+  --tsi-black: #101018;
+  --tsi-plum: #46172e;
+  --tsi-wine: #752a4f;
+  --tsi-mist: #e5e6ed;
+  --tsi-white: #fefefc;
+  --tsi-canvas: #f9f4f8;
+  --tsi-brass: #b88b6c;
+  --tsi-legacy-plum: #542a52;
+  --tsi-ink-muted: #726a76;
+  --tsi-outline: #d7cdd4;
+  --tsi-glass-dark: rgb(16 16 24 / 0.72);
+  --tsi-on-dark-muted: #c9c3cc;
+
+  /* Semantic aliases used by the plugin's components */
+  --tsi-color-ivory: var(--tsi-canvas);
+  --tsi-color-cream: var(--tsi-white);
+  --tsi-color-charcoal: var(--tsi-black);
+  --tsi-color-charcoal-deep: var(--tsi-black);
+  --tsi-color-copper: var(--tsi-wine);
+  --tsi-color-copper-deep: var(--tsi-wine);
+  --tsi-color-copper-soft: var(--tsi-brass);
+  --tsi-color-taupe: #9a8f9c;
+  --tsi-color-forest: var(--tsi-plum);
+  --tsi-color-beige: var(--tsi-mist);
+  --tsi-color-line: var(--tsi-outline);
+  --tsi-color-muted: var(--tsi-ink-muted);
+
+  /* Type */
+  --tsi-font-display: "Cormorant Garamond", "Didot", Georgia, serif;
+  --tsi-font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --tsi-text-hero: clamp(3.4rem, 8vw, 10.5rem);
+  --tsi-text-h2: clamp(2.6rem, 5vw, 6rem);
+  --tsi-text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+
+  /* Space and layout */
+  --tsi-space-1: 4px;
+  --tsi-space-2: 8px;
+  --tsi-space-3: 12px;
+  --tsi-space-4: 16px;
+  --tsi-space-6: 24px;
+  --tsi-space-8: 32px;
+  --tsi-space-12: 48px;
+  --tsi-space-16: 64px;
+  --tsi-space-24: 96px;
+  --tsi-space-32: 128px;
+  --tsi-chapter: clamp(4rem, 11vw, 11.5rem);
+  --tsi-content: 1540px;
+  --tsi-radius-pill: 999px;
+  --tsi-header-height: 5rem;
   /* Left/right edge shared by the header, page content and full-width bands. site.js sets
      --tsi-scrollbar, because 100vw includes the scrollbar on desktop browsers. */
-  --tsi-gutter: max(1.25rem, calc((100vw - var(--tsi-scrollbar, 0px)) / 2 - 40rem));
+  --tsi-gutter: max(
+    1.25rem,
+    5vw,
+    calc((100vw - var(--tsi-scrollbar, 0px)) / 2 - var(--tsi-content) / 2)
+  );
+
+  /* States */
+  --tsi-focus: var(--tsi-wine);
+  --tsi-focus-on-dark: var(--tsi-brass);
+  --tsi-invalid: #a3243b;
+  --tsi-success: #2f5d46;
+  --tsi-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 body {
-  overflow-x: clip; /* full-width home bands extend to the window edges */
-  background: var(--tsi-color-ivory);
-  color: var(--tsi-color-charcoal);
+  overflow-x: clip; /* full-width chapters extend to the window edges */
+  background: var(--tsi-canvas);
+  color: var(--tsi-black);
   font-family: var(--tsi-font-body);
+  font-size: var(--tsi-text-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 h1,
@@ -37,19 +90,36 @@ h3,
 h4 {
   font-family: var(--tsi-font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: inherit;
 }
 a {
-  color: var(--tsi-color-copper-deep);
+  color: var(--tsi-wine);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 :focus-visible {
-  outline: 2px solid var(--tsi-color-copper);
-  outline-offset: 2px;
+  outline: 2px solid var(--tsi-focus);
+  outline-offset: 3px;
 }
-/* Content clears the fixed header; the home page hero sits under the transparent header. */
+.tsi-on-dark :focus-visible,
+.tsi-header--over-dark :focus-visible,
+.tsi-overlay :focus-visible {
+  outline-color: var(--tsi-focus-on-dark);
+}
+::selection {
+  background: var(--tsi-wine);
+  color: var(--tsi-white);
+}
+
+/* Content clears the fixed header; the home page opens under the transparent header. */
 #content,
 .site-main {
   padding-top: var(--tsi-header-height);
+}
+.home #content,
+.home .site-main {
+  padding-top: 0;
 }
 /* Hello centres pages in an 800px column; align page content with the header instead. */
 body.page:not(.home) .site-main {
@@ -57,43 +127,50 @@ body.page:not(.home) .site-main {
   padding-inline: var(--tsi-gutter);
 }
 body.page:not(.home) .page-header .entry-title {
-  max-width: none;
+  max-width: 16ch;
   padding-inline: 0;
-  margin: clamp(2.5rem, 6vw, 4.5rem) 0 1.25rem;
-  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
-  line-height: 0.98;
-}
-.home #content,
-.home .site-main {
-  padding-top: 0;
+  margin: clamp(3rem, 7vw, 6rem) 0 1.5rem;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 .tsi-skip {
   position: absolute;
   left: -9999px;
   top: 0.5rem;
-  z-index: 100;
-  background: var(--tsi-color-ivory);
-  color: var(--tsi-color-charcoal);
-  padding: 0.5rem 1rem;
+  z-index: 200;
+  background: var(--tsi-white);
+  color: var(--tsi-black);
+  padding: 0.75rem 1rem;
 }
 .tsi-skip:focus {
   left: 0.5rem;
 }
 
-/* Header */
+/* Header: menu trigger left, wordmark centred, private enquiry right. */
 .tsi-header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 50;
-  background: color-mix(in srgb, var(--tsi-color-ivory) 95%, transparent);
-  color: var(--tsi-color-charcoal);
-  border-bottom: 1px solid var(--tsi-color-line);
-  backdrop-filter: blur(12px);
+  z-index: 60;
+  height: var(--tsi-header-height);
+  color: var(--tsi-black);
+  background: rgb(249 244 248 / 0.92);
+  border-bottom: 1px solid transparent;
   transition:
-    background 0.3s,
-    color 0.3s,
-    border-color 0.3s;
+    background-color 0.4s var(--tsi-ease),
+    color 0.4s var(--tsi-ease),
+    border-color 0.4s var(--tsi-ease);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .tsi-header {
+    background: rgb(249 244 248 / 0.78);
+    backdrop-filter: blur(14px);
+  }
+}
+.tsi-header.is-scrolled {
+  border-bottom-color: var(--tsi-outline);
 }
 .admin-bar .tsi-header {
   top: 32px;
@@ -103,306 +180,387 @@ body.page:not(.home) .page-header .entry-title {
     top: 46px;
   }
 }
-.tsi-header--home:not(.is-scrolled):not(.is-open) {
+/* Over the dark opening chapters the header is transparent with light type. */
+.tsi-header--over-dark:not(.is-scrolled) {
   background: transparent;
-  color: var(--tsi-color-ivory);
-  border-color: transparent;
   backdrop-filter: none;
+  color: var(--tsi-white);
 }
 .tsi-header__inner {
-  width: min(100% - 2.5rem, 80rem);
-  margin-inline: auto;
-  height: var(--tsi-header-height);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--tsi-gutter);
+}
+.tsi-menu-trigger {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 0.8125rem/1 var(--tsi-font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.tsi-menu-trigger__lines {
+  position: relative;
+  width: 2rem;
+  height: 9px;
+  border-block: 1px solid currentColor;
+  transition: width 0.35s var(--tsi-ease);
+}
+.tsi-menu-trigger:hover .tsi-menu-trigger__lines {
+  width: 2.5rem;
+}
+.tsi-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1;
+}
+.tsi-wordmark__name {
+  font: 400 clamp(1.05rem, 1.6vw, 1.35rem) / 1 var(--tsi-font-display);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+.tsi-wordmark__by {
+  margin-top: 0.35rem;
+  font: 500 0.625rem/1 var(--tsi-font-body);
+  letter-spacing: 0.24em;
+  opacity: 0.75;
+}
+.tsi-wordmark img {
+  max-height: 2.75rem;
+  width: auto;
+}
+.tsi-header__cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: var(--tsi-radius-pill);
+  color: inherit;
+  font: 500 0.8125rem/1 var(--tsi-font-body);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background-color 0.3s var(--tsi-ease),
+    color 0.3s var(--tsi-ease);
+}
+.tsi-header__cta:hover {
+  background: var(--tsi-black);
+  border-color: var(--tsi-black);
+  color: var(--tsi-white);
+}
+.tsi-header--over-dark:not(.is-scrolled) .tsi-header__cta:hover {
+  background: var(--tsi-white);
+  border-color: var(--tsi-white);
+  color: var(--tsi-black);
+}
+@media (max-width: 639px) {
+  .tsi-menu-trigger__label,
+  .tsi-header__cta-long {
+    display: none;
+  }
+  .tsi-header__cta {
+    padding: 0 0.9rem;
+  }
+  /* Side columns size to their content so the wordmark never runs into the button. */
+  .tsi-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+  .tsi-wordmark {
+    justify-self: center;
+  }
+  .tsi-wordmark__name {
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+  }
+}
+
+/* Full-screen menu */
+.tsi-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow-y: auto;
+  background: var(--tsi-black);
+  color: var(--tsi-white);
+}
+.tsi-overlay[hidden] {
+  display: none;
+}
+.tsi-overlay__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  height: var(--tsi-header-height);
+  padding-inline: var(--tsi-gutter);
 }
-.tsi-wordmark {
-  display: inline-block;
-  line-height: 1;
+.admin-bar .tsi-overlay__bar {
+  margin-top: 32px;
+}
+.tsi-overlay__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
-  text-decoration: none;
+  font: 500 0.8125rem/1 var(--tsi-font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
 }
-.tsi-wordmark__name {
-  display: block;
-  font: 500 clamp(1.25rem, 2.4vw, 1.5rem) var(--tsi-font-display);
+.tsi-overlay__close span[aria-hidden] {
+  position: relative;
+  width: 1.4rem;
+  height: 1.4rem;
 }
-.tsi-wordmark__by {
-  display: block;
-  margin-top: 0.5rem;
-  font: 400 0.5625rem var(--tsi-font-body);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  opacity: 0.75;
+.tsi-overlay__close span[aria-hidden]::before,
+.tsi-overlay__close span[aria-hidden]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid currentColor;
+  transform: rotate(45deg);
 }
-.tsi-wordmark--large .tsi-wordmark__name {
-  font-size: clamp(1.875rem, 5vw, 3rem);
+.tsi-overlay__close span[aria-hidden]::after {
+  transform: rotate(-45deg);
 }
-.tsi-wordmark--large .tsi-wordmark__by {
-  font-size: 0.75rem;
+.tsi-overlay__grid {
+  display: grid;
+  gap: 3rem;
+  padding: clamp(2rem, 6vw, 5rem) var(--tsi-gutter) 4rem;
 }
-.tsi-nav {
-  display: none;
+@media (min-width: 960px) {
+  .tsi-overlay__grid {
+    grid-template-columns: 1.3fr 1fr 0.8fr;
+    align-items: start;
+  }
 }
-.tsi-nav ul,
-.tsi-mobile-nav ul,
-.tsi-footer__nav ul {
+.tsi-overlay__main ul,
+.tsi-overlay__groups ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.tsi-nav ul {
-  display: flex;
-  gap: 1.5rem;
-}
-.tsi-nav a {
-  position: relative;
-  padding: 0.5rem 0;
-  color: inherit;
+.tsi-overlay__main a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  color: var(--tsi-white);
+  font: 300 clamp(2.2rem, 5vw, 4.25rem) / 1.08 var(--tsi-font-display);
+  letter-spacing: -0.02em;
   text-decoration: none;
-  font: 400 0.75rem var(--tsi-font-body);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  transition: color 0.3s var(--tsi-ease);
 }
-.tsi-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 1px;
-  width: 0;
-  background: var(--tsi-color-copper);
-  transition: width 0.3s;
+.tsi-overlay__main a:hover,
+.tsi-overlay__main .current-menu-item > a {
+  color: var(--tsi-brass);
 }
-.tsi-nav a:hover::after,
-.tsi-nav .current-menu-item > a::after {
-  width: 100%;
+.tsi-overlay__heading {
+  margin: 0 0 1.25rem;
+  color: var(--tsi-on-dark-muted);
+  font: 500 0.75rem/1.4 var(--tsi-font-body);
+  letter-spacing: 0.08em;
 }
-.tsi-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.tsi-overlay__groups li + li {
+  border-top: 1px solid rgb(254 254 252 / 0.14);
 }
-.tsi-header__cta {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border: 1px solid currentColor;
-  color: inherit;
-  text-decoration: none;
-  font: 500 0.75rem var(--tsi-font-body);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition:
-    background 0.25s,
-    color 0.25s;
-}
-.tsi-header__cta:hover {
-  background: var(--tsi-color-charcoal);
-  color: var(--tsi-color-ivory);
-}
-.tsi-menu-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-.tsi-menu-toggle__bars,
-.tsi-menu-toggle__bars::before,
-.tsi-menu-toggle__bars::after {
-  display: block;
-  width: 1.375rem;
-  height: 1.5px;
-  background: currentColor;
-  transition: transform 0.25s;
-}
-.tsi-menu-toggle__bars {
-  position: relative;
-}
-.tsi-menu-toggle__bars::before,
-.tsi-menu-toggle__bars::after {
-  content: "";
-  position: absolute;
-  left: 0;
-}
-.tsi-menu-toggle__bars::before {
-  top: -6px;
-}
-.tsi-menu-toggle__bars::after {
-  top: 6px;
-}
-.is-open .tsi-menu-toggle__bars {
-  background: transparent;
-}
-.is-open .tsi-menu-toggle__bars::before {
-  transform: translateY(6px) rotate(45deg);
-}
-.is-open .tsi-menu-toggle__bars::after {
-  transform: translateY(-6px) rotate(-45deg);
-}
-.tsi-mobile-nav {
-  width: min(100% - 2.5rem, 80rem);
-  margin-inline: auto;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--tsi-color-line);
-  max-height: calc(100dvh - var(--tsi-header-height));
-  overflow: auto;
-}
-.tsi-mobile-nav a {
+.tsi-overlay__groups a {
   display: flex;
   justify-content: space-between;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--tsi-color-line);
-  color: var(--tsi-color-charcoal);
+  gap: 1rem;
+  padding-block: 1rem;
+  color: var(--tsi-white);
   text-decoration: none;
-  font: 400 1.875rem var(--tsi-font-display);
+  font: 400 1.35rem/1.2 var(--tsi-font-display);
 }
-.tsi-mobile-nav a::after {
-  content: "↗";
-  font: 400 1rem var(--tsi-font-body);
-  color: var(--tsi-color-copper-deep);
+.tsi-overlay__groups a small {
+  color: var(--tsi-on-dark-muted);
+  font: 500 0.75rem/1.6 var(--tsi-font-body);
 }
-@media (min-width: 640px) {
-  .tsi-header__cta {
-    display: inline-flex;
-  }
+.tsi-overlay__groups a:hover {
+  color: var(--tsi-brass);
 }
-@media (min-width: 1024px) {
-  :root {
-    --tsi-header-height: 6.5rem;
-  }
+.tsi-overlay__contact {
+  color: var(--tsi-on-dark-muted);
+  font-size: 0.9375rem;
 }
-@media (min-width: 1280px) {
-  .tsi-nav {
-    display: block;
-  }
-  .tsi-menu-toggle,
-  .tsi-mobile-nav {
-    display: none !important;
-  }
+.tsi-overlay__contact address {
+  font-style: normal;
+  margin-bottom: 1rem;
+}
+.tsi-overlay__contact a {
+  color: var(--tsi-white);
+}
+body.tsi-menu-open {
+  overflow: hidden;
 }
 
-/* Footer */
+/* Footer: minimal, verified facts only. */
 .tsi-footer {
-  background: var(--tsi-color-charcoal-deep);
-  color: var(--tsi-color-ivory);
-  padding: 4rem 0 1.5rem;
+  background: var(--tsi-black);
+  color: var(--tsi-on-dark-muted);
+  font-size: 0.9375rem;
 }
 .tsi-footer__inner {
-  width: min(100% - 2.5rem, 80rem);
-  margin-inline: auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--tsi-gutter) 2rem;
+}
+.tsi-footer__statement {
+  max-width: 18ch;
+  margin: 0 0 clamp(3rem, 7vw, 5rem);
+  color: var(--tsi-white);
+  font: 300 clamp(2.2rem, 4.5vw, 4.5rem) / 1.02 var(--tsi-font-display);
+  letter-spacing: -0.03em;
 }
 .tsi-footer__grid {
   display: grid;
-  gap: 3rem;
-  padding-bottom: 3.5rem;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgb(254 254 252 / 0.14);
 }
 @media (min-width: 768px) {
   .tsi-footer__grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr 1fr;
   }
 }
-.tsi-footer__tagline {
-  margin-top: 1.75rem;
-  max-width: 20rem;
-  font-size: 0.875rem;
-  color: color-mix(in srgb, var(--tsi-color-ivory) 65%, transparent);
+.tsi-footer .tsi-wordmark {
+  align-items: flex-start;
+  color: var(--tsi-white);
 }
-.tsi-footer__nav ul {
+.tsi-footer__heading {
+  margin: 0 0 1rem;
+  color: var(--tsi-white);
+  font: 500 0.75rem/1.4 var(--tsi-font-body);
+  letter-spacing: 0.08em;
+}
+.tsi-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem;
 }
 .tsi-footer a {
-  color: color-mix(in srgb, var(--tsi-color-ivory) 75%, transparent);
+  color: var(--tsi-on-dark-muted);
   text-decoration: none;
-  font-size: 0.875rem;
-}
-.tsi-footer .tsi-wordmark {
-  color: var(--tsi-color-ivory);
 }
 .tsi-footer a:hover {
-  color: var(--tsi-color-copper-soft);
+  color: var(--tsi-white);
+  text-decoration: underline;
 }
-.tsi-footer__visit {
-  font-size: 0.875rem;
-  color: color-mix(in srgb, var(--tsi-color-ivory) 65%, transparent);
-}
-.tsi-footer__visit address {
+.tsi-footer address {
   font-style: normal;
-  line-height: 1.7;
-}
-.tsi-footer__eyebrow {
-  margin: 0 0 1.25rem;
-  color: var(--tsi-color-copper-soft);
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 .tsi-footer__note {
-  font-size: 0.75rem;
-  color: color-mix(in srgb, var(--tsi-color-ivory) 55%, transparent);
-  border-top: 1px solid color-mix(in srgb, var(--tsi-color-ivory) 16%, transparent);
-  padding-top: 1.5rem;
-  margin: 0;
+  margin: 2rem 0 0;
+  max-width: 60ch;
+  font-size: 0.8125rem;
 }
 .tsi-footer__legal {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1rem;
-  font-size: 0.75rem;
-  color: color-mix(in srgb, var(--tsi-color-ivory) 55%, transparent);
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
 }
 .tsi-footer__legal p {
   margin: 0;
+  margin-right: auto;
 }
 
-/* Mobile consultation bar (phones only; hidden while the menu or the enquiry form is visible). */
+/* Mobile consultation bar: hidden while the menu or an enquiry form is on screen. */
 .tsi-mobile-cta {
   position: fixed;
   inset: auto 0 0;
-  z-index: 40;
-  display: flex;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 0.5rem;
-  padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--tsi-color-ivory) 95%, transparent);
-  border-top: 1px solid var(--tsi-color-line);
-  backdrop-filter: blur(12px);
+  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: rgb(16 16 24 / 0.94);
+  backdrop-filter: blur(10px);
 }
 .tsi-mobile-cta[hidden] {
   display: none;
 }
 .tsi-mobile-cta a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: 44px;
   padding: 0 1rem;
-  font: 500 0.75rem var(--tsi-font-body);
+  border-radius: var(--tsi-radius-pill);
+  font: 500 0.8125rem/1 var(--tsi-font-body);
   text-decoration: none;
 }
 .tsi-mobile-cta__primary {
-  flex: 1;
-  background: var(--tsi-color-copper);
-  color: #261d1a;
+  background: var(--tsi-white);
+  color: var(--tsi-black);
 }
 .tsi-mobile-cta__secondary {
-  border: 1px solid var(--tsi-color-charcoal);
-  color: var(--tsi-color-charcoal);
+  border: 1px solid rgb(254 254 252 / 0.4);
+  color: var(--tsi-white);
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .tsi-mobile-cta {
     display: none !important;
   }
+}
+
+/* 404 */
+.tsi-404 {
+  min-height: 70vh;
+  padding: clamp(8rem, 16vw, 12rem) var(--tsi-gutter) 6rem;
+}
+.tsi-404__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--tsi-wine);
+  font: 500 0.8125rem/1 var(--tsi-font-body);
+}
+.tsi-404__title {
+  max-width: 14ch;
+  margin: 0 0 1.5rem;
+  font-size: var(--tsi-text-h2);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.tsi-404__text {
+  max-width: 48ch;
+  color: var(--tsi-ink-muted);
+}
+.tsi-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Screen-reader text (Hello provides it too; kept for when Hello's CSS is switched off). */
+.screen-reader-text:not(:focus) {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -411,57 +569,6 @@ body.page:not(.home) .page-header .entry-title {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-/* Branded 404 (template-parts/404.php). */
-.tsi-404 {
-  min-height: 70svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: calc(var(--tsi-header-height) + 4rem) max(1.25rem, calc(50vw - 40rem)) 6rem;
-}
-.tsi-404__eyebrow {
-  font: 500 0.75rem var(--tsi-font-body);
-  letter-spacing: 0.2em;
-  color: var(--tsi-color-copper-deep);
-}
-.tsi-404__title {
-  font-size: clamp(2.75rem, 8vw, 6rem);
-  line-height: 0.95;
-  max-width: 14ch;
-  margin: 1rem 0 1.5rem;
-}
-.tsi-404__text {
-  max-width: 32rem;
-  color: var(--tsi-color-muted);
-}
-.tsi-404__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  font: 500 0.8rem var(--tsi-font-body);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* Visible keyboard focus everywhere. */
-:focus-visible {
-  outline: 2px solid var(--tsi-color-copper);
-  outline-offset: 3px;
-}
-
-/* Scroll reveal (site.js adds .tsi-reveal only when motion is allowed). */
-.tsi-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.tsi-reveal.is-visible {
-  opacity: 1;
-  transform: none;
 }

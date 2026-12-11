@@ -1,4 +1,18 @@
-/* Self-hosted web fonts (SIL Open Font License; see assets/fonts/OFL-*.txt). Latin subset only. */
+/* Self-hosted fonts (SIL Open Font License 1.1; licences in ../fonts). No request leaves the site. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2");
+}
 @font-face {
   font-family: "Cormorant Garamond";
   font-style: normal;
@@ -28,23 +42,23 @@
   src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Inter";
+  font-family: "Montserrat";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/montserrat-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Inter";
+  font-family: "Montserrat";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+  src: url("../fonts/montserrat-latin-500-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Inter";
+  font-family: "Montserrat";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2");
 }

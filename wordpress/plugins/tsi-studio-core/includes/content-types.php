@@ -113,6 +113,20 @@ function tsi_core_register_content_types(): void {
 			register_post_meta( $type, $key, $string_meta );
 		}
 	}
+	foreach ( array( '_tsi_scene_family', '_tsi_scene_title', '_tsi_scene_interaction', '_tsi_scene_label', '_tsi_scene_poster' ) as $key ) {
+		register_post_meta( 'tsi_service', $key, $string_meta );
+	}
+	register_post_meta(
+		'tsi_service',
+		'_tsi_index_state',
+		array_merge(
+			$string_meta,
+			array(
+				'default'           => 'noindex',
+				'sanitize_callback' => static fn( $value ) => 'index' === $value ? 'index' : 'noindex',
+			)
+		)
+	);
 	register_post_meta(
 		'tsi_project',
 		'_tsi_conceptual',
@@ -126,6 +140,29 @@ function tsi_core_register_content_types(): void {
 	);
 }
 add_action( 'init', 'tsi_core_register_content_types' );
+
+/*
+ * Service hubs live at /services/{group}/ (V8 URL plan). The CPT rule services/{slug}/ would
+ * catch them, so each hub gets a top rule. shortcut: the four V8 group slugs are fixed here;
+ * a new group still works at /services/group/{slug}/ until it is added to this list.
+ */
+const TSI_CORE_SERVICE_HUBS = array( 'residential', 'corporate-commercial', 'hospitality-specialised', 'specialist' );
+
+add_action(
+	'init',
+	static function () {
+		add_rewrite_rule( '^services/(' . implode( '|', TSI_CORE_SERVICE_HUBS ) . ')/?$', 'index.php?tsi_service_group=$matches[1]', 'top' );
+	}
+);
+
+add_filter(
+	'term_link',
+	static function ( string $link, WP_Term $term, string $taxonomy ): string {
+		return 'tsi_service_group' === $taxonomy && in_array( $term->slug, TSI_CORE_SERVICE_HUBS, true ) ? home_url( '/services/' . $term->slug . '/' ) : $link;
+	},
+	10,
+	3
+);
 
 /** Lets Elementor edit the three content types without a manual setting change. */
 add_filter(

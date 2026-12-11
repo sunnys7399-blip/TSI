@@ -1,0 +1,465 @@
+/*
+ * Infinity Atelier: the 3D scene host and the home chapters.
+ * Chapters I–III scroll over one sticky full-window scene; the text always lives in the page,
+ * so it reads the same with the 3D view, the poster image or no images at all.
+ */
+
+/* Scene host ------------------------------------------------------------------------------ */
+.tsi-scene {
+  position: relative;
+  overflow: hidden;
+  background: #0d0a0f;
+  color: var(--tsi-white);
+  aspect-ratio: 16 / 10;
+}
+.tsi-scene__poster,
+.tsi-scene__canvas,
+.tsi-scene__canvas canvas,
+.tsi-scene__marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tsi-scene__poster {
+  object-fit: cover;
+  transition: opacity 0.8s var(--tsi-ease);
+}
+.tsi-scene__canvas canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s var(--tsi-ease);
+}
+.tsi-scene[data-state="ready"] .tsi-scene__canvas canvas {
+  opacity: 1;
+}
+.tsi-scene[data-state="ready"] .tsi-scene__poster {
+  opacity: 0;
+}
+.tsi-scene__marks {
+  pointer-events: none;
+  z-index: 2;
+}
+.tsi-scene__bar {
+  position: absolute;
+  right: var(--tsi-gutter);
+  bottom: 1.25rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  max-width: min(22rem, 80vw);
+  text-align: right;
+}
+.tsi-scene__toggle {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(254 254 252 / 0.45);
+  border-radius: var(--tsi-radius-pill);
+  background: var(--tsi-glass-dark);
+  color: var(--tsi-white);
+  font: 500 0.72rem/1 var(--tsi-font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tsi-scene__toggle:hover {
+  border-color: var(--tsi-brass);
+}
+.tsi-scene__status:empty {
+  display: none;
+}
+.tsi-scene__status {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  background: var(--tsi-glass-dark);
+  font-size: 0.8rem;
+  color: var(--tsi-on-dark-muted);
+}
+
+/* Hotspot rings, placed by the scene over the object they describe. */
+.tsi-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  border: 1px solid var(--tsi-white);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tsi-brass) 0 3px, rgb(16 16 24 / 0.25) 4px);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+.tsi-ring.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Gallery: one sticky scene behind chapters I–III -------------------------------------------- */
+.tsi-gallery {
+  position: relative;
+  margin-inline: calc(50% - 50vw + var(--tsi-scrollbar, 0px) / 2);
+  background: #0d0a0f;
+  color: var(--tsi-white);
+}
+.tsi-gallery > .tsi-scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  aspect-ratio: auto;
+  z-index: 0;
+}
+/* The first chapter slides up under the scene, so the scene stops sticking where the gallery ends. */
+.tsi-gallery > .tsi-scene + .tsi-chapter {
+  margin-top: -100svh;
+}
+.tsi-gallery > .tsi-scene::after {
+  /* Shade the reading side so text stays legible over any frame. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(13 10 15 / 0.86) 0%, rgb(13 10 15 / 0.6) 38%, rgb(13 10 15 / 0.1) 62%, transparent 75%);
+}
+.tsi-chapter {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--tsi-header-height) + 3rem) var(--tsi-gutter) 6rem;
+  pointer-events: none; /* the scene behind stays clickable; text and controls opt back in */
+}
+.tsi-chapter > * {
+  max-width: 36rem;
+  pointer-events: auto;
+}
+.tsi-chapter--gallery,
+.tsi-chapter--atelier {
+  min-height: 140svh;
+}
+.tsi-gallery .tsi-eyebrow {
+  color: var(--tsi-brass);
+}
+.tsi-chapter__numeral {
+  margin: 0 0 1rem;
+  font: italic 300 1.1rem/1 var(--tsi-font-display);
+  letter-spacing: 0.06em;
+  color: var(--tsi-brass);
+}
+.tsi-gallery h1.tsi-hero__title {
+  max-width: 12ch;
+  margin: 0.4rem 0 1.5rem;
+  font: 300 clamp(3.6rem, 8vw, 10.5rem) / 0.9 var(--tsi-font-display);
+  letter-spacing: -0.035em;
+  color: var(--tsi-white);
+}
+.tsi-chapter--arrival > * {
+  max-width: 44rem;
+}
+.tsi-hero__sub {
+  margin: 0 0 1rem;
+  font: 400 clamp(1.25rem, 1.6vw, 1.6rem) / 1.35 var(--tsi-font-display) !important;
+  color: var(--tsi-white) !important;
+}
+.tsi-chapter__title {
+  max-width: 14ch;
+  margin: 0 0 1.25rem;
+  font: 300 clamp(2.7rem, 5vw, 6rem) / 0.95 var(--tsi-font-display);
+  letter-spacing: -0.02em;
+  color: var(--tsi-white);
+}
+.tsi-gallery p {
+  color: var(--tsi-on-dark-muted);
+  font-size: var(--tsi-text-body);
+  line-height: 1.65;
+}
+.tsi-gallery .wp-block-buttons {
+  margin-top: 1.75rem;
+  gap: 0.75rem;
+}
+
+/* Hotspot notes */
+.tsi-hotspot {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 1px solid var(--tsi-brass);
+  background: var(--tsi-glass-dark);
+  backdrop-filter: blur(6px);
+}
+.tsi-hotspot__title {
+  margin: 0 0 0.4rem;
+  font: 500 0.75rem/1.2 var(--tsi-font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tsi-brass);
+}
+.tsi-hotspot p {
+  margin: 0;
+}
+.tsi-hotspot__show {
+  margin-top: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tsi-white);
+  font: 500 0.72rem/1 var(--tsi-font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+.tsi-hotspot__show[aria-pressed="true"] {
+  color: var(--tsi-brass);
+}
+
+/* Atelier controls: room tones and material suites */
+.tsi-atelier-controls {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--tsi-glass-dark);
+  backdrop-filter: blur(6px);
+  transition: background 0.6s;
+}
+.tsi-atelier-controls__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.tsi-gallery .tsi-atelier-controls__label {
+  flex-basis: 100%;
+  margin: 0 0 0.25rem;
+  font: 500 0.7rem/1 var(--tsi-font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tsi-tone,
+.tsi-suite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(254 254 252 / 0.3);
+  border-radius: var(--tsi-radius-pill);
+  background: transparent;
+  color: var(--tsi-white);
+  font: 500 0.8rem/1 var(--tsi-font-body);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+.tsi-tone:hover,
+.tsi-suite:hover {
+  border-color: var(--tsi-brass);
+}
+.tsi-tone[aria-pressed="true"],
+.tsi-suite[aria-pressed="true"] {
+  border-color: var(--tsi-brass);
+  background: rgb(184 139 108 / 0.2);
+}
+.tsi-tone__swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1px solid rgb(254 254 252 / 0.5);
+  background: var(--tsi-tone-swatch);
+}
+.tsi-tone--black { --tsi-tone-swatch: var(--tsi-black); }
+.tsi-tone--plum { --tsi-tone-swatch: var(--tsi-plum); }
+.tsi-tone--wine { --tsi-tone-swatch: var(--tsi-wine); }
+.tsi-tone--mist { --tsi-tone-swatch: var(--tsi-mist); }
+.tsi-tone--white { --tsi-tone-swatch: var(--tsi-white); }
+.tsi-gallery .tsi-suite-note {
+  margin: 0;
+  font-style: italic;
+}
+/* The chosen tone also tints the Atelier's reading panel. */
+.tsi-gallery[data-tone="plum"] .tsi-atelier-controls { background: rgb(70 23 46 / 0.78); }
+.tsi-gallery[data-tone="wine"] .tsi-atelier-controls { background: rgb(117 42 79 / 0.78); }
+.tsi-gallery[data-tone="mist"] .tsi-atelier-controls { background: rgb(58 56 68 / 0.78); }
+.tsi-gallery[data-tone="white"] .tsi-atelier-controls { background: rgb(84 78 82 / 0.78); }
+
+/* Buttons used by the chapters */
+.tsi-btn--brass .wp-block-button__link {
+  background: var(--tsi-brass);
+  color: var(--tsi-black);
+}
+.tsi-btn--brass .wp-block-button__link:hover {
+  background: var(--tsi-white);
+}
+.tsi-btn--ghost .wp-block-button__link {
+  background: transparent;
+  border-color: rgb(254 254 252 / 0.6);
+  color: var(--tsi-white);
+}
+.tsi-btn--ghost .wp-block-button__link:hover {
+  background: var(--tsi-white);
+  color: var(--tsi-black);
+}
+
+/* Expertise index ------------------------------------------------------------------------- */
+.tsi-expertise > * {
+  max-width: var(--tsi-content);
+}
+.tsi-expertise > .tsi-section__title,
+.tsi-expertise > .tsi-lede {
+  max-width: 48rem;
+}
+.tsi-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--tsi-outline);
+}
+.tsi-index__title {
+  margin: 0 0 1rem;
+  font: 400 1.6rem/1.1 var(--tsi-font-display);
+}
+.tsi-index__title a {
+  color: var(--tsi-black);
+  text-decoration: none;
+}
+.tsi-index__count {
+  font: 500 0.75rem var(--tsi-font-body);
+  color: var(--tsi-ink-muted);
+  vertical-align: super;
+}
+.tsi-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tsi-index li a {
+  display: block;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--tsi-outline) 60%, transparent);
+  color: var(--tsi-black);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.tsi-index li a:hover {
+  color: var(--tsi-wine);
+}
+
+/* Curated commissions, process, private commission ---------------------------------------- */
+.tsi-commissions .tsi-chapter__numeral {
+  color: var(--tsi-wine);
+}
+.tsi-trust-label {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--tsi-outline);
+  font: 500 0.72rem/1.2 var(--tsi-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tsi-ink-muted);
+}
+.tsi-steps {
+  counter-reset: tsi-step;
+}
+.tsi-steps.wp-block-columns {
+  margin-top: 2.5rem;
+  gap: 1.5rem;
+}
+.tsi-steps .wp-block-column {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--tsi-black);
+  counter-increment: tsi-step;
+}
+.tsi-step__title {
+  margin: 0 0 0.5rem;
+  font: 400 1.7rem/1.1 var(--tsi-font-display);
+}
+.tsi-step__title::before {
+  content: counter(tsi-step, decimal-leading-zero) " ";
+  font: 500 0.75rem var(--tsi-font-body);
+  color: var(--tsi-wine);
+  vertical-align: super;
+}
+.tsi-commission {
+  background: var(--tsi-plum);
+  color: var(--tsi-white);
+}
+.tsi-commission .tsi-chapter__numeral {
+  color: var(--tsi-brass);
+}
+.tsi-commission .tsi-section__title {
+  color: var(--tsi-white);
+}
+.tsi-commission p {
+  color: var(--tsi-on-dark-muted);
+}
+.tsi-commission__note {
+  margin-top: 1.25rem;
+  font-style: italic;
+}
+
+/* Smaller screens -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .tsi-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tsi-steps.wp-block-columns {
+    flex-wrap: wrap !important;
+  }
+  .tsi-steps .wp-block-column {
+    flex-basis: calc(50% - 1rem) !important;
+  }
+}
+@media (max-width: 767px) {
+  .tsi-gallery > .tsi-scene::after {
+    background: linear-gradient(180deg, rgb(13 10 15 / 0.15) 0%, rgb(13 10 15 / 0.7) 55%, rgb(13 10 15 / 0.88) 100%);
+  }
+  .tsi-chapter {
+    justify-content: flex-end;
+  }
+  .tsi-chapter--gallery,
+  .tsi-chapter--atelier {
+    min-height: 120svh;
+  }
+  .tsi-index {
+    grid-template-columns: 1fr;
+  }
+  .tsi-steps .wp-block-column {
+    flex-basis: 100% !important;
+  }
+  .tsi-scene__bar {
+    bottom: auto;
+    top: calc(var(--tsi-header-height) + 0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tsi-scene__poster,
+  .tsi-scene__canvas canvas,
+  .tsi-ring,
+  .tsi-atelier-controls {
+    transition: none;
+  }
+}
+
+/* Service page 3D module ------------------------------------------------------------------- */
+.tsi-service-scene {
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+.tsi-service-scene .tsi-scene {
+  margin-top: 1.25rem;
+  border-radius: var(--tsi-radius, 0.25rem);
+}
+.tsi-service-scene__how {
+  max-width: 60ch;
+}
+.tsi-scene[data-state="poster"] .tsi-scene__bar {
+  display: none;
+}

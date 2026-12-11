@@ -45,9 +45,35 @@ add_filter(
 			$robots['noindex']  = true;
 			$robots['nofollow'] = true;
 			unset( $robots['max-image-preview'] );
+		} elseif ( is_singular( 'tsi_service' ) && ! tsi_core_service_indexable( (int) get_queried_object_id() ) ) {
+			$robots['noindex'] = true;
+			unset( $robots['max-image-preview'] );
 		}
 		return $robots;
 	}
+);
+
+/** A service page is indexable only once the owner sets its index state to "index". */
+function tsi_core_service_indexable( int $id ): bool {
+	return 'index' === get_post_meta( $id, '_tsi_index_state', true );
+}
+
+/** Keeps unreviewed service pages out of the core XML sitemap. */
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	static function ( array $args, string $post_type ): array {
+		if ( 'tsi_service' === $post_type ) {
+			$args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- sitemap only, 42 posts.
+				array(
+					'key'   => '_tsi_index_state',
+					'value' => 'index',
+				),
+			);
+		}
+		return $args;
+	},
+	10,
+	2
 );
 
 add_filter(

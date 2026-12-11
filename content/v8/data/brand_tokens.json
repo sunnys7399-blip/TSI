@@ -1,0 +1,18 @@
+{
+  "status": "derived_from_user_screenshot_approximate",
+  "source": "reference/user-palette.webp",
+  "confirm_before_publication": true,
+  "tokens": {
+    "black": "#101018",
+    "plum": "#46172E",
+    "wine": "#752A4F",
+    "mist": "#E5E6ED",
+    "white": "#FEFEFC",
+    "canvas": "#F9F4F8",
+    "ink-muted": "#726A76",
+    "accent-copper": "#B88B6C",
+    "legacy-plum": "#542A52",
+    "outline": "#D7CDD4",
+    "glass-dark": "rgba(15,11,20,.72)"
+  }
+}

@@ -7,4 +7,5 @@ package-lock.json
 bun.lock
 routeTree.gen.ts
 wordpress/plugins/tsi-studio-core/assets/blueprint
+wordpress/plugins/tsi-studio-core/assets/scene
 wordpress/plugins/tsi-studio-core/data/content.json
