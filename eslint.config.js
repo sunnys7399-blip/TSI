@@ -13,6 +13,7 @@ export default tseslint.config(
       ".vinxi",
       ".oj-cache",
       "wordpress/plugins/tsi-studio-core/assets/blueprint",
+      "wordpress/plugins/tsi-studio-core/assets/scene",
     ],
   },
   {
