@@ -1,0 +1,1500 @@
+[
+  {
+    "index": 1,
+    "name": "Residential Interior Design",
+    "slug": "residential-interior-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/residential-interior-design/",
+    "tagline": "Spaces designed around the way you live.",
+    "summary": "We create thoughtful homes for contemporary lifestyles, balancing comfort, storage, circulation, natural light and individual design preferences.",
+    "approach": "A home works well when it follows the routines of the people living in it. Where the family gathers, where things are stored, how light moves through the day: these decisions shape a home long before finishes are chosen. We design apartments, villas and bungalows room by room and as a whole, so that living areas, bedrooms, kitchens and storage feel connected rather than assembled.",
+    "scope": [
+      "Apartment, villa and bungalow interiors",
+      "Living room and bedroom design",
+      "Modular kitchen design",
+      "Wardrobe and storage design",
+      "Bathroom interior planning",
+      "Home renovation"
+    ],
+    "focus": [
+      {
+        "title": "Daily routines",
+        "text": "Layouts are planned around how each room is used from morning to night."
+      },
+      {
+        "title": "Storage that disappears",
+        "text": "Wardrobes, kitchens and utility storage are sized to what you own and built into the architecture."
+      },
+      {
+        "title": "Light and comfort",
+        "text": "Natural light, ventilation and layered lighting are considered together."
+      },
+      {
+        "title": "Materials for living",
+        "text": "Finishes are chosen for how they age and how easily they are maintained."
+      }
+    ],
+    "scene_family": "living_salon",
+    "scene_title": "Open-plan family zone",
+    "scene_interaction": "Change the lighting between morning and evening; inspect circulation around the sofa.",
+    "seo_title": "Residential Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Residential Interior Design: Spaces designed around the way you live. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 2,
+    "name": "Apartment Interior Design",
+    "slug": "apartment-interior-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/apartment-interior-design/",
+    "tagline": "A considered home within a shared building.",
+    "summary": "Apartment interiors that balance connected living areas, practical storage and privacy within the constraints of an existing floor plate.",
+    "approach": "We begin with the apartment's dimensions, daylight and fixed service points. Furniture layouts and built-in storage are developed alongside the everyday routines of the household, with building access and society requirements discussed before execution.",
+    "scope": [
+      "Room-by-room apartment layouts",
+      "Integrated storage and utility planning",
+      "Kitchen and living area connections",
+      "Finish and lighting coordination"
+    ],
+    "focus": [
+      {
+        "title": "Fixed constraints",
+        "text": "Columns, shafts and existing plumbing inform the layout rather than being treated as afterthoughts."
+      },
+      {
+        "title": "Shared spaces",
+        "text": "Dining, seating and circulation are balanced without letting one activity crowd another."
+      }
+    ],
+    "scene_family": "compact_apartment",
+    "scene_title": "Compact kitchen–living relationship",
+    "scene_interaction": "Toggle movable partition and compare furniture clearances.",
+    "seo_title": "Apartment Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Apartment Interior Design: A considered home within a shared building. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 3,
+    "name": "Villa Interior Design",
+    "slug": "villa-interior-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/villa-interior-design/",
+    "tagline": "A connected vision across a larger home.",
+    "summary": "Villa interiors planned around generous rooms, family routines, guest areas and the relationship between indoor and outdoor space.",
+    "approach": "A villa is considered as a sequence of spaces, not a collection of unrelated rooms. We study arrival, shared living areas, private rooms and connections to terraces or gardens, then carry a coherent material language through the home.",
+    "scope": [
+      "Whole-home zoning and furniture layouts",
+      "Family and guest area planning",
+      "Indoor–outdoor visual connections",
+      "Coordinated room palettes and detailing"
+    ],
+    "focus": [
+      {
+        "title": "Connected levels",
+        "text": "Stair landings and passages form part of the interior experience, alongside the primary rooms."
+      },
+      {
+        "title": "Room proportions",
+        "text": "Furniture groupings give larger rooms an inviting scale without filling every available surface."
+      }
+    ],
+    "scene_family": "villa_courtyard",
+    "scene_title": "Indoor-outdoor courtyard sequence",
+    "scene_interaction": "Move the sun across a threshold and compare shading.",
+    "seo_title": "Villa Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Villa Interior Design: A connected vision across a larger home. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 4,
+    "name": "Bungalow Interior Design",
+    "slug": "bungalow-interior-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/bungalow-interior-design/",
+    "tagline": "Character and comfort, room by room.",
+    "summary": "Bungalow interiors shaped around the home's existing character, family gathering spaces and comfortable transitions between rooms.",
+    "approach": "We look at the bungalow's openings, proportions and existing features before deciding what to retain or change. The design brings furniture, storage and finishes together while keeping the movement between rooms clear.",
+    "scope": [
+      "Existing-home interior assessment",
+      "Living and private room planning",
+      "Storage and furniture coordination",
+      "Material continuity across the home"
+    ],
+    "focus": [
+      {
+        "title": "Existing character",
+        "text": "Features worth retaining are identified before new finishes and joinery are proposed."
+      },
+      {
+        "title": "Family gathering",
+        "text": "Shared rooms are arranged around conversation, dining and everyday use."
+      }
+    ],
+    "scene_family": "bungalow_arrival",
+    "scene_title": "Arrival, circulation and level transition",
+    "scene_interaction": "Toggle entrance sequence and sightline markers.",
+    "seo_title": "Bungalow Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Bungalow Interior Design: Character and comfort, room by room. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 5,
+    "name": "Living Room Design",
+    "slug": "living-room-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/living-room-design/",
+    "tagline": "Room for conversation and everyday life.",
+    "summary": "Living rooms that bring seating, media, lighting and display together without compromising circulation or comfort.",
+    "approach": "We start with how the room is used: quiet evenings, family time or welcoming visitors. Seating is tested against walking routes and viewing angles before the finishes, lighting and smaller pieces are selected.",
+    "scope": [
+      "Seating and conversation layouts",
+      "Media unit and display planning",
+      "Layered lighting concepts",
+      "Furniture and soft furnishing selection"
+    ],
+    "focus": [
+      {
+        "title": "Conversation",
+        "text": "The distance and orientation between seats support comfortable interaction."
+      },
+      {
+        "title": "Visual balance",
+        "text": "Media, art and storage are composed without making every wall compete for attention."
+      }
+    ],
+    "scene_family": "living_salon",
+    "scene_title": "Seating composition",
+    "scene_interaction": "Switch between conversational seating plans and upholstery palettes.",
+    "seo_title": "Living Room Design in Mumbai | The Studio Infinito",
+    "meta_description": "Living Room Design: Room for conversation and everyday life. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 6,
+    "name": "Bedroom Design",
+    "slug": "bedroom-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/bedroom-design/",
+    "tagline": "A quieter setting for daily routines.",
+    "summary": "Bedroom interiors with considered bed placement, wardrobe access, bedside lighting and a calm material palette.",
+    "approach": "Bed position, wardrobe openings and the route through the room establish the plan. We then consider light control, bedside conveniences and the balance between open surfaces and concealed storage.",
+    "scope": [
+      "Bed and bedside layouts",
+      "Wardrobe and dressing area integration",
+      "Reading and ambient lighting",
+      "Upholstery, curtains and finish palettes"
+    ],
+    "focus": [
+      {
+        "title": "Clear access",
+        "text": "Bedside passages and wardrobe doors are checked together, not independently."
+      },
+      {
+        "title": "Restful light",
+        "text": "Reading light and general illumination are separated to suit different routines."
+      }
+    ],
+    "scene_family": "bedroom_suite",
+    "scene_title": "Restful bedroom layers",
+    "scene_interaction": "Adjust ambient and bedside task lights; reveal storage and walking clearances.",
+    "seo_title": "Bedroom Design in Mumbai | The Studio Infinito",
+    "meta_description": "Bedroom Design: A quieter setting for daily routines. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 7,
+    "name": "Modular Kitchen Design",
+    "slug": "modular-kitchen-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/modular-kitchen-design/",
+    "tagline": "A kitchen organised around the way you cook.",
+    "summary": "Kitchen layouts that coordinate preparation, cooking, washing, appliances and accessible storage within the available space.",
+    "approach": "We discuss cooking habits and appliance needs before arranging cabinets. Worktops, sink positions, service points and storage are considered together, with material choices reviewed for cleaning and daily wear.",
+    "scope": [
+      "Kitchen workflow and cabinet layouts",
+      "Appliance and service-point planning",
+      "Worktop and backsplash selection",
+      "Storage accessories and task lighting"
+    ],
+    "focus": [
+      {
+        "title": "Working sequence",
+        "text": "Preparation, washing and cooking zones are arranged to reduce unnecessary movement."
+      },
+      {
+        "title": "Maintenance",
+        "text": "Surfaces, joints and fittings are assessed for everyday cleaning and access."
+      }
+    ],
+    "scene_family": "kitchen_gallery",
+    "scene_title": "Kitchen work-zone planning",
+    "scene_interaction": "Toggle L-shape, galley and U-shape footprints with circulation notes.",
+    "seo_title": "Modular Kitchen Design in Mumbai | The Studio Infinito",
+    "meta_description": "Modular Kitchen Design: A kitchen organised around the way you cook. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 8,
+    "name": "Wardrobe & Storage Design",
+    "slug": "wardrobe-and-storage-design",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/wardrobe-and-storage-design/",
+    "tagline": "A place for what you actually own.",
+    "summary": "Wardrobes and integrated storage planned around clothing, household items, access and the proportions of the room.",
+    "approach": "Storage starts with an inventory, not a standard cabinet. Hanging lengths, drawers, shelves and less frequently used items are arranged to suit the household, then the exterior is designed to sit quietly within the room.",
+    "scope": [
+      "Storage inventory and capacity planning",
+      "Wardrobe internal arrangements",
+      "Integrated utility and household storage",
+      "Door, hardware and finish selection"
+    ],
+    "focus": [
+      {
+        "title": "Useful capacity",
+        "text": "Internal sizes reflect the items to be stored rather than only the outside dimensions."
+      },
+      {
+        "title": "Opening clearance",
+        "text": "Doors and drawers are checked against beds, passages and other furniture."
+      }
+    ],
+    "scene_family": "storage_wall",
+    "scene_title": "Modular wardrobe system",
+    "scene_interaction": "Open cabinet modules and compare drawer/shelf layouts.",
+    "seo_title": "Wardrobe and Storage Design in Mumbai | The Studio Infinito",
+    "meta_description": "Wardrobe & Storage Design: A place for what you actually own. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 9,
+    "name": "Bathroom Interior Planning",
+    "slug": "bathroom-interior-planning",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/bathroom-interior-planning/",
+    "tagline": "Small spaces, carefully resolved.",
+    "summary": "Bathroom planning that coordinates fixtures, wet and dry areas, vanity storage and material choices around existing services.",
+    "approach": "We review dimensions and plumbing locations before arranging the bathroom. The plan considers comfortable fixture access, drainage coordination and moisture exposure; technical execution requirements are confirmed with the relevant specialists.",
+    "scope": [
+      "Fixture layouts and access clearances",
+      "Wet and dry area zoning",
+      "Vanity and accessory planning",
+      "Surface and lighting selection"
+    ],
+    "focus": [
+      {
+        "title": "Wet areas",
+        "text": "Water exposure and cleaning needs guide the choice and placement of materials."
+      },
+      {
+        "title": "Service access",
+        "text": "Plumbing connections and maintenance access are reviewed before details are finalised."
+      }
+    ],
+    "scene_family": "bathroom_spa",
+    "scene_title": "Vanity and wet-zone planning",
+    "scene_interaction": "Reveal separation of wet/dry zones and clearance overlays.",
+    "seo_title": "Bathroom Interior Planning in Mumbai | The Studio Infinito",
+    "meta_description": "Bathroom Interior Planning: Small spaces, carefully resolved. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 10,
+    "name": "Home Renovation",
+    "slug": "home-renovation",
+    "category": "Residential",
+    "parent": "residential-interior-design",
+    "url": "/services/home-renovation/",
+    "tagline": "A new chapter for an existing home.",
+    "summary": "Home renovation planning that identifies what to retain, what to improve and how new interiors fit existing site conditions.",
+    "approach": "We begin by understanding the present home and the reasons for change. Layout improvements and material updates are prioritised against the agreed budget, while site access and any occupied-home constraints inform the proposed sequence.",
+    "scope": [
+      "Existing interior review",
+      "Retain-and-replace planning",
+      "Updated layouts and finishes",
+      "Renovation scope and work sequencing"
+    ],
+    "focus": [
+      {
+        "title": "Selective change",
+        "text": "Elements that remain useful are considered before wholesale replacement."
+      },
+      {
+        "title": "Site realities",
+        "text": "Hidden conditions may need further assessment once work begins; the scope is reviewed accordingly."
+      }
+    ],
+    "scene_family": "renovation_shell",
+    "scene_title": "Old-to-new renovation layers",
+    "scene_interaction": "Scrub between existing shell, intervention and revised layout.",
+    "seo_title": "Home Renovation in Mumbai | The Studio Infinito",
+    "meta_description": "Home Renovation: A new chapter for an existing home. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 11,
+    "name": "Corporate Office Design",
+    "slug": "office-interior-design",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/office-interior-design/",
+    "tagline": "Workspaces shaped around people and performance.",
+    "summary": "We plan offices that support concentration, collaboration, comfort and brand identity through efficient layouts and considered detailing.",
+    "approach": "An office has to serve several kinds of work at once: focused desk time, conversation, meetings and the first impression a visitor forms at reception. We plan workspaces by studying team sizes, adjacencies and movement, then develop the materials, lighting and furniture that give the office its character.",
+    "scope": [
+      "Corporate office design",
+      "Office space planning",
+      "Reception and waiting areas",
+      "Conference and meeting rooms",
+      "Workstation and cabin layouts",
+      "Brand expression through materials and detail"
+    ],
+    "focus": [
+      {
+        "title": "Efficient layouts",
+        "text": "Seating, circulation and shared areas are balanced to use the floor plate well."
+      },
+      {
+        "title": "Focus and collaboration",
+        "text": "Quiet zones and meeting spaces are separated so each works properly."
+      },
+      {
+        "title": "Comfort",
+        "text": "Lighting, acoustics and ergonomics are treated as part of the design."
+      },
+      {
+        "title": "Identity",
+        "text": "Materials and detailing carry the organisation's character without relying on signage."
+      }
+    ],
+    "scene_family": "office_atelier",
+    "scene_title": "Quiet workplace and collaboration",
+    "scene_interaction": "Toggle focus desks, meeting arrangement and acoustic partitions.",
+    "seo_title": "Corporate Office Design in Mumbai | The Studio Infinito",
+    "meta_description": "Corporate Office Design: Workspaces shaped around people and performance. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 12,
+    "name": "Commercial Interior Design",
+    "slug": "commercial-interior-design",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/commercial-interior-design/",
+    "tagline": "Environments that express a brand.",
+    "summary": "We develop retail and commercial spaces with attention to customer movement, product display, operational requirements and visual identity.",
+    "approach": "A commercial interior is experienced in motion. Customers enter, look, pause and decide, and the layout either helps that journey or interrupts it. We design stores, showrooms and boutiques so that display, lighting, storage and billing work for staff as well as for visitors.",
+    "scope": [
+      "Retail store design",
+      "Showroom design",
+      "Boutique design",
+      "Liquor and wine shop interiors",
+      "Brand experience spaces",
+      "Clinic, spa and salon interiors"
+    ],
+    "focus": [
+      {
+        "title": "Customer movement",
+        "text": "Entry, browsing paths and pause points are planned deliberately."
+      },
+      {
+        "title": "Display",
+        "text": "Fixtures and lighting are designed around the products they present."
+      },
+      {
+        "title": "Operations",
+        "text": "Storage, billing and staff movement are resolved within the layout."
+      },
+      {
+        "title": "Visual identity",
+        "text": "Colour, material and form are used to make the brand recognisable in the space."
+      }
+    ],
+    "scene_family": "retail_gallery",
+    "scene_title": "Customer route and display hierarchy",
+    "scene_interaction": "Show entrance-to-checkout flow as an animated ribbon.",
+    "seo_title": "Commercial Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Commercial Interior Design: Environments that express a brand. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 13,
+    "name": "Office Space Planning",
+    "slug": "office-space-planning",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/office-space-planning/",
+    "tagline": "A floor plate that supports the team.",
+    "summary": "Office layouts organised around team size, work patterns, meeting needs and efficient circulation.",
+    "approach": "We map departments, shared resources and visitor movement before developing seating arrangements. Layout options balance focused work with collaboration and allow discussion of future capacity without assuming that more desks always means a better office.",
+    "scope": [
+      "Team adjacency and capacity studies",
+      "Workstation and cabin layouts",
+      "Meeting and shared resource zoning",
+      "Circulation and furniture clearance checks"
+    ],
+    "focus": [
+      {
+        "title": "Adjacencies",
+        "text": "Teams that work together are located deliberately, with shared facilities within practical reach."
+      },
+      {
+        "title": "Capacity",
+        "text": "Seat counts are tested alongside passage widths, comfort and operational needs."
+      }
+    ],
+    "scene_family": "office_atelier",
+    "scene_title": "Workstation and meeting zones",
+    "scene_interaction": "Compare density layouts and mark clear routes.",
+    "seo_title": "Office Space Planning in Mumbai | The Studio Infinito",
+    "meta_description": "Office Space Planning: A floor plate that supports the team. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 14,
+    "name": "Reception & Waiting Areas",
+    "slug": "reception-and-waiting-areas",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/reception-and-waiting-areas/",
+    "tagline": "An arrival that feels clear and welcoming.",
+    "summary": "Reception and waiting spaces that combine visitor orientation, comfortable seating and a considered first impression.",
+    "approach": "We study the entrance, visitor flow and reception team's requirements. The desk, seating and brand expression are then composed together, keeping onward routes legible and avoiding congestion around the arrival point.",
+    "scope": [
+      "Arrival and visitor flow planning",
+      "Reception desk and storage design",
+      "Waiting furniture arrangements",
+      "Brand, material and lighting coordination"
+    ],
+    "focus": [
+      {
+        "title": "Orientation",
+        "text": "Visitors can understand where to wait and where to go next without a cluttered layout."
+      },
+      {
+        "title": "Desk function",
+        "text": "Equipment, paperwork and staff movement are accommodated behind the visitor-facing surface."
+      }
+    ],
+    "scene_family": "welcome_lobby",
+    "scene_title": "Reception approach and waiting zone",
+    "scene_interaction": "Trace arrival, queuing and seating flow.",
+    "seo_title": "Reception and Waiting Areas in Mumbai | The Studio Infinito",
+    "meta_description": "Reception & Waiting Areas: An arrival that feels clear and welcoming. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 15,
+    "name": "Conference & Meeting Rooms",
+    "slug": "conference-and-meeting-rooms",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/conference-and-meeting-rooms/",
+    "tagline": "Spaces for a better exchange of ideas.",
+    "summary": "Meeting rooms planned around seating capacity, sightlines, presentations, lighting and acoustic comfort.",
+    "approach": "The number of people and the types of meetings establish the table arrangement. We coordinate screen positions, power access and lighting with furniture and discuss acoustic treatment and equipment requirements with the relevant suppliers.",
+    "scope": [
+      "Meeting table and seating layouts",
+      "Presentation sightline planning",
+      "Power and equipment coordination",
+      "Lighting and acoustic finish concepts"
+    ],
+    "focus": [
+      {
+        "title": "Sightlines",
+        "text": "Seats and screens are checked so presentations do not require awkward viewing positions."
+      },
+      {
+        "title": "Conversation",
+        "text": "Room finishes and boundaries are considered for speech comfort and privacy."
+      }
+    ],
+    "scene_family": "boardroom",
+    "scene_title": "Meeting room geometry",
+    "scene_interaction": "Switch between boardroom and workshop table configurations.",
+    "seo_title": "Conference and Meeting Rooms in Mumbai | The Studio Infinito",
+    "meta_description": "Conference & Meeting Rooms: Spaces for a better exchange of ideas. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 16,
+    "name": "Retail Store Design",
+    "slug": "retail-store-design",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/retail-store-design/",
+    "tagline": "A natural path from discovery to purchase.",
+    "summary": "Retail interiors that organise products, browsing routes, display lighting and staff operations around the store's format.",
+    "approach": "Product categories and customer behaviour guide the plan. We arrange entry displays, browsing zones and billing together, then develop fixtures and lighting that present merchandise clearly while leaving room for stock handling.",
+    "scope": [
+      "Customer journey and merchandise zoning",
+      "Display fixture concepts",
+      "Billing and back-of-house layouts",
+      "Product-focused lighting and finishes"
+    ],
+    "focus": [
+      {
+        "title": "Browseability",
+        "text": "Display density is balanced with clear aisles and comfortable pause points."
+      },
+      {
+        "title": "Stock movement",
+        "text": "Replenishment routes and storage are considered alongside customer-facing areas."
+      }
+    ],
+    "scene_family": "retail_gallery",
+    "scene_title": "Fixture and merchandising layout",
+    "scene_interaction": "Move between product focus and circulation hotspots.",
+    "seo_title": "Retail Store Design in Mumbai | The Studio Infinito",
+    "meta_description": "Retail Store Design: A natural path from discovery to purchase. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 17,
+    "name": "Showroom Design",
+    "slug": "showroom-design",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/showroom-design/",
+    "tagline": "Give each product room to be understood.",
+    "summary": "Showroom spaces that support product inspection, comparison, demonstration and conversations with customers.",
+    "approach": "We consider how products need to be seen and tested, not only how they look in a display. Demonstration space, consultation areas and lighting are developed around the scale and character of the collection.",
+    "scope": [
+      "Product display and comparison zones",
+      "Demonstration and consultation areas",
+      "Display lighting concepts",
+      "Customer and staff circulation"
+    ],
+    "focus": [
+      {
+        "title": "Product scale",
+        "text": "Display spacing responds to the actual dimensions and use of the products."
+      },
+      {
+        "title": "Consultation",
+        "text": "Seating and discussion points let visitors pause without blocking the showroom route."
+      }
+    ],
+    "scene_family": "retail_gallery",
+    "scene_title": "Showroom gallery staging",
+    "scene_interaction": "Cycle hero product plinths and their light cones.",
+    "seo_title": "Showroom Design in Mumbai | The Studio Infinito",
+    "meta_description": "Showroom Design: Give each product room to be understood. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 18,
+    "name": "Boutique Design",
+    "slug": "boutique-design",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/boutique-design/",
+    "tagline": "An intimate expression of a distinct brand.",
+    "summary": "Boutique interiors with curated displays, fitting or consultation areas and a coherent material identity.",
+    "approach": "The brand's collection and service style set the direction. We develop a measured display rhythm, consider privacy where needed and select lighting and finishes that support the merchandise rather than overpower it.",
+    "scope": [
+      "Curated display layouts",
+      "Fitting or consultation area planning",
+      "Custom display and storage concepts",
+      "Brand-led lighting and material palettes"
+    ],
+    "focus": [
+      {
+        "title": "Display rhythm",
+        "text": "Open space and merchandise groupings give the collection room to stand out."
+      },
+      {
+        "title": "Personal service",
+        "text": "Staff interaction and fitting privacy are incorporated into the customer journey."
+      }
+    ],
+    "scene_family": "boutique_gallery",
+    "scene_title": "Boutique display composition",
+    "scene_interaction": "Rotate central display and adjust garment rail zones.",
+    "seo_title": "Boutique Design in Mumbai | The Studio Infinito",
+    "meta_description": "Boutique Design: An intimate expression of a distinct brand. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 19,
+    "name": "Liquor & Wine Shop Interiors",
+    "slug": "liquor-and-wine-shop-interiors",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/liquor-and-wine-shop-interiors/",
+    "tagline": "Clear displays, considered browsing.",
+    "summary": "Liquor and wine retail interiors organised around bottle displays, category visibility, billing and secure stock handling.",
+    "approach": "We plan shelving and browsing routes around the product range and the available footprint. Display loads, lighting exposure and stock operations are discussed during detailing; licensing and regulatory requirements remain subject to confirmation by the operator.",
+    "scope": [
+      "Bottle shelving and category zoning",
+      "Billing and stock storage layouts",
+      "Display lighting and material selection",
+      "Fixture detailing and supplier coordination"
+    ],
+    "focus": [
+      {
+        "title": "Shelf use",
+        "text": "Shelf depths, heights and access are reviewed against the intended bottle range."
+      },
+      {
+        "title": "Operational limits",
+        "text": "Storage conditions and applicable operating requirements must be confirmed before execution."
+      }
+    ],
+    "scene_family": "wine_gallery",
+    "scene_title": "Retail display shelving",
+    "scene_interaction": "Reveal bottle display lighting, aisle widths and storage zones; no product sales.",
+    "seo_title": "Liquor and Wine Shop Interiors in Mumbai | The Studio Infinito",
+    "meta_description": "Liquor & Wine Shop Interiors: Clear displays, considered browsing. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 20,
+    "name": "Brand Experience Spaces",
+    "slug": "brand-experience-spaces",
+    "category": "Corporate & Commercial",
+    "parent": "commercial-interior-design",
+    "url": "/services/brand-experience-spaces/",
+    "tagline": "Translate identity into a spatial experience.",
+    "summary": "Brand-led interiors that connect a visitor journey, product storytelling, materials and moments of interaction.",
+    "approach": "We start with the brand's message and what visitors should encounter. The spatial sequence, display points and tactile material choices are developed together so the space communicates through more than a logo on a wall.",
+    "scope": [
+      "Visitor journey and spatial storytelling",
+      "Product and interaction zones",
+      "Brand-led material concepts",
+      "Display and lighting coordination"
+    ],
+    "focus": [
+      {
+        "title": "Sequence",
+        "text": "The order of encounters is planned to make the experience coherent."
+      },
+      {
+        "title": "Physical identity",
+        "text": "Form, texture and colour express the brand through the space itself."
+      }
+    ],
+    "scene_family": "brand_gallery",
+    "scene_title": "Brand arrival moment",
+    "scene_interaction": "Toggle signage placement and narrative focal wall.",
+    "seo_title": "Brand Experience Spaces in Mumbai | The Studio Infinito",
+    "meta_description": "Brand Experience Spaces: Translate identity into a spatial experience. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 21,
+    "name": "Hotel Interior Design",
+    "slug": "hotel-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/hotel-interior-design/",
+    "tagline": "A coherent guest experience, from arrival to rest.",
+    "summary": "Hotel interior concepts that consider arrival, guest rooms, shared areas, service movement and material durability.",
+    "approach": "We look at the guest journey alongside housekeeping and service needs. Room layouts, public spaces and finish palettes are developed as a connected experience, with specialist systems and statutory requirements coordinated within the agreed scope.",
+    "scope": [
+      "Lobby and guest arrival concepts",
+      "Guest room furniture and finish planning",
+      "Shared hospitality area design",
+      "Housekeeping and service flow coordination"
+    ],
+    "focus": [
+      {
+        "title": "Repeatable details",
+        "text": "Guest room details are considered for consistent use and practical maintenance."
+      },
+      {
+        "title": "Guest and service routes",
+        "text": "Operational movement is planned without letting it dominate the guest experience."
+      }
+    ],
+    "scene_family": "hotel_suite",
+    "scene_title": "Guest room and arrival choreography",
+    "scene_interaction": "Highlight luggage, sleep, work and circulation zones.",
+    "seo_title": "Hotel Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Hotel Interior Design: A coherent guest experience, from arrival to rest. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 22,
+    "name": "Restaurant Interior Design",
+    "slug": "restaurant-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/restaurant-interior-design/",
+    "tagline": "An atmosphere that works through every service.",
+    "summary": "Restaurant interiors balancing seating, ambience, guest circulation and service requirements.",
+    "approach": "The dining format and service pattern establish the layout. We consider table spacing, waiting, lighting and acoustic comfort together, while kitchen and specialist service requirements are coordinated with the relevant teams.",
+    "scope": [
+      "Dining and seating arrangements",
+      "Guest and service circulation",
+      "Lighting and material concepts",
+      "Service station and back-of-house coordination"
+    ],
+    "focus": [
+      {
+        "title": "Seating mix",
+        "text": "Tables and seating types respond to the intended dining experience, not only a capacity target."
+      },
+      {
+        "title": "Service flow",
+        "text": "Staff routes and service points are planned to reduce conflict with guest movement."
+      }
+    ],
+    "scene_family": "dining_salon",
+    "scene_title": "Table layout and ambience",
+    "scene_interaction": "Change table groupings and day-to-night lighting.",
+    "seo_title": "Restaurant Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Restaurant Interior Design: An atmosphere that works through every service. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 23,
+    "name": "Café Interior Design",
+    "slug": "cafe-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/cafe-interior-design/",
+    "tagline": "A place to pause, gather and return.",
+    "summary": "Café interiors with an inviting seating mix, clear order and collection points, and materials suited to everyday use.",
+    "approach": "We study whether guests come for a quick takeaway, a conversation or a longer stay. Counter operations, queues and seating are arranged together, with lighting and tactile finishes giving the café its character.",
+    "scope": [
+      "Counter, queue and collection layouts",
+      "Flexible café seating arrangements",
+      "Display and menu position planning",
+      "Lighting and hard-wearing finish palettes"
+    ],
+    "focus": [
+      {
+        "title": "Order flow",
+        "text": "Ordering and collection points are arranged so queues do not spill through seating."
+      },
+      {
+        "title": "Different stays",
+        "text": "Furniture choices accommodate both brief visits and longer conversations."
+      }
+    ],
+    "scene_family": "cafe_lounge",
+    "scene_title": "Counter and seating flow",
+    "scene_interaction": "Reveal ordering, collection and seating circulation.",
+    "seo_title": "Café Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Café Interior Design: A place to pause, gather and return. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 24,
+    "name": "Hospitality Interior Planning",
+    "slug": "hospitality-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/hospitality-interior-design/",
+    "tagline": "Spaces that create memorable experiences.",
+    "summary": "From cafés and restaurants to boutique hospitality environments, we explore ambience, circulation, materiality and guest comfort.",
+    "approach": "Guests remember how a place felt. Ambience comes from many quiet decisions: the height of a seat, the warmth of the light, the distance between tables. We plan hospitality interiors so that the guest experience and the service behind it both run smoothly.",
+    "scope": [
+      "Restaurant interior design",
+      "Café interior design",
+      "Hotel interior design",
+      "Hospitality interior planning",
+      "Spa and wellness space interiors",
+      "Lighting and ambience design"
+    ],
+    "focus": [
+      {
+        "title": "Ambience",
+        "text": "Lighting, texture and colour are layered to set the mood at different times of day."
+      },
+      {
+        "title": "Circulation",
+        "text": "Guest and service routes are planned so they do not compete."
+      },
+      {
+        "title": "Durability",
+        "text": "Materials are selected to cope with heavy daily use and cleaning."
+      },
+      {
+        "title": "Comfort",
+        "text": "Seating, acoustics and spacing are considered from the guest's point of view."
+      }
+    ],
+    "scene_family": "dining_salon",
+    "scene_title": "Guest journey and service routes",
+    "scene_interaction": "Compare guest and staff circulation with separate coloured paths.",
+    "seo_title": "Hospitality Interior Planning in Mumbai | The Studio Infinito",
+    "meta_description": "Hospitality Interior Planning: Spaces that create memorable experiences. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 25,
+    "name": "Clinic Interior Design",
+    "slug": "clinic-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/clinic-interior-design/",
+    "tagline": "Calm interiors with practical separation.",
+    "summary": "Clinic interiors that consider waiting, consultation privacy, staff movement and easy-to-maintain surfaces.",
+    "approach": "The practitioner defines the clinical activities and equipment requirements. We develop the interior layout around those needs, separating public and private areas; clinical standards, approvals and specialist systems must be verified by the appropriate professionals.",
+    "scope": [
+      "Reception and waiting area planning",
+      "Consultation room interior layouts",
+      "Storage and staff circulation",
+      "Cleanable finishes and lighting concepts"
+    ],
+    "focus": [
+      {
+        "title": "Privacy",
+        "text": "Consultation areas and waiting routes are arranged with discretion in mind."
+      },
+      {
+        "title": "Clinical requirements",
+        "text": "Medical equipment and applicable clinical requirements guide the interior coordination, not the other way around."
+      }
+    ],
+    "scene_family": "clinic_lobby",
+    "scene_title": "Reception privacy and circulation",
+    "scene_interaction": "Highlight patient intake, waiting and consultation route segregation.",
+    "seo_title": "Clinic Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Clinic Interior Design: Calm interiors with practical separation. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 26,
+    "name": "Spa Interior Design",
+    "slug": "spa-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/spa-interior-design/",
+    "tagline": "A quieter journey through a treatment space.",
+    "summary": "Spa interiors focused on treatment privacy, transitions, subdued lighting and materials suited to moisture and cleaning.",
+    "approach": "We consider arrival, changing and treatment as a sequence. Room layouts and lighting are shaped around the operator's treatment requirements, with wet-area services and technical needs reviewed alongside the interior details.",
+    "scope": [
+      "Arrival and treatment room planning",
+      "Changing and storage arrangements",
+      "Ambient lighting and finish palettes",
+      "Wet-area and service coordination"
+    ],
+    "focus": [
+      {
+        "title": "Transitions",
+        "text": "The route between reception and treatment spaces supports privacy and a calmer pace."
+      },
+      {
+        "title": "Moisture",
+        "text": "Surface choices respond to where water, steam and frequent cleaning are expected."
+      }
+    ],
+    "scene_family": "wellness_suite",
+    "scene_title": "Quiet treatment space",
+    "scene_interaction": "Shift indirect lighting and reveal privacy sightlines.",
+    "seo_title": "Spa Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Spa Interior Design: A quieter journey through a treatment space. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 27,
+    "name": "Salon Interior Design",
+    "slug": "salon-interior-design",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/salon-interior-design/",
+    "tagline": "A working salon with a considered identity.",
+    "summary": "Salon interiors that coordinate styling stations, mirrors, washing areas, retail display and staff workflow.",
+    "approach": "We map the services offered and the equipment each needs. Station spacing, mirror lighting and washing points are planned together so the customer experience and the staff's working sequence fit the same layout.",
+    "scope": [
+      "Styling station and mirror layouts",
+      "Wash and treatment area planning",
+      "Product display and concealed storage",
+      "Lighting and service-point coordination"
+    ],
+    "focus": [
+      {
+        "title": "Station spacing",
+        "text": "Staff need space to work around each chair without obstructing neighbouring stations."
+      },
+      {
+        "title": "Mirror lighting",
+        "text": "Light placement is considered for clear, comfortable visibility during styling."
+      }
+    ],
+    "scene_family": "salon_station",
+    "scene_title": "Styling station and mirror lighting",
+    "scene_interaction": "Compare fixture positions and shadow-free task lighting.",
+    "seo_title": "Salon Interior Design in Mumbai | The Studio Infinito",
+    "meta_description": "Salon Interior Design: A working salon with a considered identity. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 28,
+    "name": "Wellness Space Interiors",
+    "slug": "wellness-space-interiors",
+    "category": "Hospitality & Specialised Spaces",
+    "parent": "hospitality-interior-design",
+    "url": "/services/wellness-space-interiors/",
+    "tagline": "Space for movement, focus and a slower rhythm.",
+    "summary": "Wellness interiors planned around the intended activities, personal space, storage and a restrained atmosphere.",
+    "approach": "The activities and group sizes determine the room's clear floor area. We develop circulation, storage and material choices around those uses, considering lighting, acoustic comfort and transitions between active and quieter areas.",
+    "scope": [
+      "Activity and clear floor area planning",
+      "Changing and equipment storage",
+      "Quiet and shared area zoning",
+      "Lighting and material concepts"
+    ],
+    "focus": [
+      {
+        "title": "Usable floor",
+        "text": "Equipment, people and circulation are accounted for within the activity area."
+      },
+      {
+        "title": "Sensory balance",
+        "text": "Light, sound and texture support the intended atmosphere without visual clutter."
+      }
+    ],
+    "scene_family": "wellness_suite",
+    "scene_title": "Multi-sensory wellness room",
+    "scene_interaction": "Dim lighting, quiet zoning and tactile finish swatches.",
+    "seo_title": "Wellness Space Interiors in Mumbai | The Studio Infinito",
+    "meta_description": "Wellness Space Interiors: Space for movement, focus and a slower rhythm. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 29,
+    "name": "Space Planning & Layout Design",
+    "slug": "space-planning",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/space-planning/",
+    "tagline": "Better use of every square foot.",
+    "summary": "We study proportions, circulation, furniture arrangements, lighting and functional requirements to help spaces work more effectively.",
+    "approach": "Most problems people notice in a space, such as a cramped passage, a dark corner or furniture that never quite fits, begin with the plan. Space planning tests how a space can be arranged before anything is built, so decisions are made on paper rather than on site.",
+    "scope": [
+      "Space planning and layout design",
+      "Furniture layouts",
+      "Circulation and zoning studies",
+      "Lighting and electrical point planning",
+      "Interior working drawings",
+      "3D interior visualisation"
+    ],
+    "focus": [
+      {
+        "title": "Proportion",
+        "text": "Room sizes and furniture are checked against real dimensions."
+      },
+      {
+        "title": "Movement",
+        "text": "Clear routes are kept between entrances, seating and work areas."
+      },
+      {
+        "title": "Function",
+        "text": "Each zone is given the space its activity actually needs."
+      },
+      {
+        "title": "Flexibility",
+        "text": "Layouts allow for how needs may change over time."
+      }
+    ],
+    "scene_family": "blueprint_engine",
+    "scene_title": "2D-to-3D spatial logic",
+    "scene_interaction": "Scrub 2D drawing to 3D room, then toggle circulation clearances.",
+    "seo_title": "Space Planning and Layout Design in Mumbai | The Studio Infinito",
+    "meta_description": "Space Planning & Layout Design: Better use of every square foot. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 30,
+    "name": "Furniture Selection & Curation",
+    "slug": "furniture-selection",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/furniture-selection/",
+    "tagline": "Pieces chosen to belong.",
+    "summary": "We select and design furniture for scale, comfort and material character, so that each piece supports the space around it.",
+    "approach": "Furniture decides how a room is used and how it feels to sit in. The right piece is as much about proportion and comfort as it is about appearance. We curate ready pieces, design bespoke furniture and joinery where needed, and bring materials, lighting and décor together into a complete composition.",
+    "scope": [
+      "Furniture selection and curation",
+      "Bespoke furniture design",
+      "Custom furniture and joinery",
+      "Material and finish selection",
+      "Decorative lighting design",
+      "Colour consultation, interior styling and décor"
+    ],
+    "focus": [
+      {
+        "title": "Scale",
+        "text": "Every piece is checked against the room and the furniture around it."
+      },
+      {
+        "title": "Comfort",
+        "text": "Seat heights, depths and upholstery are chosen for real use."
+      },
+      {
+        "title": "Material",
+        "text": "Timber, stone, metal and fabric are combined with restraint."
+      },
+      {
+        "title": "Cohesion",
+        "text": "Furniture, lighting and décor are selected as one palette."
+      }
+    ],
+    "scene_family": "furniture_vignette",
+    "scene_title": "Curated lounge chair",
+    "scene_interaction": "Orbit one chair and swap upholstery/wood choices.",
+    "seo_title": "Furniture Selection and Curation in Mumbai | The Studio Infinito",
+    "meta_description": "Furniture Selection & Curation: Pieces chosen to belong. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 31,
+    "name": "Bespoke Furniture Design",
+    "slug": "bespoke-furniture-design",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/bespoke-furniture-design/",
+    "tagline": "A piece developed for one particular space.",
+    "summary": "Bespoke furniture concepts shaped around dimensions, comfort, material character and a specific design need.",
+    "approach": "We define the role of the piece before developing proportions and details. Material samples, construction discussions and fabrication drawings help translate the concept into a brief that can be reviewed with the maker.",
+    "scope": [
+      "Furniture concept and proportion studies",
+      "Material and upholstery selection",
+      "Detail and fabrication coordination",
+      "Placement within the room"
+    ],
+    "focus": [
+      {
+        "title": "Purpose",
+        "text": "The piece is designed around the activity and space it serves rather than novelty alone."
+      },
+      {
+        "title": "Making",
+        "text": "Joints, support and fabrication limitations are discussed with the maker before production."
+      }
+    ],
+    "scene_family": "furniture_vignette",
+    "scene_title": "Bespoke furniture proportions",
+    "scene_interaction": "Slide dimension markers and compare silhouette options.",
+    "seo_title": "Bespoke Furniture Design in Mumbai | The Studio Infinito",
+    "meta_description": "Bespoke Furniture Design: A piece developed for one particular space. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 32,
+    "name": "Custom Furniture & Joinery",
+    "slug": "custom-furniture-and-joinery",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/custom-furniture-and-joinery/",
+    "tagline": "Built-in details that belong to the architecture.",
+    "summary": "Custom joinery and furniture planning for storage, wall units and fitted elements that respond to actual site dimensions.",
+    "approach": "We work from measured conditions to develop cabinetry, internal arrangements and visible details together. Hardware, adjacent finishes and access for installation are coordinated before the work moves to fabrication.",
+    "scope": [
+      "Built-in cabinet and wall unit design",
+      "Internal storage arrangements",
+      "Joinery, hardware and finish details",
+      "Site measurement and fabrication coordination"
+    ],
+    "focus": [
+      {
+        "title": "Site fit",
+        "text": "Wall irregularities and service points are considered in the final detailing."
+      },
+      {
+        "title": "Junctions",
+        "text": "How cabinetry meets floors, walls and neighbouring materials is resolved deliberately."
+      }
+    ],
+    "scene_family": "joinery_exploded",
+    "scene_title": "Cabinet construction layers",
+    "scene_interaction": "Explode/join door, shelf, carcass and hinge zones; conceptual not engineering approval.",
+    "seo_title": "Custom Furniture and Joinery in Mumbai | The Studio Infinito",
+    "meta_description": "Custom Furniture & Joinery: Built-in details that belong to the architecture. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 33,
+    "name": "Material & Finish Selection",
+    "slug": "material-and-finish-selection",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/material-and-finish-selection/",
+    "tagline": "A palette chosen for appearance and everyday use.",
+    "summary": "Material and finish selection that balances texture, colour, maintenance and suitability for each surface.",
+    "approach": "We review samples in relation to one another and to the light in the space. The choices consider where each finish will be used, how it will be cleaned and what installation or maintenance it may require.",
+    "scope": [
+      "Coordinated material and finish palettes",
+      "Sample review and combinations",
+      "Surface suitability discussions",
+      "Specification and supplier coordination"
+    ],
+    "focus": [
+      {
+        "title": "Real samples",
+        "text": "Texture and tone are reviewed beyond a screen image wherever samples are available."
+      },
+      {
+        "title": "Appropriate use",
+        "text": "Wear, moisture and cleaning requirements vary between surfaces and inform the selection."
+      }
+    ],
+    "scene_family": "material_atelier",
+    "scene_title": "Stone, timber, fabric and metal",
+    "scene_interaction": "Switch three PBR material suites with live lighting response.",
+    "seo_title": "Material and Finish Selection in Mumbai | The Studio Infinito",
+    "meta_description": "Material & Finish Selection: A palette chosen for appearance and everyday use. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 34,
+    "name": "Decorative Lighting Design",
+    "slug": "decorative-lighting-design",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/decorative-lighting-design/",
+    "tagline": "Light as a considered part of the composition.",
+    "summary": "Decorative lighting concepts that coordinate pendant, wall and accent fixtures with furniture, scale and ambience.",
+    "approach": "Fixture choices begin with the room's proportions and the effect the light should create. We check placement against furniture and sightlines, then coordinate mounting, switching and technical requirements with the relevant installer.",
+    "scope": [
+      "Decorative fixture selection",
+      "Pendant and wall light placement",
+      "Accent and ambient lighting concepts",
+      "Mounting and switching coordination"
+    ],
+    "focus": [
+      {
+        "title": "Scale and height",
+        "text": "A fixture's size and drop are checked against tables, walkways and the surrounding room."
+      },
+      {
+        "title": "Light quality",
+        "text": "Glare and colour temperature are discussed alongside the fixture's appearance."
+      }
+    ],
+    "scene_family": "lighting_atelier",
+    "scene_title": "Layered lighting vignette",
+    "scene_interaction": "Enable ambient, task, accent and decorative light groups.",
+    "seo_title": "Decorative Lighting Design in Mumbai | The Studio Infinito",
+    "meta_description": "Decorative Lighting Design: Light as a considered part of the composition. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 35,
+    "name": "Colour Consultation",
+    "slug": "colour-consultation",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/colour-consultation/",
+    "tagline": "Colour in conversation with light and material.",
+    "summary": "Interior colour consultation that relates wall tones, existing furniture, finishes and the changing light of a room.",
+    "approach": "We begin with the elements that will remain and the atmosphere you prefer. Candidate tones are assessed as a palette, with on-site samples recommended before a final paint choice is made.",
+    "scope": [
+      "Room and whole-interior colour palettes",
+      "Coordination with existing furnishings",
+      "Accent and neutral tone studies",
+      "Paint sample and finish review"
+    ],
+    "focus": [
+      {
+        "title": "Changing light",
+        "text": "Daylight and artificial lighting can shift the appearance of the same colour."
+      },
+      {
+        "title": "Continuity",
+        "text": "Adjoining rooms are considered together so transitions feel intentional."
+      }
+    ],
+    "scene_family": "palette_studio",
+    "scene_title": "Architectural colour palette",
+    "scene_interaction": "Cycle Black/Plum/Wine/Mist/White and inspect contrast on a room wall.",
+    "seo_title": "Colour Consultation in Mumbai | The Studio Infinito",
+    "meta_description": "Colour Consultation: Colour in conversation with light and material. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 36,
+    "name": "Interior Styling & Décor",
+    "slug": "interior-styling-and-decor",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/interior-styling-and-decor/",
+    "tagline": "The final layer, without the excess.",
+    "summary": "Interior styling that brings art, textiles, objects and smaller furnishings into a coherent composition.",
+    "approach": "We look at what the room already has before proposing additions. Scale, texture and personal meaning guide the selection, with arrangements that leave the space comfortable to use rather than crowded with objects.",
+    "scope": [
+      "Art and decorative object curation",
+      "Textile and soft furnishing selection",
+      "Shelf and surface compositions",
+      "Smaller furniture and accessory placement"
+    ],
+    "focus": [
+      {
+        "title": "Personal character",
+        "text": "Existing objects and preferences can form the starting point of the composition."
+      },
+      {
+        "title": "Restraint",
+        "text": "Negative space matters as much as the objects placed within it."
+      }
+    ],
+    "scene_family": "styling_vignette",
+    "scene_title": "Finishing-layer composition",
+    "scene_interaction": "Toggle art, lamps, soft furnishing and accessory groupings.",
+    "seo_title": "Interior Styling and Décor in Mumbai | The Studio Infinito",
+    "meta_description": "Interior Styling & Décor: The final layer, without the excess. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 37,
+    "name": "3D Interior Visualisation",
+    "slug": "3d-interior-visualisation",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/3d-interior-visualisation/",
+    "tagline": "Understand a design before it takes shape on site.",
+    "summary": "3D interior visualisation used to discuss spatial relationships, proposed finishes and the direction of an interior concept.",
+    "approach": "We work from the agreed layout and design direction to develop views for review. The images help compare choices and communicate intent; they are representations, not promises of identical lighting, material appearance or finished results.",
+    "scope": [
+      "Concept views from agreed layouts",
+      "Furniture and spatial composition studies",
+      "Proposed material visualisation",
+      "Design review and agreed revisions"
+    ],
+    "focus": [
+      {
+        "title": "Design intent",
+        "text": "Views support discussion of scale, placement and palette before execution decisions."
+      },
+      {
+        "title": "Representation",
+        "text": "Actual samples and site conditions remain essential alongside rendered images."
+      }
+    ],
+    "scene_family": "blueprint_engine",
+    "scene_title": "Wireframe to shaded architectural view",
+    "scene_interaction": "Scrub wireframe → surfaces → lit 3D model; avoid claiming photorealism.",
+    "seo_title": "3D Interior Visualisation in Mumbai | The Studio Infinito",
+    "meta_description": "3D Interior Visualisation: Understand a design before it takes shape on site. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 38,
+    "name": "Interior Working Drawings",
+    "slug": "interior-working-drawings",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/interior-working-drawings/",
+    "tagline": "Clear information between design and site.",
+    "summary": "Interior working drawings that communicate agreed layouts, elevations, dimensions and relevant details for execution coordination.",
+    "approach": "Approved concepts are translated into a coordinated drawing set for the agreed scope. We clarify dimensions and junctions, with site verification and relevant specialist information discussed before the drawings are used for fabrication or installation.",
+    "scope": [
+      "Dimensioned interior layouts",
+      "Interior elevations and details",
+      "Joinery and finish coordination",
+      "Drawing revisions within agreed scope"
+    ],
+    "focus": [
+      {
+        "title": "Consistency",
+        "text": "Plans, elevations and details need to communicate the same design decisions."
+      },
+      {
+        "title": "Verification",
+        "text": "Site dimensions and specialist inputs are checked before execution proceeds."
+      }
+    ],
+    "scene_family": "drawing_overlay",
+    "scene_title": "Section and elevation overlay",
+    "scene_interaction": "Toggle dimension annotations over a room shell.",
+    "seo_title": "Interior Working Drawings in Mumbai | The Studio Infinito",
+    "meta_description": "Interior Working Drawings: Clear information between design and site. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 39,
+    "name": "BOQ & Material Specifications",
+    "slug": "boq-and-material-specifications",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/boq-and-material-specifications/",
+    "tagline": "A clearer basis for discussing scope and cost.",
+    "summary": "Bills of quantities and material specifications that organise proposed work, quantities and finish information for project review.",
+    "approach": "We connect the agreed design with an itemised description of the intended work. Quantities, material choices and exclusions are recorded so quotations can be discussed on a more consistent basis; final costs depend on scope, suppliers and site conditions.",
+    "scope": [
+      "Itemised work descriptions",
+      "Proposed material specifications",
+      "Quantity and scope coordination",
+      "Quotation and exclusion review"
+    ],
+    "focus": [
+      {
+        "title": "Comparable scope",
+        "text": "Clear descriptions help distinguish differences between supplier quotations."
+      },
+      {
+        "title": "Assumptions",
+        "text": "Allowances, exclusions and unconfirmed quantities are made visible for review."
+      }
+    ],
+    "scene_family": "takeoff_scene",
+    "scene_title": "Clickable material takeoff",
+    "scene_interaction": "Select elements to reveal sample specification fields; no invented costs.",
+    "seo_title": "BOQ and Material Specifications in Mumbai | The Studio Infinito",
+    "meta_description": "BOQ & Material Specifications: A clearer basis for discussing scope and cost. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 40,
+    "name": "Renovation & Remodelling",
+    "slug": "renovation-and-remodelling",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/renovation-and-remodelling/",
+    "tagline": "Reconsider how an existing space works.",
+    "summary": "Renovation and remodelling planning for interiors that need layout changes, updated services or a coordinated material refresh.",
+    "approach": "We assess existing conditions and define the reason for each proposed change. Removal, retention and new work are coordinated in a staged scope; structural changes and approvals require the appropriate specialist review and are not assumed to be included.",
+    "scope": [
+      "Existing-space and change assessment",
+      "Proposed interior layout revisions",
+      "Retain, remove and replace schedules",
+      "Service and execution sequencing"
+    ],
+    "focus": [
+      {
+        "title": "Extent of change",
+        "text": "A surface refresh and a layout intervention carry different site and coordination needs."
+      },
+      {
+        "title": "Specialist review",
+        "text": "Structural or statutory matters must be reviewed by the relevant qualified professionals."
+      }
+    ],
+    "scene_family": "renovation_shell",
+    "scene_title": "Selective refurbishment stages",
+    "scene_interaction": "Reveal retain/remove/new layers and staging.",
+    "seo_title": "Renovation and Remodelling in Mumbai | The Studio Infinito",
+    "meta_description": "Renovation & Remodelling: Reconsider how an existing space works. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 41,
+    "name": "Site Coordination",
+    "slug": "site-coordination",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/site-coordination/",
+    "tagline": "Keep drawings, decisions and work connected.",
+    "summary": "Interior site coordination that brings design information, vendor discussions and on-ground execution requirements together.",
+    "approach": "We establish the agreed scope and the information each trade needs. Site queries, interfaces and finish details are reviewed as work progresses, with decisions communicated to the relevant parties rather than left to assumption.",
+    "scope": [
+      "Drawing and specification coordination",
+      "Vendor and trade interface discussions",
+      "Site queries and detail reviews",
+      "Progress and handover coordination"
+    ],
+    "focus": [
+      {
+        "title": "Interfaces",
+        "text": "Work that meets another trade's installation is reviewed at the junction."
+      },
+      {
+        "title": "Decisions",
+        "text": "Changes and unresolved details are discussed before they become site rework."
+      }
+    ],
+    "scene_family": "construction_stage",
+    "scene_title": "Project progress layers",
+    "scene_interaction": "View approved drawing → site phase → inspection checkpoint timeline.",
+    "seo_title": "Site Coordination in Mumbai | The Studio Infinito",
+    "meta_description": "Site Coordination: Keep drawings, decisions and work connected. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  },
+  {
+    "index": 42,
+    "name": "Turnkey Interior Execution",
+    "slug": "turnkey-interior-execution",
+    "category": "Specialist Design Services",
+    "parent": "space-planning",
+    "url": "/services/turnkey-interior-execution/",
+    "tagline": "From considered design to practical delivery.",
+    "summary": "We connect drawings, material specifications, site coordination and implementation to support a more structured project journey.",
+    "approach": "A design is only as good as the way it is built. Much of the quality of a finished interior depends on what happens between the drawing and the site. With turnkey execution, design information, materials and on-ground work are coordinated together, according to a scope agreed before work begins.",
+    "scope": [
+      "Turnkey interior execution",
+      "BOQ and material specifications",
+      "Site coordination",
+      "Custom furniture and joinery",
+      "Renovation and remodelling",
+      "Review and handover"
+    ],
+    "focus": [
+      {
+        "title": "Clear scope",
+        "text": "What is included is defined and agreed before execution starts."
+      },
+      {
+        "title": "Coordinated information",
+        "text": "Drawings and specifications guide the work on site."
+      },
+      {
+        "title": "On-ground capability",
+        "text": "Site engineering and execution are supported by our team and associates."
+      },
+      {
+        "title": "Attention to detail",
+        "text": "Junctions, finishes and fittings are checked as the work progresses."
+      }
+    ],
+    "scene_family": "construction_stage",
+    "scene_title": "From bare shell to finished room",
+    "scene_interaction": "Step through planning, procurement, build and handover.",
+    "seo_title": "Turnkey Interior Execution in Mumbai | The Studio Infinito",
+    "meta_description": "Turnkey Interior Execution: From considered design to practical delivery. Explore planning, materials and next steps.",
+    "index_state": "draft_noindex_until_verified",
+    "publishing_gate": "Service capability + original images + owner approval"
+  }
+]

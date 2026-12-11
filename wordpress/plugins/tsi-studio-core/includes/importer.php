@@ -204,100 +204,94 @@ function tsi_core_block_columns( array $columns, string $class = '' ): string {
 }
 
 /**
- * Home page, section by section as on the React home page (src/routes/index.tsx), built from
- * ordinary blocks so every heading, paragraph and button stays editable. The unverified team
- * size is left out until the owner confirms it.
+ * Home page: the five chapters of the Infinity Atelier, built from ordinary blocks so every
+ * heading, paragraph and button stays editable. Chapters I–III scroll over one shared 3D
+ * scene ([tsi_scene]); the hotspot notes (.tsi-hotspot) and the material controls drive it.
+ * Groups with tsi-is-dark keep the header transparent over them.
  */
 function tsi_core_home_blocks(): string {
-	$site     = tsi_core_site();
-	$services = (string) get_post_type_archive_link( 'tsi_service' );
-	$contact  = home_url( '/contact/' );
-	$section  = static fn( string $eyebrow, string $title, string $intro = '' ): string => tsi_core_block_p( $eyebrow, 'tsi-eyebrow' ) . tsi_core_block_h( $title, 2, 'tsi-section__title' ) . ( $intro ? tsi_core_block_p( $intro, 'tsi-lede' ) : '' );
+	$services  = (string) get_post_type_archive_link( 'tsi_service' );
+	$projects  = (string) get_post_type_archive_link( 'tsi_project' );
+	$contact   = home_url( '/contact/' );
+	$materials = get_page_by_path( 'material-and-finish-selection', OBJECT, 'tsi_service' );
+	$materials = $materials ? (string) get_permalink( $materials ) : $services;
+	$numeral   = static fn( string $text ): string => tsi_core_block_p( $text, 'tsi-chapter__numeral' );
 
-	$hero = tsi_core_block_p( 'THE STUDIO INFINITO', 'tsi-eyebrow' )
-		. tsi_core_block_h( 'Spaces Beyond Ordinary.', 1, 'tsi-home-hero__title' )
-		. tsi_core_block_p( 'Thoughtful design. Functional spaces. A more beautiful tomorrow.', 'tsi-home-hero__line' )
-		. tsi_core_block_p( 'Every remarkable space begins with an idea. We bring thoughtful design, intelligent planning and practical execution together to create interiors that feel personal, purposeful and enduring.', 'tsi-home-hero__text' )
+	$arrival = tsi_core_block_group(
+		'tsi-chapter tsi-chapter--arrival',
+		tsi_core_block_p( 'THE STUDIO INFINITO · MUMBAI REGION', 'tsi-eyebrow' )
+		. tsi_core_block_h( 'The art of living, considered.', 1, 'tsi-hero__title' )
+		. tsi_core_block_p( 'Interiors imagined with feeling. Planned with precision. Brought to life through thoughtful execution.', 'tsi-hero__sub' )
+		. tsi_core_block_p( "A room is more than its finishes. It's how sunlight reaches the table, how people move between spaces, and how every material feels after years of use. We bring those questions into the design conversation from the beginning.", 'tsi-chapter__text' )
 		. tsi_core_block_buttons(
 			array(
-				array( 'Explore Our Expertise', $services, 'tsi-btn tsi-btn--copper' ),
-				array( 'Start Your Project', $contact, 'tsi-btn tsi-btn--light' ),
+				array( 'Explore Our Spaces', $services, 'tsi-btn tsi-btn--brass' ),
+				array( 'Discuss Your Project', $contact, 'tsi-btn tsi-btn--ghost' ),
 			)
-		);
-
-	$studio = tsi_core_block_columns(
-		array(
-			tsi_core_block_image( 'studio', 'tsi-home-image' )
-			. tsi_core_block_p( 'Designed to be lived in.', 'tsi-home-quote' )
-			. tsi_core_block_list( array( 'Thoughtful Design', 'Intelligent Planning', 'Practical Execution' ) ),
-			$section( 'THE STUDIO', 'Design with Intention. Spaces with Meaning.' )
-			. tsi_core_block_p( 'A space becomes extraordinary when it responds naturally to the people who use it.' )
-			. tsi_core_block_p( 'At The Studio Infinito, we approach every project through the relationship between architecture, lifestyle, materials and everyday function.' )
-			. tsi_core_block_p( 'Our work connects creative thinking with practical understanding, resulting in spaces designed not only to impress, but to be lived and worked in.' ),
-		),
-		'tsi-home-split'
+		)
+	);
+	$gallery = tsi_core_block_group(
+		'tsi-chapter tsi-chapter--gallery',
+		$numeral( 'II · The Living Gallery' )
+		. tsi_core_block_h( 'Every detail carries an intention.', 2, 'tsi-chapter__title' )
+		. tsi_core_block_p( 'Follow the journey from open proportions and daylight to furniture, surfaces and the moments between. As each layer enters the scene, its purpose becomes visible: room to breathe, a place to gather, a material chosen to be lived with.', 'tsi-chapter__text' )
+		. tsi_core_block_group( 'tsi-hotspot', tsi_core_block_h( '01 · Seating', 3, 'tsi-hotspot__title' ) . tsi_core_block_p( 'A soft silhouette can be beautiful, but comfort begins with scale, seat depth and generous movement around it.' ) )
+		. tsi_core_block_group( 'tsi-hotspot', tsi_core_block_h( '02 · Stone', 3, 'tsi-hotspot__title' ) . tsi_core_block_p( 'The finish must speak to the use of a space: porosity, maintenance, tactile comfort and the light it holds.' ) )
+		. tsi_core_block_buttons( array( array( 'Discover Our Approach', home_url( '/process/' ), 'tsi-btn tsi-btn--ghost' ) ) )
+	);
+	$atelier = tsi_core_block_group(
+		'tsi-chapter tsi-chapter--atelier',
+		$numeral( 'III · The Bespoke Atelier' )
+		. tsi_core_block_h( 'Choose how a space should feel.', 2, 'tsi-chapter__title' )
+		. tsi_core_block_p( "Stone, timber, metal and textile create a room's quiet language. Explore three material directions and see how the mood changes when surface, reflection and light respond together. These are conceptual palettes, not claims about sourcing or availability.", 'tsi-chapter__text' )
+		. tsi_core_block_shortcode( '[tsi_material_suites]' )
+		. tsi_core_block_buttons( array( array( 'Explore Material & Finish Selection', $materials, 'tsi-btn tsi-btn--ghost' ) ) )
 	);
 
-	$commitments = array();
+	$steps = array();
 	foreach (
 		array(
-			'Personalised Approach' => 'Every project begins with listening. We seek to understand how you use your space, what you value and what you hope to achieve.',
-			'Thoughtful Decisions'  => 'We consider visual appeal alongside practical concerns such as maintenance, materials, circulation and daily comfort.',
-			'Coordinated Execution' => 'Design information and execution requirements are approached together to support clarity throughout the project.',
+			'Understand' => 'Project purpose, users, goals, site and investment range.',
+			'Plan'       => 'Circulation, zoning, dimensions and functional alternatives.',
+			'Envision'   => 'Materials, light, furniture and 3D visualisation appropriate to scope.',
+			'Coordinate' => 'Approved drawings, schedules, procurement responsibilities and execution.',
+			'Review'     => 'Site details, snagging where agreed, handover and care notes.',
 		) as $title => $text
 	) {
-		$commitments[] = tsi_core_block_h( $title, 3 ) . tsi_core_block_p( $text );
+		$steps[] = tsi_core_block_h( $title, 3, 'tsi-step__title' ) . tsi_core_block_p( $text );
 	}
 
-	return tsi_core_block_group( 'tsi-band tsi-band--dark tsi-home-hero', $hero )
-		. tsi_core_block_group( 'tsi-band', $studio )
+	return tsi_core_block_group( 'tsi-gallery tsi-is-dark', tsi_core_block_shortcode( '[tsi_scene slug="home" poster="hero" label="A design concept: a double-height stone foyer opening into a plum salon"]' ) . $arrival . $gallery . $atelier )
 		. tsi_core_block_group(
-			'tsi-band tsi-band--muted',
-			$section( 'WHAT WE DO', 'Our Expertise', 'From personal residences to professional environments, we create interiors that balance aesthetic character with practical purpose.' )
-			. tsi_core_block_shortcode( '[tsi_services featured="1"]' )
-			. tsi_core_block_buttons( array( array( 'Explore All Services', $services, 'tsi-btn tsi-btn--outline' ) ) )
+			'tsi-band tsi-expertise',
+			tsi_core_block_p( 'Expertise', 'tsi-eyebrow' )
+			. tsi_core_block_h( 'Many kinds of spaces. One considered approach.', 2, 'tsi-section__title' )
+			. tsi_core_block_p( 'A home asks for intimacy; an office for clarity; a shop for movement; a restaurant for atmosphere. Our services cover the decisions that make each environment work—from spatial strategy and furniture selection to technical drawings and execution coordination.', 'tsi-lede' )
+			. tsi_core_block_shortcode( '[tsi_service_index]' )
+			. tsi_core_block_buttons( array( array( 'View All 42 Services', $services, 'tsi-btn tsi-btn--outline' ) ) )
 		)
-		. tsi_core_block_shortcode( '[tsi_living_blueprint]' )
 		. tsi_core_block_group(
-			'tsi-band',
-			$section( 'OUR WORK', 'Spaces with a Story to Tell.', 'Every project begins with a different ambition. Our approach starts with understanding it, then shaping a design response around it.' )
+			'tsi-band tsi-commissions',
+			$numeral( 'IV · Curated Commissions' )
+			. tsi_core_block_h( 'Spaces with stories worth telling.', 2, 'tsi-section__title' )
+			. tsi_core_block_p( 'Every project should explain what needed to change, what shaped the solution and how the final decisions came together. As we curate verified client work, our conceptual studies demonstrate the questions and choices behind our design approach.', 'tsi-lede' )
+			. tsi_core_block_p( 'Conceptual study · not a completed client project', 'tsi-trust-label' )
 			. tsi_core_block_shortcode( '[tsi_projects limit="3"]' )
-		)
-		. tsi_core_block_group( 'tsi-band tsi-band--muted', $section( 'HOW WE WORK', 'From First Conversation to Finished Space.' ) . tsi_core_block_shortcode( '[tsi_process]' ) )
-		. tsi_core_block_group(
-			'tsi-band',
-			$section( 'OUR STRENGTH', 'Thoughtful Design. Practical Understanding.', 'A beautiful interior requires more than a compelling concept. It requires people who understand dimensions, materials, site conditions and the details that translate drawings into finished spaces.' )
-			. tsi_core_block_list( array( 'Space Planning', 'Material Understanding', 'Technical Coordination', 'Site Execution', 'Attention to Detail' ) )
-		)
-		. tsi_core_block_group( 'tsi-band tsi-band--muted', $section( 'OUR COMMITMENT', 'A More Considered Design Experience.' ) . tsi_core_block_columns( $commitments, 'tsi-home-commitments' ) )
-		. tsi_core_block_group(
-			'tsi-band',
-			$section( 'IDEAS & PERSPECTIVES', 'The Design Journal', 'Practical guidance for creating spaces that feel considered, personal and enduring.' )
-			. tsi_core_block_shortcode( '[tsi_journal limit="3"]' )
+			. tsi_core_block_buttons( array( array( 'Explore the Gallery', $projects, 'tsi-btn tsi-btn--outline' ) ) )
 		)
 		. tsi_core_block_group(
-			'tsi-band tsi-band--dark tsi-home-cta',
-			tsi_core_block_p( 'YOUR NEXT CHAPTER', 'tsi-eyebrow' )
-			. tsi_core_block_h( "Let's Create Something Extraordinary Together.", 2, 'tsi-section__title' )
-			. tsi_core_block_p( "Whether you're planning a new home, rethinking a workplace or developing a space for your business, we'd love to understand your vision." )
-			. tsi_core_block_buttons(
-				array(
-					array( 'Discuss Your Project', $contact, 'tsi-btn tsi-btn--copper' ),
-					array( 'Explore Our Services', $services, 'tsi-btn tsi-btn--light' ),
-				)
-			)
+			'tsi-band tsi-band--muted tsi-process-band',
+			tsi_core_block_p( 'Process', 'tsi-eyebrow' )
+			. tsi_core_block_h( 'From first conversation to final detail.', 2, 'tsi-section__title' )
+			. tsi_core_block_columns( $steps, 'tsi-steps' )
 		)
 		. tsi_core_block_group(
-			'tsi-band',
-			tsi_core_block_columns(
-				array(
-					$section( 'START A CONVERSATION', 'Tell Us About Your Space.' )
-					. tsi_core_block_p( implode( ' ', (array) ( $site['addressLines'] ?? array() ) ) )
-					. tsi_core_block_p( (string) ( $site['phoneDisplay'] ?? '' ) . ' · ' . (string) ( $site['serviceArea'] ?? '' ) ),
-					tsi_core_block_shortcode( '[tsi_enquiry_form]' ),
-				),
-				'tsi-home-split'
-			)
+			'tsi-band tsi-commission tsi-is-dark',
+			$numeral( 'V · Private Commission' )
+			. tsi_core_block_h( "Let's give your space a different beginning.", 2, 'tsi-section__title' )
+			. tsi_core_block_p( "Share your idea, the location and what you want your space to do. Whether you're planning a family home, workplace or hospitality environment, we'll use the conversation to identify the most useful next step.", 'tsi-lede' )
+			. tsi_core_block_buttons( array( array( 'Begin a Private Enquiry', $contact, 'tsi-btn tsi-btn--brass' ) ) )
+			. tsi_core_block_p( "Tell us what you're imagining. We'll review the details and guide the next conversation.", 'tsi-commission__note' )
 		);
 }
 /**
@@ -460,6 +454,7 @@ function tsi_core_run_import( bool $update, bool $front_page ): array {
 			__( 'Process', 'tsi-studio-core' ),
 			tsi_core_block_p( __( 'From the first conversation to handover, each stage is defined before the next one begins.', 'tsi-studio-core' ) )
 			. tsi_core_block_shortcode( '[tsi_process]' )
+			. tsi_core_block_shortcode( '[tsi_living_blueprint]' )
 			. tsi_core_block_shortcode( '[tsi_cta]' ),
 		),
 		'contact' => array( __( 'Contact', 'tsi-studio-core' ), tsi_core_page_contact(), 'Visit, call or WhatsApp The Studio Infinito in Ulhasnagar, or send your project details through the enquiry form.' ),

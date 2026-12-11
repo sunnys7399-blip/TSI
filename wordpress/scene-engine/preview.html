@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Local QA harness for the scene engine: the same markup [tsi_scene], [tsi_material_suites] and
+     the home blocks print, with the real theme and plugin CSS. Build first: bun run wp:scene. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene engine preview</title>
+<link rel="stylesheet" href="../themes/tsi-hello-child/assets/css/fonts.css">
+<link rel="stylesheet" href="../themes/tsi-hello-child/assets/css/site.css">
+<link rel="stylesheet" href="../plugins/tsi-studio-core/assets/css/tsi-core.css">
+<link rel="stylesheet" href="../plugins/tsi-studio-core/assets/css/atelier.css">
+</head>
+<body class="home page">
+<header class="tsi-header tsi-header--over-dark"><div style="padding:1.6rem var(--tsi-gutter)">THE STUDIO INFINITO</div></header>
+<main class="site-main"><div class="page-content">
+<div class="wp-block-group tsi-gallery tsi-is-dark">
+  <div class="tsi-scene" data-tsi-scene="home" data-service-slug="home" data-scene-family="" data-label="A design concept: a double-height stone foyer opening into a plum salon" data-state="waiting"><img class="tsi-scene__poster" alt="" src="../plugins/tsi-studio-core/assets/images/studio-infinito-hero.webp"><div class="tsi-scene__canvas"></div><div class="tsi-scene__marks" aria-hidden="true"></div><div class="tsi-scene__bar"><button type="button" class="tsi-scene__toggle" data-tsi-scene-toggle hidden>Show the 3D view</button><p class="tsi-scene__status" data-tsi-scene-status role="status" aria-live="polite"></p></div></div>
+  <div class="wp-block-group tsi-chapter tsi-chapter--arrival">
+    <p class="tsi-eyebrow">THE STUDIO INFINITO · MUMBAI REGION</p>
+    <h1 class="wp-block-heading tsi-hero__title">The art of living, considered.</h1>
+    <p class="tsi-hero__sub">Interiors imagined with feeling. Planned with precision. Brought to life through thoughtful execution.</p>
+    <p class="tsi-chapter__text">A room is more than its finishes. It's how sunlight reaches the table, how people move between spaces, and how every material feels after years of use.</p>
+    <div class="wp-block-buttons"><div class="wp-block-button tsi-btn tsi-btn--brass"><a class="wp-block-button__link" href="#">Explore Our Spaces</a></div><div class="wp-block-button tsi-btn tsi-btn--ghost"><a class="wp-block-button__link" href="#">Discuss Your Project</a></div></div>
+  </div>
+  <div class="wp-block-group tsi-chapter tsi-chapter--gallery">
+    <p class="tsi-chapter__numeral">II · The Living Gallery</p>
+    <h2 class="wp-block-heading tsi-chapter__title">Every detail carries an intention.</h2>
+    <p class="tsi-chapter__text">Follow the journey from open proportions and daylight to furniture, surfaces and the moments between.</p>
+    <div class="wp-block-group tsi-hotspot"><h3 class="wp-block-heading tsi-hotspot__title">01 · Seating</h3><p>A soft silhouette can be beautiful, but comfort begins with scale, seat depth and generous movement around it.</p></div>
+    <div class="wp-block-group tsi-hotspot"><h3 class="wp-block-heading tsi-hotspot__title">02 · Stone</h3><p>The finish must speak to the use of a space: porosity, maintenance, tactile comfort and the light it holds.</p></div>
+  </div>
+  <div class="wp-block-group tsi-chapter tsi-chapter--atelier">
+    <p class="tsi-chapter__numeral">III · The Bespoke Atelier</p>
+    <h2 class="wp-block-heading tsi-chapter__title">Choose how a space should feel.</h2>
+    <div class="tsi-atelier-controls"><div class="tsi-atelier-controls__group" role="group" aria-label="Room tone"><p class="tsi-atelier-controls__label">Room tone</p><button type="button" class="tsi-tone tsi-tone--black" data-tsi-tone="black" aria-pressed="false"><span class="tsi-tone__swatch" aria-hidden="true"></span>Black</button><button type="button" class="tsi-tone tsi-tone--plum" data-tsi-tone="plum" aria-pressed="true"><span class="tsi-tone__swatch" aria-hidden="true"></span>Plum</button><button type="button" class="tsi-tone tsi-tone--wine" data-tsi-tone="wine" aria-pressed="false"><span class="tsi-tone__swatch" aria-hidden="true"></span>Wine</button><button type="button" class="tsi-tone tsi-tone--mist" data-tsi-tone="mist" aria-pressed="false"><span class="tsi-tone__swatch" aria-hidden="true"></span>Mist</button><button type="button" class="tsi-tone tsi-tone--white" data-tsi-tone="white" aria-pressed="false"><span class="tsi-tone__swatch" aria-hidden="true"></span>White</button></div><div class="tsi-atelier-controls__group" role="group" aria-label="Material suite"><p class="tsi-atelier-controls__label">Material suite</p><button type="button" class="tsi-suite" data-tsi-suite="calacatta" aria-pressed="true">Calacatta &amp; Champagne</button><button type="button" class="tsi-suite" data-tsi-suite="noir" aria-pressed="false">Noir Marquina &amp; Smoked Oak</button><button type="button" class="tsi-suite" data-tsi-suite="travertine" aria-pressed="false">Travertine &amp; Bronze</button></div><p class="tsi-suite-note" data-tsi-suite-note="calacatta">Luminous stone with warm metal.</p><p class="tsi-suite-note" data-tsi-suite-note="noir" hidden>Dark geometry and tonal timber.</p><p class="tsi-suite-note" data-tsi-suite-note="travertine" hidden>Soft texture and aged warmth.</p><p class="screen-reader-text" data-tsi-suite-status role="status" aria-live="polite"></p></div>
+  </div>
+</div>
+<div class="wp-block-group tsi-band tsi-expertise"><h2 class="tsi-section__title">Many kinds of spaces. One considered approach.</h2></div>
+</div></main>
+<script type="module" src="../plugins/tsi-studio-core/assets/scene/scene.js"></script>
+</body>
+</html>

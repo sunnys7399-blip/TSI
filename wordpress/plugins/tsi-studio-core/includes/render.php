@@ -150,6 +150,45 @@ function tsi_core_render_posts( string $type, int $limit ): string {
 	return 'tsi_project' === $type ? $html . tsi_core_render_conceptual_notice() : $html;
 }
 
+/** Expertise directory: one column per service group, every service as a plain link. */
+function tsi_core_render_service_index(): string {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'tsi_service_group',
+			'hide_empty' => true,
+			'orderby'    => 'term_id',
+		)
+	);
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return '';
+	}
+	$html = '<div class="tsi-index">';
+	foreach ( $terms as $term ) {
+		$posts = get_posts(
+			array(
+				'post_type'      => 'tsi_service',
+				'posts_per_page' => 60,
+				'orderby'        => array(
+					'menu_order' => 'ASC',
+					'title'      => 'ASC',
+				),
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- four small, cached queries.
+					array(
+						'taxonomy' => 'tsi_service_group',
+						'terms'    => $term->term_id,
+					),
+				),
+			)
+		);
+		$items = '';
+		foreach ( $posts as $post ) {
+			$items .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a></li>';
+		}
+		$html .= '<section class="tsi-index__group"><h3 class="tsi-index__title"><a href="' . esc_url( (string) get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a> <span class="tsi-index__count">' . (int) $term->count . '</span></h3><ul>' . $items . '</ul></section>';
+	}
+	return $html . '</div>';
+}
+
 add_action(
 	'init',
 	static function () {
@@ -157,6 +196,7 @@ add_action(
 		add_shortcode( 'tsi_journal', static fn( $atts ) => tsi_core_render_posts( 'tsi_journal', (int) shortcode_atts( array( 'limit' => 3 ), (array) $atts, 'tsi_journal' )['limit'] ) );
 		add_shortcode( 'tsi_services', static fn( $atts ) => tsi_core_render_services( shortcode_atts( array( 'group' => '', 'featured' => '', 'limit' => 60 ), (array) $atts, 'tsi_services' ) ) );
 		add_shortcode( 'tsi_process', static fn() => tsi_core_render_process() );
+		add_shortcode( 'tsi_service_index', static fn() => tsi_core_render_service_index() );
 		add_shortcode( 'tsi_cta', static fn( $atts ) => tsi_core_render_cta( shortcode_atts( array( 'label' => __( 'Discuss your project on WhatsApp', 'tsi-studio-core' ) ), (array) $atts, 'tsi_cta' ) ) );
 	}
 );
