@@ -56,7 +56,9 @@ async function load(host: HTMLElement) {
   setState(host, "loading", "Loading the 3D view…");
   try {
     const runtime = await import("./runtime");
-    const unmount = runtime.mount(host, () => setState(host, "lost", "The 3D view stopped. The still image is shown instead."));
+    const unmount = runtime.mount(host, () =>
+      setState(host, "lost", "The 3D view stopped. The still image is shown instead."),
+    );
     unmounts.set(host, unmount);
     setState(host, "ready");
   } catch (error) {
@@ -72,7 +74,8 @@ function unload(host: HTMLElement) {
 }
 
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+const saveData =
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -88,7 +91,11 @@ const observer = new IntersectionObserver(
 for (const host of hosts) {
   const { toggle } = ui(host);
   if (!webgl()) {
-    setState(host, "unsupported", "3D is not available in this browser; the still image shows the concept.");
+    setState(
+      host,
+      "unsupported",
+      "3D is not available in this browser; the still image shows the concept.",
+    );
     continue;
   }
   toggle?.addEventListener("click", () => {

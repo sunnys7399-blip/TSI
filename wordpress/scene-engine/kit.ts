@@ -187,7 +187,12 @@ export function textileTexture() {
 }
 
 export const mat = {
-  standard(color: string, roughness = 0.8, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) {
+  standard(
+    color: string,
+    roughness = 0.8,
+    metalness = 0,
+    extra: THREE.MeshStandardMaterialParameters = {},
+  ) {
     return new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
   },
   textile(color: string) {
@@ -202,10 +207,20 @@ export const mat = {
     return new THREE.MeshStandardMaterial({ color, roughness, metalness: 1 });
   },
   glow(color: string, intensity = 2) {
-    return new THREE.MeshStandardMaterial({ color: "#000000", emissive: color, emissiveIntensity: intensity });
+    return new THREE.MeshStandardMaterial({
+      color: "#000000",
+      emissive: color,
+      emissiveIntensity: intensity,
+    });
   },
   overlay(color: string, opacity = 0.35) {
-    return new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
+    return new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
   },
 };
 
@@ -246,7 +261,10 @@ export function cylinder(
   radiusTop = radius,
   segments = 48,
 ): THREE.Mesh {
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radius, height, segments), material);
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(radiusTop, radius, height, segments),
+    material,
+  );
   mesh.position.set(x, y, z);
   return mesh;
 }
@@ -284,7 +302,9 @@ export function sofa(width: number, fabric: THREE.Material, legs?: THREE.Materia
   );
   const seatW = (width - 0.44) / 3;
   for (let i = 0; i < 3; i++) {
-    g.add(box(seatW - 0.02, 0.14, 0.7, fabric, -width / 2 + 0.22 + seatW * (i + 0.5), 0.5, 0.08, 0.06));
+    g.add(
+      box(seatW - 0.02, 0.14, 0.7, fabric, -width / 2 + 0.22 + seatW * (i + 0.5), 0.5, 0.08, 0.06),
+    );
   }
   if (legs) g.add(box(width - 0.2, 0.08, 0.8, legs, 0, 0.04, 0));
   return g;
@@ -313,7 +333,14 @@ export function diningChair(fabric: THREE.Material, frame: THREE.Material) {
   );
 }
 
-export function table(w: number, d: number, h: number, top: THREE.Material, base: THREE.Material, round = false) {
+export function table(
+  w: number,
+  d: number,
+  h: number,
+  top: THREE.Material,
+  base: THREE.Material,
+  round = false,
+) {
   if (round) {
     return group(cylinder(w / 2, 0.04, top, 0, h, 0), cylinder(0.08, h, base, 0, h / 2, 0, 0.06));
   }
@@ -324,7 +351,14 @@ export function table(w: number, d: number, h: number, top: THREE.Material, base
   );
 }
 
-export function cabinet(w: number, h: number, d: number, body: THREE.Material, top?: THREE.Material, handle?: THREE.Material) {
+export function cabinet(
+  w: number,
+  h: number,
+  d: number,
+  body: THREE.Material,
+  top?: THREE.Material,
+  handle?: THREE.Material,
+) {
   const g = group(box(w, h, d, body, 0, h / 2 + 0.08, 0, 0.01));
   if (top) g.add(box(w + 0.03, 0.035, d + 0.03, top, 0, h + 0.1, 0, 0.005));
   if (handle) {
@@ -371,7 +405,10 @@ export function floorLamp(metal: THREE.Material, shade: THREE.Material) {
 
 /** Pendant: cord plus a glowing disc. */
 export function pendant(y: number, glow: THREE.Material, metal: THREE.Material, length = 0.9) {
-  return group(cylinder(0.006, length, metal, 0, y - length / 2, 0, 0.006, 6), cylinder(0.18, 0.05, glow, 0, y - length, 0));
+  return group(
+    cylinder(0.006, length, metal, 0, y - length / 2, 0, 0.006, 6),
+    cylinder(0.18, 0.05, glow, 0, y - length, 0),
+  );
 }
 
 /** Flat coloured zone drawn on the floor (planning overlays). */
@@ -391,7 +428,10 @@ export function route(points: [number, number][], color: string, y = 0.03, radiu
 
 /** Clearance ring on the floor around a piece of furniture. */
 export function ring(radius: number, color: string, x = 0, z = 0) {
-  const mesh = new THREE.Mesh(new THREE.RingGeometry(radius - 0.025, radius, 64), mat.overlay(color, 0.85));
+  const mesh = new THREE.Mesh(
+    new THREE.RingGeometry(radius - 0.025, radius, 64),
+    mat.overlay(color, 0.85),
+  );
   mesh.rotation.x = -Math.PI / 2;
   mesh.position.set(x, 0.02, z);
   return mesh;
@@ -451,7 +491,11 @@ export function disposeTree(root: THREE.Object3D) {
       seen.add(mesh.geometry);
       mesh.geometry.dispose();
     }
-    const materials = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+    const materials = Array.isArray(mesh.material)
+      ? mesh.material
+      : mesh.material
+        ? [mesh.material]
+        : [];
     for (const m of materials) {
       if (seen.has(m)) continue;
       seen.add(m);

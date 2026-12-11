@@ -79,7 +79,9 @@ export class SuiteMaterials {
     );
     this.floor.map = this.texture(`${key}-floor`, () => stoneTexture(suite.stone, 37, 3));
     this.timber.map = this.texture(`${key}-timber`, () => timberTexture(...suite.timber, 5, 1));
-    this.timberFloor.map = this.texture(`${key}-timber-floor`, () => timberTexture(...suite.timber, 9, 4));
+    this.timberFloor.map = this.texture(`${key}-timber-floor`, () =>
+      timberTexture(...suite.timber, 9, 4),
+    );
     for (const m of [this.stone, this.feature, this.floor]) {
       m.roughness = travertine ? 0.62 : key === "noir" ? 0.12 : 0.2;
       m.needsUpdate = true;

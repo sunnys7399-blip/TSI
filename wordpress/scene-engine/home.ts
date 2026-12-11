@@ -37,8 +37,16 @@ function buildSpace(sm: SuiteMaterials) {
   const rug = K.mat.textile(token("--tsi-wine", "#752a4f"));
   const leaf = K.mat.standard("#34402f", 0.9);
   const shade = K.mat.standard("#f2e7d8", 0.9, 0, { emissive: "#ffd9b0", emissiveIntensity: 0.6 });
-  const windowGlow = K.mat.standard("#000000", 1, 0, { emissive: "#e8c8d4", emissiveIntensity: 0.55 });
-  const sheer = new THREE.MeshStandardMaterial({ color: "#f4ede8", transparent: true, opacity: 0.35, roughness: 1 });
+  const windowGlow = K.mat.standard("#000000", 1, 0, {
+    emissive: "#e8c8d4",
+    emissiveIntensity: 0.55,
+  });
+  const sheer = new THREE.MeshStandardMaterial({
+    color: "#f4ede8",
+    transparent: true,
+    opacity: 0.35,
+    roughness: 1,
+  });
   const space = new THREE.Group();
 
   // Foyer: x -4.5..4.5, z 0..9, double height.
@@ -98,7 +106,14 @@ function buildSpace(sm: SuiteMaterials) {
   lamp.position.set(-2.9, 0, -7.9);
   const fern = K.plant(K.mat.standard("#2d2428", 0.7), leaf, 1.3);
   fern.position.set(4.6, 0, -9.2);
-  salon.add(sofa, chair, plinth, lamp, fern, K.pendant(4.2, shade, sm.metal, 1.1).translateX(-0.85).translateZ(-5.9));
+  salon.add(
+    sofa,
+    chair,
+    plinth,
+    lamp,
+    fern,
+    K.pendant(4.2, shade, sm.metal, 1.1).translateX(-0.85).translateZ(-5.9),
+  );
 
   // Atelier vignette on the right wall: credenza, stone panel, objects, picture light.
   const credenza = K.cabinet(2.6, 0.72, 0.5, sm.timber, sm.stone, sm.metal);
@@ -115,7 +130,11 @@ function buildSpace(sm: SuiteMaterials) {
   salon.add(credenza, panel, vase, bowl, books, pictureLight);
   space.add(salon);
 
-  return { space, salonWall, anchors: { seating: v(1.35, 0.55, -5.4), stone: v(-0.85, 0.5, -5.9) } };
+  return {
+    space,
+    salonWall,
+    anchors: { seating: v(1.35, 0.55, -5.4), stone: v(-0.85, 0.5, -5.9) },
+  };
 }
 
 function lights(stage: Stage, sm: SuiteMaterials) {
@@ -133,7 +152,17 @@ function lights(stage: Stage, sm: SuiteMaterials) {
   const atelierSpot = new THREE.SpotLight("#ffe8d4", 18, 6, 0.7, 0.7, 1.4);
   atelierSpot.position.set(3.6, 3.6, -7.2);
   atelierSpot.target.position.set(5.4, 1.3, -7.2);
-  stage.scene.add(hemi, key, key.target, featureWash, featureWash.target, foyerWarm, salonWarm, atelierSpot, atelierSpot.target);
+  stage.scene.add(
+    hemi,
+    key,
+    key.target,
+    featureWash,
+    featureWash.target,
+    foyerWarm,
+    salonWarm,
+    atelierSpot,
+    atelierSpot.target,
+  );
   sm.lights.push(key, featureWash, atelierSpot);
 }
 
@@ -143,7 +172,10 @@ function chapterCentres(gallery: HTMLElement) {
   const top = gallery.getBoundingClientRect().top + window.scrollY;
   return chapters.map((c) => {
     const box = c.getBoundingClientRect();
-    return { centre: box.top + window.scrollY - top + box.height / 2 - window.innerHeight / 2, height: box.height };
+    return {
+      centre: box.top + window.scrollY - top + box.height / 2 - window.innerHeight / 2,
+      height: box.height,
+    };
   });
 }
 
@@ -176,9 +208,15 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
     if (!c0 || !c1 || !c2) return VIEWS.arrival;
     if (reducedMotion()) {
       // Cut to the view of whichever chapter is nearest the centre of the screen.
-      const nearest = centres.reduce((best, c, i) =>
-        Math.abs(c.centre - scroll) < Math.abs(centres[best].centre - scroll) ? i : best, 0);
-      return [VIEWS.arrival, VIEWS.salon, VIEWS.atelier][nearest] as unknown as [THREE.Vector3, THREE.Vector3];
+      const nearest = centres.reduce(
+        (best, c, i) =>
+          Math.abs(c.centre - scroll) < Math.abs(centres[best].centre - scroll) ? i : best,
+        0,
+      );
+      return [VIEWS.arrival, VIEWS.salon, VIEWS.atelier][nearest] as unknown as [
+        THREE.Vector3,
+        THREE.Vector3,
+      ];
     }
     const hold1 = c1.height * 0.18;
     const hold2 = c2.height * 0.18;
@@ -207,7 +245,9 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
     ring.className = "tsi-ring";
     ring.tabIndex = -1; // keyboard users use the note's own button, so focus is not duplicated
     ring.setAttribute("aria-hidden", "true");
-    ring.addEventListener("click", () => notes[i]?.querySelector<HTMLButtonElement>(".tsi-hotspot__show")?.click());
+    ring.addEventListener("click", () =>
+      notes[i]?.querySelector<HTMLButtonElement>(".tsi-hotspot__show")?.click(),
+    );
     marks?.appendChild(ring);
     return { ring, anchor: anchors[key] };
   });
@@ -230,13 +270,17 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
     button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => {
       const on = button.getAttribute("aria-pressed") !== "true";
-      notes.forEach((n) => n.querySelector(".tsi-hotspot__show")?.setAttribute("aria-pressed", "false"));
+      notes.forEach((n) =>
+        n.querySelector(".tsi-hotspot__show")?.setAttribute("aria-pressed", "false"),
+      );
       button.setAttribute("aria-pressed", String(on));
       const anchor = anchors[key];
       // Look slightly past the object so it sits to the right of the reading column.
       const offset = v(key === "seating" ? 0.9 : 1.4, 0.7, 1.6);
       const right = v(offset.z, 0, -offset.x).normalize();
-      focus = on ? [anchor.clone().add(offset), anchor.clone().addScaledVector(right, -0.75)] : null;
+      focus = on
+        ? [anchor.clone().add(offset), anchor.clone().addScaledVector(right, -0.75)]
+        : null;
       settle();
     });
     note.appendChild(button);
@@ -244,7 +288,8 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
 
   let settling = false;
   function settle() {
-    const [pos, target] = focus ?? viewFor(window.scrollY - (gallery.getBoundingClientRect().top + window.scrollY));
+    const [pos, target] =
+      focus ?? viewFor(window.scrollY - (gallery.getBoundingClientRect().top + window.scrollY));
     desiredPos.copy(pos);
     desiredTarget.copy(target);
     if (reducedMotion()) {
@@ -263,8 +308,8 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
       stage.target.lerp(desiredTarget, k);
       placeRings();
       const done =
-        stage.camera.position.distanceTo(desiredPos.clone().add(v(sway.x, sway.y * 0.5, 0))) < 0.002 &&
-        stage.target.distanceTo(desiredTarget) < 0.002;
+        stage.camera.position.distanceTo(desiredPos.clone().add(v(sway.x, sway.y * 0.5, 0))) <
+          0.002 && stage.target.distanceTo(desiredTarget) < 0.002;
       if (done) settling = false;
       return !done;
     });
@@ -273,7 +318,9 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
   const onScroll = () => {
     if (focus && Math.abs(window.scrollY - focusScroll) > 120) {
       focus = null;
-      notes.forEach((n) => n.querySelector(".tsi-hotspot__show")?.setAttribute("aria-pressed", "false"));
+      notes.forEach((n) =>
+        n.querySelector(".tsi-hotspot__show")?.setAttribute("aria-pressed", "false"),
+      );
     }
     settle();
   };
@@ -285,7 +332,10 @@ export function mountHome(host: HTMLElement, onLost: () => void) {
   };
   const onPointer = (event: PointerEvent) => {
     if (event.pointerType !== "mouse" || reducedMotion()) return;
-    pointer.set((event.clientX / window.innerWidth - 0.5) * 2, -(event.clientY / window.innerHeight - 0.5) * 2);
+    pointer.set(
+      (event.clientX / window.innerWidth - 0.5) * 2,
+      -(event.clientY / window.innerHeight - 0.5) * 2,
+    );
     settle();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
